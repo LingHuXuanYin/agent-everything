@@ -31,7 +31,7 @@
 
 ## 帮助中心（/help）
 
-- 联系我们：公众号与微信两张二维码卡片；图片放在 `src/web/public/qr-official.png` 与 `qr-wechat.png`，缺失时显示占位框。
+- 联系我们：公众号与微信两张二维码卡片；图片放在 `src/web/public/qr-official.jpg` 与 `qr-wechat.jpg`。
 - 使用手册：从首页看全貌、浏览与筛选报价、查看算力行情、进入单卡详情、通过 API 接入五步。
 - 迭代记录：由产品团队手动维护的 `src/web/src/data/changelog.ts`，按上线时间倒序展示，与 Git 提交历史无关。
 - 顶部导航：「算力行情」按钮进入 `/market`，「帮助」进入 `/help`。

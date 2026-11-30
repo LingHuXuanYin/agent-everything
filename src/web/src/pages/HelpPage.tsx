@@ -4,13 +4,6 @@ import { Footer } from '../components/Footer';
 import { QrCard } from '../components/QrCard';
 import { CHANGELOG } from '../data/changelog';
 
-const API_ROWS = [
-  { method: 'GET', path: '/api/overview', desc: '五类报价的覆盖统计与快照时间' },
-  { method: 'GET', path: '/api/snapshot', desc: '完整快照 JSON' },
-  { method: 'GET', path: '/api/offers?category=', desc: '按分类查询，可叠加 provider / q / limit' },
-  { method: 'GET', path: '/api/market', desc: '算力行情：卡型列表与每日最低 / 最高区间' },
-];
-
 export default function HelpPage() {
   return (
     <>
@@ -42,19 +35,18 @@ export default function HelpPage() {
               <span className="help-num">01</span>
               <div>
                 <h2>联系我们</h2>
-                <p>扫码关注公众号或添加微信，获取价格更新、数据纠错与产品反馈。</p>
               </div>
             </div>
 
             <div className="qr-grid">
               <QrCard
                 title="公众号"
-                src="/qr-official.png"
+                src="/qr-official.jpg"
                 caption="扫码关注公众号，获取价格更新与产品动态。"
               />
               <QrCard
                 title="微信"
-                src="/qr-wechat.png"
+                src="/qr-wechat.jpg"
                 caption="扫码添加微信，反馈问题、数据纠错或商务合作。"
               />
             </div>
@@ -120,37 +112,6 @@ export default function HelpPage() {
                 </p>
               </li>
             </ol>
-
-            <div className="help-api">
-              <h3>常用接口</h3>
-              <div className="table-wrap">
-                <table className="price-table help-api-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">方法</th>
-                      <th scope="col">路径</th>
-                      <th scope="col">说明</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {API_ROWS.map((row) => (
-                      <tr key={row.path}>
-                        <td data-label="方法" className="mono">
-                          {row.method}
-                        </td>
-                        <td data-label="路径" className="mono">
-                          {row.path}
-                        </td>
-                        <td data-label="说明">{row.desc}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <pre className="help-code">
-                <code>curl https://agent-everything.traesite.cn/api/market</code>
-              </pre>
-            </div>
           </div>
         </section>
 
@@ -166,15 +127,12 @@ export default function HelpPage() {
 
             <ol className="help-timeline">
               {CHANGELOG.map((entry) => (
-                <li key={`${entry.date}-${entry.title}`}>
+                <li key={entry.date}>
                   <time dateTime={entry.date}>{entry.date}</time>
                   <div className="help-entry">
-                    <h3>{entry.title}</h3>
-                    <ul>
-                      {entry.highlights.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    {entry.lines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
                   </div>
                 </li>
               ))}
