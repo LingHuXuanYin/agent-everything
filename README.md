@@ -16,7 +16,7 @@
 - **四类价格视图**：GPU 裸金属、GPU 卡时、文本推理 API、图像 / 视频生成 API，外加月费套餐。
 - **价格浏览器**：分类切换、供应商筛选、关键词搜索、按价格/型号排序、USD/CNY 币种切换。
 - **对比图表**：同型号卡时价格带、文本模型输出成本、生图/生视频单次成本。
-- **实时数据 API**：站点与 Agent 共用同一份快照；API 不可用时自动回退到内置快照。
+- **实时数据 API**：服务端优先读取 Supabase，数据库不可用时按分类回退本地快照；站点与 Agent 共用同一份数据。
 - **抓取入库接口**：抓取管道可将归一化后的报价 POST 到 `/api/ingest`。
 
 ## 项目结构
@@ -29,7 +29,9 @@ agent-everything/
 ├── server/                    # Fastify 数据 API
 │   └── src/
 │       ├── index.ts           # 服务入口
-│       ├── store.ts           # 快照加载 / 查询 / 入库
+│       ├── env.ts             # 环境变量加载 / Supabase 配置
+│       ├── supabase.ts        # Supabase 只读读取（还原快照）
+│       ├── store.ts           # 快照读取（Supabase 优先 + 本地回退）/ 查询 / 入库
 │       ├── types.ts
 │       └── routes/data.ts     # /health /overview /snapshot /offers /ingest
 ├── web/                       # React + Vite 展示站
@@ -88,6 +90,19 @@ dist/
 └── run.sh
 ```
 
+### 运行环境变量
+
+| 变量 | 必填 | 说明 |
+| --- | --- | --- |
+| `SUPABASE_URL` | 建议 | Supabase 项目地址，如 `https://xxxx.supabase.co` |
+| `SUPABASE_ANON_KEY` / `SUPABASE_PUBLISHABLE_KEY` | 建议 | 只读 key，服务端优先从 Supabase 读取 |
+| `SNAPSHOT_CACHE_MS` | 否 | 快照缓存毫秒，默认 `30000`；`0` 为每次请求都读库 |
+| `PORT` | 否 | 监听端口，默认 `8000` |
+| `DATA_FILE` | 否 | 指定本地回退快照路径 |
+| `INGEST_TOKEN` | 否 | 启用 `POST /api/ingest` 写入时必填 |
+
+未配置 Supabase 时，服务端自动回退到构建产物内的 `data/snapshot.json`，站点仍完整可用；配置后优先读取数据库，五类数据（裸金属 / 卡时 / 文本 / 媒体 / 套餐）任一分类为空时仅该分类回退本地。
+
 ## 数据源
 
 当前已配置并核验的抓取来源（完整入口、字段说明与解析备注见 [data/sources.json](data/sources.json)）：
@@ -113,6 +128,8 @@ npm run crawl:check    # 静态源：只抓取并打印差异，不写文件
 npm run crawl          # 静态源：抓取并写回 data/snapshot.json
 npm run crawl:render   # 渲染源：极智算裸金属 + 共绩卡时，写回快照
 npm run capture        # 渲染源：把其余页面文本抓到 data/rendered/ 供核对
+npm run sync:supabase  # 把快照同步到 Supabase（需 service_role key）
+npm run sync:supabase:check  # 只读比对数据库与快照的五类条数
 ```
 
 - 静态解析：猿界算力（高性能 / 推理两页）、算力圈首页，按机型匹配现有记录并更新月租；
@@ -143,7 +160,7 @@ npx playwright install chromium && npx playwright install-deps chromium
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health` | 健康检查 |
-| GET | `/api/overview` | 覆盖统计与快照时间 |
+| GET | `/api/overview` | 覆盖统计、快照时间与数据来源（`source`） |
 | GET | `/api/snapshot` | 完整价格快照 |
 | GET | `/api/offers?category=&provider=&q=&limit=` | 分类查询 / 过滤 |
 | POST | `/api/ingest` | 抓取管道写入报价（需 `INGEST_TOKEN`） |
@@ -180,19 +197,17 @@ docker compose up -d --build
 
 部署环境是单进程 FunctionWeb，**实例本地文件系统不持久**：写入 `data/snapshot.json` 的改动（包括 `POST /api/ingest`）只在该实例生命周期内有效，重新部署或实例回收后丢失，多实例之间也不共享。
 
-因此当前采用「数据随构建产物发布」的方式：
+因此读取链路以 Supabase 为准：
 
-1. 抓取在构建前完成，`data/snapshot.json` 跟随源码进入构建产物；
-2. 每次更新提交到 Git，再重新部署，新版本即携带新数据；
-3. 站点读取的是 `dist/data/snapshot.json`，前端另有打包快照作为 API 不可用时的回退。
+1. 服务端启动与每个请求（缓存 `SNAPSHOT_CACHE_MS`，默认 30 秒）优先读取 Supabase 的 `providers` / `offers` / `snapshot_meta`；
+2. 数据库不可达，或某个分类在数据库中为空时，按分类回退到构建产物内的 `data/snapshot.json`；
+3. GitHub Actions 每日 08:00（北京时间）抓取并同步五类数据到 Supabase，写入时间统一为北京时间；
+4. `POST /api/ingest` 仍写入本地快照，仅用于临时 / 调试，生产以 Supabase 为准。
 
-需要更高实时性时，可改为外部存储：把快照写入数据库或对象存储（PostgreSQL、Redis、COS/OSS 等），API 启动时读取并定期刷新，写入不再依赖部署。届时 `server/src/store.ts` 只需替换读取来源。
+首次接入请在 Supabase SQL Editor 执行 [supabase/schema.sql](supabase/schema.sql)；已有库执行 [supabase/migrations/20261130-beijing-time.sql](supabase/migrations/20261130-beijing-time.sql) 把时间列迁移为北京时间。
 
 ## 数据说明
 
-`data/snapshot.json` 当前共 140 条报价，覆盖 23 家有效供应商：
-
-- **已人工核验**（2026-11-25）：GPU 裸金属 53 条、GPU 卡时 38 条、文本模型 token 19 条，均来自上表厂商官网公开报价；
-- **演示样例**：生图 / 生视频 API 18 条、月费套餐 12 条，用于展示数据结构，接入抓取管道后替换。
+`data/snapshot.json` 当前共 193 条报价，覆盖 41 家服务平台：GPU 裸金属 72 条、GPU 卡时 43 条、文本模型 token 48 条、生图 / 生视频 18 条、月费套餐 12 条。
 
 价格会随厂商调价与库存变化，实际以下单页为准。接入抓取管道后，可按 `sources.json` 的清单每日刷新并替换快照。

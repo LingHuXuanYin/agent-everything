@@ -1,6 +1,9 @@
 -- agent-everything · Supabase 表结构 + 权限
 -- 在 Supabase 控制台 → SQL Editor 中执行（可重复执行）。
 -- 数据由 scripts/sync-supabase.mjs 或 GitHub Actions 同步。
+--
+-- 时间口径：统一按北京时间（Asia/Shanghai）存储，使用 timestamp without time zone，
+-- 避免默认 UTC / timestamptz 在 Table Editor 中显示成“美国时间”。
 
 create table if not exists public.providers (
   id text primary key,
@@ -8,7 +11,8 @@ create table if not exists public.providers (
   short text,
   region text,
   homepage text,
-  updated_at timestamptz not null default now()
+  updated_at timestamp without time zone not null
+    default (now() at time zone 'Asia/Shanghai')
 );
 
 create table if not exists public.offers (
@@ -24,7 +28,8 @@ create table if not exists public.offers (
   region text,
   source_url text,
   payload jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
+  updated_at timestamp without time zone not null
+    default (now() at time zone 'Asia/Shanghai')
 );
 
 create index if not exists offers_category_idx on public.offers (category);
@@ -34,11 +39,74 @@ create index if not exists offers_price_idx on public.offers (category, price);
 create table if not exists public.snapshot_meta (
   id smallint primary key default 1 check (id = 1),
   version text,
-  snapshot_at timestamptz,
+  snapshot_at timestamp without time zone,
   rates jsonb,
   note text,
-  updated_at timestamptz not null default now()
+  updated_at timestamp without time zone not null
+    default (now() at time zone 'Asia/Shanghai')
 );
+
+-- 已有库迁移：timestamptz → 北京时间 timestamp。只在该列仍是带时区类型时执行，可重复运行。
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'providers'
+      and column_name = 'updated_at' and data_type = 'timestamp with time zone'
+  ) then
+    alter table public.providers alter column updated_at drop default;
+    alter table public.providers
+      alter column updated_at type timestamp without time zone
+      using (updated_at at time zone 'Asia/Shanghai');
+    alter table public.providers
+      alter column updated_at set default (now() at time zone 'Asia/Shanghai');
+  end if;
+end $$;
+
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'offers'
+      and column_name = 'updated_at' and data_type = 'timestamp with time zone'
+  ) then
+    alter table public.offers alter column updated_at drop default;
+    alter table public.offers
+      alter column updated_at type timestamp without time zone
+      using (updated_at at time zone 'Asia/Shanghai');
+    alter table public.offers
+      alter column updated_at set default (now() at time zone 'Asia/Shanghai');
+  end if;
+end $$;
+
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'snapshot_meta'
+      and column_name = 'snapshot_at' and data_type = 'timestamp with time zone'
+  ) then
+    alter table public.snapshot_meta
+      alter column snapshot_at type timestamp without time zone
+      using (snapshot_at at time zone 'Asia/Shanghai');
+  end if;
+end $$;
+
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'snapshot_meta'
+      and column_name = 'updated_at' and data_type = 'timestamp with time zone'
+  ) then
+    alter table public.snapshot_meta alter column updated_at drop default;
+    alter table public.snapshot_meta
+      alter column updated_at type timestamp without time zone
+      using (updated_at at time zone 'Asia/Shanghai');
+    alter table public.snapshot_meta
+      alter column updated_at set default (now() at time zone 'Asia/Shanghai');
+  end if;
+end $$;
 
 alter table public.providers enable row level security;
 alter table public.offers enable row level security;

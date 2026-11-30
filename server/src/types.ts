@@ -9,6 +9,9 @@ export type Currency = 'USD' | 'CNY';
 
 export type Availability = 'available' | 'limited' | 'waitlist';
 
+/** 快照实际来源：supabase 优先，缺失时回退本地文件或两者混合。 */
+export type DataSource = 'supabase' | 'local' | 'mixed';
+
 export interface Meta {
   version: string;
   snapshotAt: string;
@@ -104,4 +107,5 @@ export interface Overview {
   records: number;
   categories: number;
   counts: Record<Category, number>;
+  source?: DataSource;
 }

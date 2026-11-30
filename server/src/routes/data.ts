@@ -3,6 +3,7 @@ import {
   getDataFile,
   getOverview,
   getSnapshot,
+  getSnapshotEntry,
   isCategory,
   queryCategory,
   upsertRows,
@@ -14,11 +15,15 @@ interface IngestBody {
 }
 
 export async function dataRoutes(app: FastifyInstance) {
-  app.get('/health', async () => ({
-    status: 'ok',
-    uptime: process.uptime(),
-    snapshotAt: getSnapshot().meta.snapshotAt,
-  }));
+  app.get('/health', async () => {
+    const { data, source } = await getSnapshotEntry();
+    return {
+      status: 'ok',
+      uptime: process.uptime(),
+      source,
+      snapshotAt: data.meta.snapshotAt,
+    };
+  });
 
   app.get('/overview', async () => getOverview());
 
@@ -40,7 +45,7 @@ export async function dataRoutes(app: FastifyInstance) {
       });
     }
 
-    const rows = queryCategory(category, {
+    const rows = await queryCategory(category, {
       provider,
       q,
       limit: limit ? Number(limit) : undefined,

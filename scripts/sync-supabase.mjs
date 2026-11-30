@@ -21,7 +21,14 @@ const SNAPSHOT = path.join(ROOT, 'data/snapshot.json');
 const SQL_OUT = path.join(ROOT, 'supabase/seed.sql');
 const DRY_RUN = process.argv.includes('--dry-run');
 const SQL_MODE = process.argv.includes('--sql');
+const CHECK = process.argv.includes('--check');
 const CHUNK_SIZE = 200;
+
+/** 统一使用北京时间（+08:00）写入数据库，避免默认 UTC 造成的时差。 */
+function nowShanghaiIso() {
+  const shifted = new Date(Date.now() + 8 * 3600_000);
+  return `${shifted.toISOString().slice(0, 19)}+08:00`;
+}
 
 function loadEnvFile(file) {
   if (!fs.existsSync(file)) return;
@@ -88,13 +95,14 @@ const CATEGORY_MAP = [
 ];
 
 function buildRows(snapshot) {
+  const now = nowShanghaiIso();
   const providers = snapshot.providers.map((provider) => ({
     id: provider.id,
     name: provider.name,
     short: provider.short ?? null,
     region: provider.region ?? null,
     homepage: provider.homepage ?? null,
-    updated_at: new Date().toISOString(),
+    updated_at: now,
   }));
 
   const offers = [];
@@ -111,7 +119,7 @@ function buildRows(snapshot) {
         region: row.region ?? null,
         source_url: row.sourceUrl ?? null,
         payload: row,
-        updated_at: new Date().toISOString(),
+        updated_at: now,
       });
     }
   }
@@ -122,10 +130,19 @@ function buildRows(snapshot) {
     snapshot_at: snapshot.meta.snapshotAt,
     rates: snapshot.meta.rates,
     note: snapshot.meta.note,
-    updated_at: new Date().toISOString(),
+    updated_at: now,
   };
 
   return { providers, offers, meta };
+}
+
+/** 按分类统计快照中的记录数，用于同步日志与 --check 校验。 */
+function countByCategory(snapshot) {
+  const counts = {};
+  for (const mapping of CATEGORY_MAP) {
+    counts[mapping.category] = (snapshot[mapping.key] ?? []).length;
+  }
+  return counts;
 }
 
 function chunks(items, size) {
@@ -148,9 +165,10 @@ function sqlJson(value) {
 }
 
 function buildSeedSql(snapshot, { providers, offers, meta }) {
+  const nowSql = "(now() at time zone 'Asia/Shanghai')";
   const lines = [];
   lines.push('-- 由 scripts/sync-supabase.mjs --sql 生成，可直接粘贴到 Supabase SQL Editor 执行');
-  lines.push(`-- snapshotAt: ${snapshot.meta.snapshotAt}`);
+  lines.push(`-- snapshotAt: ${snapshot.meta.snapshotAt}（北京时间）`);
   lines.push('begin;');
   lines.push('');
   lines.push('insert into public.providers (id, name, short, region, homepage, updated_at) values');
@@ -158,12 +176,12 @@ function buildSeedSql(snapshot, { providers, offers, meta }) {
     providers
       .map(
         (row) =>
-          `  (${sqlValue(row.id)}, ${sqlValue(row.name)}, ${sqlValue(row.short)}, ${sqlValue(row.region)}, ${sqlValue(row.homepage)}, now())`,
+          `  (${sqlValue(row.id)}, ${sqlValue(row.name)}, ${sqlValue(row.short)}, ${sqlValue(row.region)}, ${sqlValue(row.homepage)}, ${nowSql})`,
       )
       .join(',\n'),
   );
   lines.push(
-    'on conflict (id) do update set name = excluded.name, short = excluded.short, region = excluded.region, homepage = excluded.homepage, updated_at = now();',
+    `on conflict (id) do update set name = excluded.name, short = excluded.short, region = excluded.region, homepage = excluded.homepage, updated_at = ${nowSql};`,
   );
   lines.push('');
   lines.push(
@@ -173,26 +191,103 @@ function buildSeedSql(snapshot, { providers, offers, meta }) {
     offers
       .map(
         (row) =>
-          `  (${sqlValue(row.id)}, ${sqlValue(row.provider_id)}, ${sqlValue(row.category)}, ${sqlValue(row.title)}, ${sqlNumber(row.price)}, ${sqlValue(row.currency)}, ${sqlValue(row.unit)}, ${sqlValue(row.region)}, ${sqlValue(row.source_url)}, ${sqlJson(row.payload)}, now())`,
+          `  (${sqlValue(row.id)}, ${sqlValue(row.provider_id)}, ${sqlValue(row.category)}, ${sqlValue(row.title)}, ${sqlNumber(row.price)}, ${sqlValue(row.currency)}, ${sqlValue(row.unit)}, ${sqlValue(row.region)}, ${sqlValue(row.source_url)}, ${sqlJson(row.payload)}, ${nowSql})`,
       )
       .join(',\n'),
   );
   lines.push(
-    'on conflict (id) do update set provider_id = excluded.provider_id, category = excluded.category, title = excluded.title, price = excluded.price, currency = excluded.currency, unit = excluded.unit, region = excluded.region, source_url = excluded.source_url, payload = excluded.payload, updated_at = now();',
+    `on conflict (id) do update set provider_id = excluded.provider_id, category = excluded.category, title = excluded.title, price = excluded.price, currency = excluded.currency, unit = excluded.unit, region = excluded.region, source_url = excluded.source_url, payload = excluded.payload, updated_at = ${nowSql};`,
   );
   lines.push('');
   lines.push(
     'insert into public.snapshot_meta (id, version, snapshot_at, rates, note, updated_at) values',
   );
   lines.push(
-    `  (1, ${sqlValue(meta.version)}, ${sqlValue(meta.snapshot_at)}::timestamptz, ${sqlJson(meta.rates)}, ${sqlValue(meta.note)}, now())`,
+    `  (1, ${sqlValue(meta.version)}, ${sqlValue(meta.snapshot_at)}::timestamp, ${sqlJson(meta.rates)}, ${sqlValue(meta.note)}, ${nowSql})`,
   );
   lines.push(
-    'on conflict (id) do update set version = excluded.version, snapshot_at = excluded.snapshot_at, rates = excluded.rates, note = excluded.note, updated_at = now();',
+    `on conflict (id) do update set version = excluded.version, snapshot_at = excluded.snapshot_at, rates = excluded.rates, note = excluded.note, updated_at = ${nowSql};`,
   );
   lines.push('');
   lines.push('commit;');
   return `${lines.join('\n')}\n`;
+}
+
+async function createSupabaseClient() {
+  const { createClient } = await import('@supabase/supabase-js');
+  return createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+/** --check：只读比对数据库与快照的分类条数、快照时间。 */
+async function checkDatabase(snapshot) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    console.error('--check 需要 SUPABASE_URL 与可读 key（publishable / anon / service_role）');
+    process.exit(2);
+  }
+
+  const expected = countByCategory(snapshot);
+  const client = await createSupabaseClient();
+  let ok = true;
+
+  console.log('\n[check] 数据库分类条数：');
+  for (const mapping of CATEGORY_MAP) {
+    const { count, error } = await client
+      .from('offers')
+      .select('id', { count: 'exact', head: true })
+      .eq('category', mapping.category);
+    if (error) {
+      console.error(`  查询失败 ${mapping.category}：${error.message}`);
+      ok = false;
+      continue;
+    }
+    const actual = count ?? 0;
+    const want = expected[mapping.category];
+    const mark = actual === want ? 'OK' : 'MISMATCH';
+    if (actual !== want) ok = false;
+    console.log(
+      `  ${mark.padEnd(8)} ${mapping.category.padEnd(14)} 数据库 ${actual} / 快照 ${want}`,
+    );
+  }
+
+  const { count: providerCount, error: providerError } = await client
+    .from('providers')
+    .select('id', { count: 'exact', head: true });
+  if (providerError) {
+    console.error(`  查询失败 providers：${providerError.message}`);
+    ok = false;
+  } else {
+    const actual = providerCount ?? 0;
+    const want = snapshot.providers.length;
+    if (actual !== want) ok = false;
+    console.log(
+      `  ${(actual === want ? 'OK' : 'MISMATCH').padEnd(8)} ${'providers'.padEnd(14)} 数据库 ${actual} / 快照 ${want}`,
+    );
+  }
+
+  const { data: metaRows, error: metaError } = await client
+    .from('snapshot_meta')
+    .select('snapshot_at, updated_at')
+    .eq('id', 1);
+  if (metaError) {
+    console.error(`  查询失败 snapshot_meta：${metaError.message}`);
+    ok = false;
+  } else if (!metaRows || metaRows.length === 0) {
+    console.error('  snapshot_meta 缺少 id=1 记录');
+    ok = false;
+  } else {
+    console.log(
+      `  snapshot_meta snapshot_at=${metaRows[0].snapshot_at} updated_at=${metaRows[0].updated_at}`,
+    );
+  }
+
+  if (ok) {
+    console.log('\n[check] 五类数据齐全，条数与快照一致。');
+  } else {
+    console.error('\n[check] 数据库与快照不一致，请重新执行同步。');
+    process.exitCode = 1;
+  }
 }
 
 async function main() {
@@ -203,13 +298,14 @@ async function main() {
   console.log(
     `快照 ${snapshot.meta.snapshotAt}：providers ${providers.length}，offers ${offers.length}`,
   );
+  console.log('分类条数：', countByCategory(snapshot));
+
+  if (CHECK) {
+    await checkDatabase(snapshot);
+    return;
+  }
 
   if (DRY_RUN) {
-    const byCategory = offers.reduce((acc, offer) => {
-      acc[offer.category] = (acc[offer.category] ?? 0) + 1;
-      return acc;
-    }, {});
-    console.log('[dry-run] 分类条数：', byCategory);
     console.log('[dry-run] 未写库、未生成文件。');
     return;
   }
@@ -236,10 +332,7 @@ async function main() {
     process.exit(2);
   }
 
-  const { createClient } = await import('@supabase/supabase-js');
-  const client = createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const client = await createSupabaseClient();
 
   for (const part of chunks(providers, CHUNK_SIZE)) {
     const { error } = await client.from('providers').upsert(part, { onConflict: 'id' });
@@ -251,13 +344,13 @@ async function main() {
     const { error } = await client.from('offers').upsert(part, { onConflict: 'id' });
     if (error) throw new Error(`offers 写入失败：${error.message}`);
   }
-  console.log(`[OK] offers：${offers.length} 条`);
+  console.log(`[OK] offers：${offers.length} 条（${JSON.stringify(countByCategory(snapshot))}）`);
 
   const { error: metaError } = await client
     .from('snapshot_meta')
     .upsert(meta, { onConflict: 'id' });
   if (metaError) throw new Error(`snapshot_meta 写入失败：${metaError.message}`);
-  console.log(`[OK] snapshot_meta：${meta.snapshot_at}`);
+  console.log(`[OK] snapshot_meta：${meta.snapshot_at}（北京时间）`);
 
   console.log('\n同步完成。');
 }

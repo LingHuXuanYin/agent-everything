@@ -12,8 +12,11 @@ import path from 'node:path';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import fastifyStatic from '@fastify/static';
+import { loadEnv } from './env.js';
 import { dataRoutes } from './routes/data.js';
-import { getDataFile, getSnapshot } from './store.js';
+import { getDataFile, getSnapshotEntry } from './store.js';
+
+loadEnv();
 
 const PORT = Number(process.env.PORT ?? 3001);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -73,9 +76,9 @@ async function bootstrap() {
 
   try {
     await app.listen({ port: PORT, host: HOST });
-    const snapshot = getSnapshot();
+    const { data: snapshot, source } = await getSnapshotEntry();
     app.log.info(`🚀 agent-everything API · http://localhost:${PORT}`);
-    app.log.info(`📦 数据文件：${getDataFile()}`);
+    app.log.info(`📦 数据来源：${source} · 本地快照：${getDataFile()}`);
     app.log.info(
       `📊 ${snapshot.gpuBaremetal.length + snapshot.gpuHourly.length + snapshot.textModels.length + snapshot.mediaModels.length + snapshot.plans.length} 条报价 · ${snapshot.meta.snapshotAt}`,
     );
