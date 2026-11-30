@@ -14,7 +14,7 @@ export function Nav({ live }: { live: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const onMarket = location.pathname.startsWith('/market');
+  const onHelp = location.pathname.startsWith('/help');
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
   );
@@ -50,8 +50,8 @@ export function Nav({ live }: { live: boolean }) {
               {link.label}
             </a>
           ))}
-          <Link className={onMarket ? 'is-active' : undefined} to="/market">
-            行情
+          <Link className={onHelp ? 'is-active' : undefined} to="/help">
+            帮助
           </Link>
         </nav>
 
@@ -72,9 +72,9 @@ export function Nav({ live }: { live: boolean }) {
             <i aria-hidden="true" />
             {live ? 'LIVE' : 'SNAPSHOT'}
           </span>
-          <a className="btn btn-primary btn-sm" href="/#prices">
-            浏览价格
-          </a>
+          <Link className="btn btn-primary btn-sm" to="/market">
+            算力行情
+          </Link>
           <button
             type="button"
             className={`nav-toggle${open ? ' is-open' : ''}`}
@@ -92,7 +92,10 @@ export function Nav({ live }: { live: boolean }) {
 
       <div id="mobile-nav" className={`nav-mobile${open ? ' is-open' : ''}`}>
         <Link to="/market" onClick={() => setOpen(false)}>
-          行情
+          算力行情
+        </Link>
+        <Link to="/help" onClick={() => setOpen(false)}>
+          帮助
         </Link>
         {LINKS.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>

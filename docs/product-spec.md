@@ -29,6 +29,13 @@
 - 每日区间口径：不设开盘 / 收盘价；`low` / `high` 取当日该卡在全部渠道、全部区域报价中的最低 / 最高，`mid` 为当日报价中位数（参考）。无当日报价时沿用前一日区间并标记「沿用前一日」。
 - 历史来自 Git 中每次 `data/snapshot.json` 提交，由 `npm run market:backfill` 回填为 `data/market-history.json`；新的一天在下一个交易日刷新后自动追加。
 
+## 帮助中心（/help）
+
+- 联系我们：公众号与微信两张二维码卡片；图片放在 `src/web/public/qr-official.png` 与 `qr-wechat.png`，缺失时显示占位框。
+- 使用手册：从首页看全貌、浏览与筛选报价、查看算力行情、进入单卡详情、通过 API 接入五步。
+- 迭代记录：由产品团队手动维护的 `src/web/src/data/changelog.ts`，按上线时间倒序展示，与 Git 提交历史无关。
+- 顶部导航：「算力行情」按钮进入 `/market`，「帮助」进入 `/help`。
+
 ## API 用法
 
 ```bash

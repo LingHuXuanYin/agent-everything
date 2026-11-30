@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import MarketPage from './pages/MarketPage';
 import MarketCardPage from './pages/MarketCardPage';
+import HelpPage from './pages/HelpPage';
 import './styles.css';
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/market" element={<MarketPage />} />
       <Route path="/market/card/:key" element={<MarketCardPage />} />
+      <Route path="/help" element={<HelpPage />} />
       <Route path="*" element={<HomePage />} />
     </Routes>
   );
