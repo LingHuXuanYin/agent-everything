@@ -4,6 +4,9 @@ on:
   schedule:
     # 每天 00:00 UTC = 北京时间 08:00
     - cron: '0 0 * * *'
+  # 临时：用于本次验证后移除，避免每次推送都跑完整抓取
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
