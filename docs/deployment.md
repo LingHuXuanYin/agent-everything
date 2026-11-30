@@ -12,7 +12,7 @@
 | --- | --- |
 | `src/shared/` | 类型、分类常量、格式化工具，前后端共用 |
 | `src/features/snapshot/` | 框架无关、无状态逻辑：查询、合并、Supabase 读取器、增量写入 |
-| `src/features/market/` | 行情纯逻辑：报价归一化、日 K 聚合、分组与筛选 |
+| `src/features/market/` | 行情纯逻辑：报价归一化、每日区间聚合、筛选与排序 |
 | `src/backend/` | Fastify 路由、环境变量、本地快照文件、行情历史文件、缓存与读取编排（TypeScript） |
 | `src/web/` | React + Vite 展示站，含自身 `tsconfig.json`、`vite.config.ts`、`Dockerfile`、`nginx.conf` |
 | `scripts/` | 抓取与同步工具，保留在项目根（非运行时业务源码） |

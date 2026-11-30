@@ -1,11 +1,12 @@
 /**
  * 行情归一化（src/features，纯函数）。
  *
- * 把 Snapshot 中某一计费方式的报价，按「卡型 × 渠道」聚合成：
- *   - 当前区域报价（详情页表格）
- *   - 当日一根日 K（收盘 = 各区域最后报价的中位数）
+ * 把 Snapshot 中某一计费方式的报价，按卡型聚合为：
+ *   - 当前各渠道 / 区域报价（详情页表格）
+ *   - 当日价格区间（low / high，另存 mid / avg 供参考）
  *
  * 价格统一折算到 CNY，并按 GPU 数量摊成单卡价格，保证跨整机 / 单卡可比。
+ * 行情标的是「卡型 × 计费方式」，渠道只作为当日报价来源。
  */
 
 import type {
@@ -28,9 +29,6 @@ type GpuOffer = GpuBaremetalOffer | GpuHourlyOffer;
 export interface MarketSeriesMeta {
   key: string;
   mode: MarketMode;
-  providerId: string;
-  providerShort: string;
-  providerName: string;
   gpu: string;
   vramGb: number;
   currency: Currency;
@@ -40,7 +38,6 @@ export interface MarketSeriesMeta {
 export interface MarketDayQuote extends MarketQuote {
   key: string;
   mode: MarketMode;
-  providerId: string;
   gpu: string;
 }
 
@@ -53,9 +50,9 @@ export interface MarketDay {
   quotes: Record<string, MarketDayQuote[]>;
 }
 
-/** 标的键：模式 + 渠道 + 卡型。 */
-export function instrumentKey(mode: MarketMode, providerId: string, gpu: string): string {
-  return `${mode}:${providerId}:${gpu}`;
+/** 标的键：计费方式 + 卡型 + 显存（避免 40GB / 80GB 混在同一区间）。 */
+export function instrumentKey(mode: MarketMode, gpu: string, vramGb: number): string {
+  return `${mode}:${gpu}:${vramGb}`;
 }
 
 /** 折算为 CNY。 */
@@ -77,21 +74,6 @@ function median(values: number[]): number {
   return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
 }
 
-/** 取出现次数最多的值，次数相同取较大值。 */
-function modeValue(values: number[]): number {
-  const count = new Map<number, number>();
-  for (const value of values) count.set(value, (count.get(value) ?? 0) + 1);
-  let best = values[0] ?? 1;
-  let bestCount = -1;
-  for (const [value, times] of count) {
-    if (times > bestCount || (times === bestCount && value > best)) {
-      best = value;
-      bestCount = times;
-    }
-  }
-  return best;
-}
-
 /** 汇总可用状态：只要有一个可租即 available。 */
 function mergeAvailability(values: Availability[]): Availability {
   if (values.includes('available')) return 'available';
@@ -102,7 +84,7 @@ function mergeAvailability(values: Availability[]): Availability {
 /**
  * 用单个快照构建当日行情。
  * 入参：完整 Snapshot、计费方式。
- * 返回：当日各标的的日 K、标的元信息与区域报价；无报价的计费方式返回空集合。
+ * 返回：当日各卡型的价格区间、标的元信息与渠道报价。
  */
 export function buildMarketDay(snapshot: Snapshot, mode: MarketMode): MarketDay {
   const date = snapshot.meta.snapshotAt.slice(0, 10);
@@ -113,7 +95,7 @@ export function buildMarketDay(snapshot: Snapshot, mode: MarketMode): MarketDay 
   const groups = new Map<string, GpuOffer[]>();
   for (const offer of offers) {
     if (!offer.gpu || !(offer.price > 0)) continue;
-    const key = instrumentKey(mode, offer.providerId, offer.gpu);
+    const key = instrumentKey(mode, offer.gpu, offer.vramGb);
     const list = groups.get(key);
     if (list) list.push(offer);
     else groups.set(key, [offer]);
@@ -124,25 +106,23 @@ export function buildMarketDay(snapshot: Snapshot, mode: MarketMode): MarketDay 
   const quotes: Record<string, MarketDayQuote[]> = {};
 
   for (const [key, group] of groups) {
-    const providerId = group[0].providerId;
     const gpu = group[0].gpu;
-    const provider = providers.get(providerId);
-
     const unitPrices: number[] = [];
-    const regionLast = new Map<string, number>();
     const dayQuotes: MarketDayQuote[] = [];
 
     for (const offer of group) {
+      const provider = providers.get(offer.providerId);
       const gpuCount = offer.gpuCount > 0 ? offer.gpuCount : 1;
       const unitPrice = round(toCny(offer.price, offer.currency, cnyRate) / gpuCount);
       unitPrices.push(unitPrice);
-      regionLast.set(offer.region, unitPrice);
       dayQuotes.push({
         key,
         mode,
-        providerId,
         gpu,
         id: offer.id,
+        providerId: offer.providerId,
+        providerShort: provider?.short ?? offer.providerId,
+        providerName: provider?.name ?? offer.providerId,
         region: offer.region,
         unitPrice,
         price: offer.price,
@@ -154,30 +134,25 @@ export function buildMarketDay(snapshot: Snapshot, mode: MarketMode): MarketDay 
       });
     }
 
-    const close = round(median([...regionLast.values()]));
-    const high = round(Math.max(...unitPrices));
-    const low = round(Math.min(...unitPrices));
-    const avg = round(unitPrices.reduce((sum, value) => sum + value, 0) / unitPrices.length);
+    const regionCount = new Set(dayQuotes.map((quote) => quote.region)).size;
+    const providerCount = new Set(dayQuotes.map((quote) => quote.providerId)).size;
 
     bars[key] = {
       date,
-      open: close,
-      high,
-      low,
-      close,
-      avg,
+      low: round(Math.min(...unitPrices)),
+      high: round(Math.max(...unitPrices)),
+      mid: round(median(unitPrices)),
+      avg: round(unitPrices.reduce((sum, value) => sum + value, 0) / unitPrices.length),
       sampleCount: unitPrices.length,
-      regionCount: regionLast.size,
+      regionCount,
+      providerCount,
     };
 
     metas[key] = {
       key,
       mode,
-      providerId,
-      providerShort: provider?.short ?? providerId,
-      providerName: provider?.name ?? providerId,
       gpu,
-      vramGb: Math.max(...group.map((offer) => offer.vramGb)),
+      vramGb: group[0].vramGb,
       currency: 'CNY',
     };
 
@@ -188,9 +163,9 @@ export function buildMarketDay(snapshot: Snapshot, mode: MarketMode): MarketDay 
 }
 
 /**
- * 由标的元信息 + 当前报价 + 日 K 序列组装列表项。
- * 入参：元信息、当日报价、已排序的 K 线。
- * 返回：MarketInstrument；无 K 线时价格为 0。
+ * 由标的元信息 + 当前渠道报价 + 区间序列组装列表项。
+ * 入参：元信息、当日全部报价、已排序的区间序列。
+ * 返回：MarketInstrument；无序列时区间为 0。
  */
 export function buildInstrument(
   meta: MarketSeriesMeta,
@@ -198,26 +173,21 @@ export function buildInstrument(
   bars: MarketBar[],
 ): MarketInstrument {
   const latest = bars[bars.length - 1];
-  const prev = bars[bars.length - 2];
-  const price = latest?.close ?? 0;
-  const changePct = prev && prev.close > 0 ? (latest.close - prev.close) / prev.close : null;
   const regions = [...new Set(quotes.map((quote) => quote.region))].sort((a, b) =>
     a.localeCompare(b, 'zh-Hans-CN'),
   );
-  const gpuCounts = quotes.map((quote) => quote.gpuCount);
 
   return {
     key: meta.key,
     mode: meta.mode,
-    providerId: meta.providerId,
-    providerShort: meta.providerShort,
-    providerName: meta.providerName,
     gpu: meta.gpu,
     vramGb: meta.vramGb,
-    gpuCount: gpuCounts.length > 0 ? modeValue(gpuCounts) : 1,
-    price,
+    low: latest?.low ?? 0,
+    high: latest?.high ?? 0,
+    mid: latest?.mid ?? 0,
+    avg: latest?.avg ?? 0,
     currency: meta.currency,
-    changePct,
+    channelCount: new Set(quotes.map((quote) => quote.providerId)).size,
     regionCount: regions.length,
     quoteCount: quotes.length,
     availability: mergeAvailability(quotes.map((quote) => quote.availability)),

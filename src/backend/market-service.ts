@@ -2,7 +2,7 @@
  * 行情服务（src/backend）。
  *
  * 合并「当前快照」与「Git 回填的历史」：
- *   - 每个计费方式用当前快照聚合出当日日 K；
+ *   - 每个计费方式用当前快照聚合出当日价格区间；
  *   - 历史序列按日期合并，当日无报价的标的沿用前收并标记 stale；
  *   - 结果缓存 60 秒，避免每次请求重复聚合。
  */
@@ -30,9 +30,6 @@ function metaOf(series: MarketSeries): MarketSeriesMeta {
   return {
     key: series.key,
     mode: series.mode,
-    providerId: series.providerId,
-    providerShort: series.providerShort,
-    providerName: series.providerName,
     gpu: series.gpu,
     vramGb: series.vramGb,
     currency: series.currency,
@@ -40,7 +37,7 @@ function metaOf(series: MarketSeries): MarketSeriesMeta {
 }
 
 /**
- * 获取完整行情：标的列表 + 日 K 序列。
+ * 获取完整行情：卡型列表 + 每日区间序列。
  * 返回：MarketResponse；历史文件缺失时仅返回当前快照聚合结果。
  */
 export async function getMarket(): Promise<MarketResponse> {

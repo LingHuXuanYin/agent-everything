@@ -1,11 +1,11 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { MarketMode } from '../../../shared/market-types';
 import { sliceBars } from '../../../features/market/candle';
-import { formatNumber, formatPercent } from '../../../shared/format';
+import { formatNumber } from '../../../shared/format';
 import { AvailabilityTag } from '../components/Bits';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
-import { Candlestick } from '../components/MarketViz';
+import { RangeChart } from '../components/MarketViz';
 import { useMarket } from '../lib/useMarket';
 
 const RANGES = [
@@ -21,19 +21,9 @@ const MODE_LABEL: Record<MarketMode, string> = {
 };
 
 const UNIT: Record<MarketMode, string> = {
-  hourly: '/卡时',
-  monthly: '/卡·月',
+  hourly: '元/卡时',
+  monthly: '元/卡·月',
 };
-
-function toneOf(change: number | null): string {
-  if (change === null || change === 0) return 'is-flat';
-  return change > 0 ? 'is-up' : 'is-down';
-}
-
-function changeText(change: number | null): string {
-  if (change === null) return '—';
-  return formatPercent(change);
-}
 
 export default function MarketCardPage() {
   const { key = '' } = useParams();
@@ -67,7 +57,7 @@ export default function MarketCardPage() {
           </div>
         ) : !instrument || !latest ? (
           <div className="container market-state">
-            <p>未找到该标的，可能已从最新快照中移除。</p>
+            <p>未找到该卡型，可能已从最新快照中移除。</p>
             <Link className="btn btn-ghost btn-sm" to="/market">
               返回行情列表
             </Link>
@@ -84,53 +74,53 @@ export default function MarketCardPage() {
                   <div className="detail-title">
                     <p className="eyebrow">
                       <span className="pulse" aria-hidden="true" />
-                      {MODE_LABEL[instrument.mode]} · {instrument.providerName}
+                      {MODE_LABEL[instrument.mode]} · 全渠道区间
                     </p>
                     <h1>{instrument.gpu}</h1>
                     <p className="detail-sub">
-                      {instrument.vramGb} GB · {instrument.gpuCount} 卡 · {instrument.regionCount}{' '}
-                      个区域 · {instrument.quoteCount} 条报价
-                      {instrument.stale ? <em className="badge-stale">沿用前收</em> : null}
+                      {instrument.vramGb} GB · {instrument.channelCount} 渠道 ·{' '}
+                      {instrument.regionCount} 区域 · {instrument.quoteCount} 条报价
+                      {instrument.stale ? <em className="badge-stale">沿用前一日</em> : null}
                     </p>
                   </div>
-                  <div className="detail-quote">
-                    <strong>¥{formatNumber(instrument.price)}</strong>
+                  <div className="detail-quote detail-range">
+                    <strong>
+                      ¥{formatNumber(instrument.low)}
+                      <span className="range-dash">–</span>¥{formatNumber(instrument.high)}
+                    </strong>
                     <small>{UNIT[instrument.mode]}</small>
-                    <span className={`detail-change ${toneOf(instrument.changePct)}`}>
-                      {changeText(instrument.changePct)}
-                    </span>
-                    <span className="detail-date">{latest.date} 收盘</span>
+                    <span className="detail-date">{latest.date} 全渠道最低 ~ 最高</span>
                   </div>
                 </div>
 
                 <div className="detail-stats">
                   <div className="dstat">
-                    <span>开盘</span>
-                    <b>{formatNumber(latest.open)}</b>
+                    <span>今日最低</span>
+                    <b>{formatNumber(latest.low)}</b>
                   </div>
                   <div className="dstat">
-                    <span>最高</span>
-                    <b className="is-up">{formatNumber(latest.high)}</b>
+                    <span>今日最高</span>
+                    <b>{formatNumber(latest.high)}</b>
                   </div>
                   <div className="dstat">
-                    <span>最低</span>
-                    <b className="is-down">{formatNumber(latest.low)}</b>
+                    <span>报价中位</span>
+                    <b>{formatNumber(latest.mid)}</b>
                   </div>
                   <div className="dstat">
-                    <span>收盘</span>
-                    <b>{formatNumber(latest.close)}</b>
-                  </div>
-                  <div className="dstat">
-                    <span>均价</span>
+                    <span>报价均值</span>
                     <b>{formatNumber(latest.avg)}</b>
                   </div>
                   <div className="dstat">
-                    <span>日报价样本</span>
+                    <span>报价样本</span>
                     <b>{latest.sampleCount}</b>
                   </div>
                   <div className="dstat">
                     <span>覆盖区域</span>
                     <b>{latest.regionCount}</b>
+                  </div>
+                  <div className="dstat">
+                    <span>覆盖渠道</span>
+                    <b>{latest.providerCount}</b>
                   </div>
                 </div>
               </div>
@@ -141,8 +131,10 @@ export default function MarketCardPage() {
                 <div className="detail-panel chart-panel">
                   <div className="panel-head">
                     <div>
-                      <h2>日 K 线</h2>
-                      <p className="panel-sub">收盘价 = 当日各区域最后报价的中位数</p>
+                      <h2>每日价格区间</h2>
+                      <p className="panel-sub">
+                        每根柱子 = 当日该卡在全部渠道中的最低价到最高价
+                      </p>
                     </div>
                     <div className="range-toggle" role="group" aria-label="时间区间">
                       {RANGES.map((range) => (
@@ -169,12 +161,12 @@ export default function MarketCardPage() {
                     </div>
                   </div>
 
-                  <Candlestick bars={visible} />
+                  <RangeChart bars={visible} unit={UNIT[instrument.mode]} />
 
                   {bars.length < 2 ? (
                     <p className="chart-note">
                       历史自 {bars[0]?.date ?? latest.date} 起累积，目前只有 1 个交易日；
-                      每日刷新后会自动追加新的 K 线。
+                      每日刷新后会自动追加新的区间。
                     </p>
                   ) : null}
                 </div>
@@ -188,16 +180,16 @@ export default function MarketCardPage() {
                         <dd>{MODE_LABEL[instrument.mode]}</dd>
                       </div>
                       <div>
-                        <dt>渠道</dt>
-                        <dd>{instrument.providerName}</dd>
-                      </div>
-                      <div>
                         <dt>卡型</dt>
                         <dd>{instrument.gpu}</dd>
                       </div>
                       <div>
                         <dt>显存</dt>
                         <dd>{instrument.vramGb} GB</dd>
+                      </div>
+                      <div>
+                        <dt>在售渠道</dt>
+                        <dd>{instrument.channelCount} 个</dd>
                       </div>
                       <div>
                         <dt>覆盖区域</dt>
@@ -213,11 +205,12 @@ export default function MarketCardPage() {
                   <div className="side-card">
                     <h3>数据口径</h3>
                     <p>
-                      日 K 的 open 取前一日收盘，close 取当日各区域最后报价的中位数，
-                      high / low 取当日全部报价的最高 / 最低。无当日报价时沿用前收并标记「沿用前收」。
+                      每个交易日不设开盘 / 收盘价：最低价与最高价取当日该卡在全部渠道、全部区域报价中的极值，
+                      中位数为当日报价的中位数，仅作参考。
                     </p>
                     <p>
-                      价格统一折算为 CNY：卡时按「元 / 卡时」，整机按整机月租摊薄为「元 / 卡·月」。
+                      价格统一折算为 CNY，并按 GPU 数量摊薄为「元 / 卡时」或「元 / 卡·月」。
+                      当日无报价时沿用前一日区间并标记「沿用前一日」。
                     </p>
                   </div>
                 </aside>
@@ -227,25 +220,21 @@ export default function MarketCardPage() {
                 <div className="detail-panel">
                   <div className="panel-head">
                     <div>
-                      <h2>当前区域报价</h2>
+                      <h2>各渠道报价</h2>
                       <p className="panel-sub">
-                        {latest.date} 快照 · {instrument.quoteCount} 条原始报价
+                        {latest.date} 快照 · {instrument.quoteCount} 条原始报价 · 按折合单价升序
                       </p>
                     </div>
-                    <span className={`badge-mode ${toneOf(instrument.changePct)}`}>
-                      {changeText(instrument.changePct)}
-                    </span>
                   </div>
 
                   {instrument.quotes.length === 0 ? (
-                    <div className="market-state">
-                      今日无该标的报价，价格沿用前收。
-                    </div>
+                    <div className="market-state">今日无该卡型报价，区间沿用前一日。</div>
                   ) : (
                     <div className="table-wrap">
                       <table className="price-table quote-table">
                         <thead>
                           <tr>
+                            <th scope="col">渠道</th>
                             <th scope="col">区域</th>
                             <th scope="col">规格</th>
                             <th scope="col" className="num">
@@ -263,6 +252,9 @@ export default function MarketCardPage() {
                             .sort((a, b) => a.unitPrice - b.unitPrice)
                             .map((quote) => (
                               <tr key={quote.id}>
+                                <td data-label="渠道">
+                                  <span className="mkt-provider">{quote.providerShort}</span>
+                                </td>
                                 <td data-label="区域" className="mono">
                                   {quote.region}
                                 </td>
@@ -280,7 +272,9 @@ export default function MarketCardPage() {
                                 <td data-label="折合单价" className="num">
                                   <span className="num-main">
                                     ¥{formatNumber(quote.unitPrice)}
-                                    <small>{UNIT[instrument.mode]}</small>
+                                    <small>
+                                      {instrument.mode === 'hourly' ? '/卡时' : '/卡·月'}
+                                    </small>
                                   </span>
                                 </td>
                                 <td data-label="状态">

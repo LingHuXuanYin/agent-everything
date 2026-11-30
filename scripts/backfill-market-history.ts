@@ -26,7 +26,7 @@ import type {
 } from '../src/shared/market-types.js';
 import { buildMarketDay } from '../src/features/market/normalize.js';
 import type { MarketSeriesMeta } from '../src/features/market/normalize.js';
-import { finalizeBars } from '../src/features/market/candle.js';
+import { dedupeBars } from '../src/features/market/candle.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SNAPSHOT_FILE = path.join(ROOT, 'data/snapshot.json');
@@ -89,13 +89,10 @@ function toSeries(drafts: Map<string, Draft>): MarketSeries[] {
     .map(([key, draft]) => ({
       key,
       mode: draft.meta.mode,
-      providerId: draft.meta.providerId,
-      providerShort: draft.meta.providerShort,
-      providerName: draft.meta.providerName,
       gpu: draft.meta.gpu,
       vramGb: draft.meta.vramGb,
       currency: draft.meta.currency,
-      bars: finalizeBars([...draft.bars.values()]),
+      bars: dedupeBars([...draft.bars.values()]),
     }))
     .filter((series) => series.bars.length > 0)
     .sort((a, b) => a.key.localeCompare(b.key));
@@ -112,13 +109,13 @@ const payload: MarketHistoryFile = {
     updatedAt: latestSnapshotAt,
     currency: 'CNY',
     unit: '元 / 卡时（hourly）· 元 / 卡·月（monthly）',
-    note: '由 scripts/backfill-market-history.ts 从 Git 提交中的 data/snapshot.json 回填；收盘价为当日各区域最后报价的中位数。',
+    note: '由 scripts/backfill-market-history.ts 从 Git 提交中的 data/snapshot.json 回填；每个交易日记录全渠道最低价与最高价，mid 为当日报价中位数（参考）。',
   },
   series,
 };
 
 console.log(
-  `行情历史：${dates.length} 个交易日（${dates[0] ?? '—'} → ${dates[dates.length - 1] ?? '—'}）· ${series.length} 个标的 · ${series.reduce((n, item) => n + item.bars.length, 0)} 根日 K`,
+  `行情历史：${dates.length} 个交易日（${dates[0] ?? '—'} → ${dates[dates.length - 1] ?? '—'}）· ${series.length} 个卡型标的 · ${series.reduce((n, item) => n + item.bars.length, 0)} 条日区间`,
 );
 
 if (dryRun) {

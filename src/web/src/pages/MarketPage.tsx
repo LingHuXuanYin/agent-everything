@@ -1,13 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import type { MarketInstrument, MarketMode } from '../../../shared/market-types';
-import {
-  filterInstruments,
-  groupByGpu,
-  providerOptions,
-  summarize,
-} from '../../../features/market/selectors';
+import type { MarketMode } from '../../../shared/market-types';
+import { filterInstruments, summarize } from '../../../features/market/selectors';
 import type { MarketSortKey, SortDir } from '../../../features/market/selectors';
-import { formatNumber, formatPercent } from '../../../shared/format';
+import { formatNumber } from '../../../shared/format';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import { Sparkline } from '../components/MarketViz';
@@ -19,34 +14,16 @@ const MODES: Array<{ id: MarketMode; label: string }> = [
 ];
 
 const SORTS: Array<{ id: MarketSortKey; label: string }> = [
-  { id: 'price', label: '价格' },
-  { id: 'change', label: '涨跌' },
+  { id: 'low', label: '最低价' },
+  { id: 'high', label: '最高价' },
+  { id: 'range', label: '价差' },
   { id: 'name', label: '卡型' },
 ];
 
 const UNIT: Record<MarketMode, string> = {
-  hourly: '/卡时',
-  monthly: '/卡·月',
+  hourly: '元/卡时',
+  monthly: '元/卡·月',
 };
-
-function toneOf(change: number | null): string {
-  if (change === null || change === 0) return 'is-flat';
-  return change > 0 ? 'is-up' : 'is-down';
-}
-
-function changeText(change: number | null): string {
-  if (change === null) return '—';
-  return formatPercent(change);
-}
-
-function MarketMeta({ instrument }: { instrument: MarketInstrument }) {
-  return (
-    <span className="mkt-meta">
-      {instrument.regionCount} 区域 · {instrument.quoteCount} 条报价
-      {instrument.stale ? <em className="badge-stale">沿用前收</em> : null}
-    </span>
-  );
-}
 
 export default function MarketPage() {
   const { data, error, loading } = useMarket();
@@ -54,10 +31,9 @@ export default function MarketPage() {
 
   const mode: MarketMode = params.get('mode') === 'monthly' ? 'monthly' : 'hourly';
   const query = params.get('q') ?? '';
-  const providerId = params.get('provider') ?? 'all';
   const sortParam = params.get('sort');
   const sort: MarketSortKey =
-    sortParam === 'change' || sortParam === 'name' ? sortParam : 'price';
+    sortParam === 'high' || sortParam === 'range' || sortParam === 'name' ? sortParam : 'low';
   const dir: SortDir = params.get('dir') === 'desc' ? 'desc' : 'asc';
 
   const patch = (next: Record<string, string | null>) => {
@@ -72,30 +48,7 @@ export default function MarketPage() {
   const instruments = data?.instruments ?? [];
   const scoped = instruments.filter((instrument) => instrument.mode === mode);
   const summary = summarize(scoped);
-  const providers = providerOptions(scoped);
-  const filtered = filterInstruments(instruments, { mode, query, providerId, sort, dir });
-  const groups = groupByGpu(filtered);
-
-  const openParam = params.get('open');
-  const defaultOpen = new Set(groups.slice(0, 3).map((group) => group.gpu));
-  const openSet =
-    openParam === null
-      ? defaultOpen
-      : new Set(
-          openParam
-            .split('|')
-            .filter((value) => value !== '' && value !== 'none')
-            .map((value) => decodeURIComponent(value)),
-        );
-
-  const toggleGroup = (gpu: string) => {
-    const next = new Set(openSet);
-    if (next.has(gpu)) next.delete(gpu);
-    else next.add(gpu);
-    patch({
-      open: [...next].map((value) => encodeURIComponent(value)).join('|') || 'none',
-    });
-  };
+  const filtered = filterInstruments(instruments, { mode, query, sort, dir });
 
   const lastDate = data?.dates[data.dates.length - 1] ?? '—';
   const isLive = data ? data.source !== 'local' : false;
@@ -115,8 +68,8 @@ export default function MarketPage() {
                   算力<span>行情</span>
                 </h1>
                 <p className="lede">
-                  按「卡型 × 渠道 × 计费方式」追踪算力单价。每日一个收盘价，
-                  收盘价取当日各区域最后报价的中位数，红涨绿跌。
+                  以卡型为单位，记录每日全渠道的报价区间：最低价到最高价。
+                  每个卡型一行，点进去查看各渠道的具体报价。
                 </p>
               </div>
               <div className="market-stamp">
@@ -137,27 +90,23 @@ export default function MarketPage() {
 
             <div className="market-metrics">
               <div className="metric">
-                <span>标的</span>
-                <b>{summary.total}</b>
+                <span>卡型</span>
+                <b>{summary.cards}</b>
               </div>
               <div className="metric">
                 <span>渠道</span>
-                <b>{summary.providers}</b>
+                <b>{summary.channels}</b>
               </div>
               <div className="metric">
-                <span>上涨</span>
-                <b className="is-up">{summary.up}</b>
+                <span>报价样本</span>
+                <b>{summary.quotes}</b>
               </div>
               <div className="metric">
-                <span>下跌</span>
-                <b className="is-down">{summary.down}</b>
+                <span>覆盖区域</span>
+                <b>{summary.regions}</b>
               </div>
               <div className="metric">
-                <span>平盘</span>
-                <b>{summary.flat}</b>
-              </div>
-              <div className="metric">
-                <span>沿用前收</span>
+                <span>沿用前一日</span>
                 <b className="muted">{summary.stale}</b>
               </div>
             </div>
@@ -175,7 +124,7 @@ export default function MarketPage() {
                     role="tab"
                     aria-selected={mode === item.id}
                     className={mode === item.id ? 'is-active' : ''}
-                    onClick={() => patch({ mode: item.id === 'hourly' ? null : item.id, open: null })}
+                    onClick={() => patch({ mode: item.id === 'hourly' ? null : item.id })}
                   >
                     {item.label}
                   </button>
@@ -193,25 +142,6 @@ export default function MarketPage() {
                 />
               </div>
 
-              <label className="select-field">
-                <span className="sr-only">渠道</span>
-                <select
-                  value={providerId}
-                  onChange={(event) =>
-                    patch({
-                      provider: event.target.value === 'all' ? null : event.target.value,
-                    })
-                  }
-                >
-                  <option value="all">全部渠道</option>
-                  {providers.map((provider) => (
-                    <option key={provider.id} value={provider.id}>
-                      {provider.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
               <div className="market-sort" role="group" aria-label="排序方式">
                 <span className="sort-label">排序</span>
                 {SORTS.map((item) => (
@@ -221,7 +151,7 @@ export default function MarketPage() {
                     aria-pressed={sort === item.id}
                     className={sort === item.id ? 'is-active' : ''}
                     onClick={() =>
-                      patch({ sort: item.id === 'price' ? null : item.id, dir: item.id === 'change' ? 'desc' : 'asc', open: null })
+                      patch({ sort: item.id === 'low' ? null : item.id, dir: 'asc' })
                     }
                   >
                     {item.label}
@@ -239,7 +169,7 @@ export default function MarketPage() {
               </div>
 
               <span className="result-count">
-                {filtered.length} / {scoped.length} 个标的
+                {filtered.length} / {scoped.length} 个卡型
               </span>
             </div>
 
@@ -256,88 +186,97 @@ export default function MarketPage() {
                   重新加载
                 </button>
               </div>
-            ) : groups.length === 0 ? (
+            ) : filtered.length === 0 ? (
               <div className="market-state">
-                <p>没有匹配的标的。</p>
+                <p>没有匹配的卡型。</p>
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
-                  onClick={() => patch({ q: null, provider: null })}
+                  onClick={() => patch({ q: null })}
                 >
-                  清除筛选
+                  清除搜索
                 </button>
               </div>
             ) : (
-              <div className="market-groups">
-                {groups.map((group) => {
-                  const open = openSet.has(group.gpu);
-                  return (
-                    <section className="market-group" key={group.gpu}>
-                      <button
-                        type="button"
-                        className={`market-group-head${open ? ' is-open' : ''}`}
-                        aria-expanded={open}
-                        onClick={() => toggleGroup(group.gpu)}
-                      >
-                        <span className="mg-chevron" aria-hidden="true">
-                          ›
-                        </span>
-                        <span className="mg-name">
-                          {group.gpu}
-                          <em>{group.vramGb} GB</em>
-                        </span>
-                        <span className="mg-channels">{group.channelCount} 个渠道</span>
-                        <span className="mg-range">
-                          ¥{formatNumber(group.minPrice)}
-                          {group.minPrice !== group.maxPrice
-                            ? ` – ¥${formatNumber(group.maxPrice)}`
-                            : ''}
-                          <small>{UNIT[mode]}</small>
-                        </span>
-                        <span className={`mg-change ${toneOf(group.avgChange)}`}>
-                          {changeText(group.avgChange)}
-                        </span>
-                      </button>
-
-                      {open ? (
-                        <div className="market-rows">
-                          {group.instruments.map((instrument) => {
-                            const bars = data?.series[instrument.key] ?? [];
-                            return (
-                              <Link
-                                className="market-row"
-                                key={instrument.key}
-                                to={`/market/card/${encodeURIComponent(instrument.key)}`}
-                              >
-                                <span className="mr-provider">{instrument.providerShort}</span>
-                                <MarketMeta instrument={instrument} />
-                                <span className="mr-price">
-                                  ¥{formatNumber(instrument.price)}
-                                  <small>{UNIT[instrument.mode]}</small>
-                                </span>
-                                <span className={`mr-change ${toneOf(instrument.changePct)}`}>
-                                  {changeText(instrument.changePct)}
-                                </span>
-                                <span className="mr-spark">
-                                  <Sparkline bars={bars} />
-                                </span>
-                                <span className="mr-go" aria-hidden="true">
-                                  →
-                                </span>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      ) : null}
-                    </section>
-                  );
-                })}
+              <div className="table-wrap market-table-wrap">
+                <table className="price-table market-table">
+                  <caption className="sr-only">算力行情：每个卡型当日最低价与最高价</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">卡型</th>
+                      <th scope="col" className="num">
+                        今日最低
+                      </th>
+                      <th scope="col" className="num">
+                        今日最高
+                      </th>
+                      <th scope="col" className="num">
+                        价差
+                      </th>
+                      <th scope="col">渠道 / 区域</th>
+                      <th scope="col">走势</th>
+                      <th scope="col">
+                        <span className="sr-only">详情</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((instrument) => {
+                      const bars = data?.series[instrument.key] ?? [];
+                      const to = `/market/card/${encodeURIComponent(instrument.key)}`;
+                      return (
+                        <tr key={instrument.key}>
+                          <td data-label="卡型">
+                            <Link className="market-card-link" to={to}>
+                              <span className="cell-strong">{instrument.gpu}</span>
+                              <em>{instrument.vramGb} GB</em>
+                              {instrument.stale ? (
+                                <span className="badge-stale">沿用前一日</span>
+                              ) : null}
+                            </Link>
+                          </td>
+                          <td data-label="今日最低" className="num">
+                            <span className="num-main">
+                              ¥{formatNumber(instrument.low)}
+                              <small>{UNIT[instrument.mode]}</small>
+                            </span>
+                          </td>
+                          <td data-label="今日最高" className="num">
+                            <span className="num-main">
+                              ¥{formatNumber(instrument.high)}
+                              <small>{UNIT[instrument.mode]}</small>
+                            </span>
+                          </td>
+                          <td data-label="价差" className="num">
+                            <span className="range-gap">
+                              ¥{formatNumber(instrument.high - instrument.low)}
+                            </span>
+                          </td>
+                          <td data-label="渠道 / 区域">
+                            <span className="cell-sub">
+                              {instrument.channelCount} 渠道 · {instrument.regionCount} 区域 ·{' '}
+                              {instrument.quoteCount} 条报价
+                            </span>
+                          </td>
+                          <td data-label="走势">
+                            <Sparkline bars={bars} />
+                          </td>
+                          <td className="market-detail-cell">
+                            <Link className="src-link src-link-cta" to={to}>
+                              详情 →
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             )}
 
             <p className="market-note">
-              价格为公开报价的归一化结果：卡时按「元 / 卡时」、整机按「元 / 卡·月」摊薄，
-              实际以官方页面为准。历史自首次回填的交易日起累积，每日刷新后自动追加。
+              每个卡型一行：最低 / 最高价取当日该卡在全部渠道、全部区域报价中的极值，按单卡摊薄为
+              「元 / 卡时」或「元 / 卡·月」。历史自首次回填的交易日起累积，每日刷新后自动追加。
             </p>
           </div>
         </section>

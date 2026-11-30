@@ -1,9 +1,11 @@
 /**
  * 算力行情共享类型（src/shared）。
  *
- * 行情把「卡型 × 渠道 × 计费方式」抽象成标的（instrument），
- * 每日收盘后聚合出一根日 K（open/high/low/close）。
- * 价格统一折算为 CNY，单位：
+ * 行情以「卡型 × 计费方式」为标的，每日记录全渠道的报价区间：
+ *   - low  = 当日所有渠道 / 区域报价中的最低价
+ *   - high = 当日所有渠道 / 区域报价中的最高价
+ *   - mid  = 当日报价中位数，仅作参考
+ * 不设开盘 / 收盘价。价格统一折算为 CNY，单位：
  *   - hourly  → 元 / 卡时
  *   - monthly → 元 / 卡·月
  * Web 端、features 纯函数与 backend 服务共用同一份定义。
@@ -14,27 +16,34 @@ import type { Availability, Currency, DataSource } from './types';
 /** 计费方式：卡时 / 整机月租。 */
 export type MarketMode = 'hourly' | 'monthly';
 
-/** 一根日 K。 */
+/** 一个交易日的全渠道价格区间。 */
 export interface MarketBar {
   /** 交易日，YYYY-MM-DD（Asia/Shanghai）。 */
   date: string;
-  open: number;
-  high: number;
+  /** 当日全渠道最低价。 */
   low: number;
-  close: number;
+  /** 当日全渠道最高价。 */
+  high: number;
+  /** 当日报价中位数（参考）。 */
+  mid: number;
   /** 当日全部报价均值。 */
   avg: number;
   /** 当日报价样本数。 */
   sampleCount: number;
   /** 当日覆盖区域数。 */
   regionCount: number;
-  /** 当日无报价、沿用前收。 */
+  /** 当日覆盖渠道数。 */
+  providerCount: number;
+  /** 当日无报价、沿用前一日区间。 */
   stale?: boolean;
 }
 
 /** 当前在售的区域报价（详情页展示）。 */
 export interface MarketQuote {
   id: string;
+  providerId: string;
+  providerShort: string;
+  providerName: string;
   region: string;
   /** 归一化单价（元 / 卡时 或 元 / 卡·月）。 */
   unitPrice: number;
@@ -47,25 +56,27 @@ export interface MarketQuote {
   sourceUrl: string;
 }
 
-/** 行情标的：一张卡在某个渠道、某种计费方式下的价格序列。 */
+/** 行情标的：一个卡型在某种计费方式下的全渠道价格区间。 */
 export interface MarketInstrument {
   key: string;
   mode: MarketMode;
-  providerId: string;
-  providerShort: string;
-  providerName: string;
   gpu: string;
   vramGb: number;
-  gpuCount: number;
-  /** 最新收盘价（元 / 卡时 或 元 / 卡·月）。 */
-  price: number;
+  /** 最新交易日的最低价。 */
+  low: number;
+  /** 最新交易日的最高价。 */
+  high: number;
+  /** 最新交易日的报价中位数。 */
+  mid: number;
+  /** 最新交易日的报价均值。 */
+  avg: number;
   currency: Currency;
-  /** 相对前收的涨跌幅，0.012 表示 +1.2%；无前收为 null。 */
-  changePct: number | null;
+  /** 当前在售渠道数。 */
+  channelCount: number;
   regionCount: number;
   quoteCount: number;
   availability: Availability;
-  /** 最新一根 K 为沿用前收。 */
+  /** 最新区间为沿用前一日。 */
   stale: boolean;
   sourceUrl: string;
   regions: string[];
@@ -76,9 +87,6 @@ export interface MarketInstrument {
 export interface MarketSeries {
   key: string;
   mode: MarketMode;
-  providerId: string;
-  providerShort: string;
-  providerName: string;
   gpu: string;
   vramGb: number;
   currency: Currency;
@@ -104,7 +112,7 @@ export interface MarketResponse {
   /** 全部交易日（升序）。 */
   dates: string[];
   instruments: MarketInstrument[];
-  /** key → 日 K 序列。 */
+  /** key → 每日区间序列。 */
   series: Record<string, MarketBar[]>;
   source?: DataSource;
 }
