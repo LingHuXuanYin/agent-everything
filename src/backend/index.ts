@@ -31,6 +31,7 @@ function resolveWebRoot(): string | null {
     path.resolve(process.cwd(), 'web'),
     path.resolve(process.cwd(), '../web/dist'),
     path.join(moduleRoot, 'web/dist'),
+    path.join(moduleRoot, 'src/web/dist'),
     path.resolve(moduleRoot, '../src/web/dist'),
   ].filter((value): value is string => Boolean(value));
 
