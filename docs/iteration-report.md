@@ -24,4 +24,4 @@
   4. `/api/health`、`/api/overview`、`/api/snapshot`、`/api/offers`、`/api/ingest` 路径与返回结构保持不变。
   5. `build.sh` 在复制 `node_modules` 后移除 `@agent-everything` workspace 软链，避免产物包含悬空符号链接。
 - **影响面**：**部署方案已变更**——`run.sh` 启动入口、`build.sh` 组装路径、npm workspaces、Dockerfile 与 compose 构建路径全部同步；README「部署」章节与 `docs/deployment.md` 已更新。线上 `/api/*` 契约与每日同步流程不变。
-- **自测结论**：`npm run typecheck`、`npm run build` 通过；`node dist/server/backend/index.js` 本地验证 `/api/health`、`/api/overview`（`source: local`，72 / 43 / 48 / 18 / 12）、`/api/offers?category=plans` 正常；在组装后的 `dist/` 内执行 `run.sh`，首页 200、数据解析到 `dist/data/snapshot.json`。
+- **自测结论**：`npm run typecheck`、`npm run build` 通过；`node dist/server/backend/index.js` 本地验证 `/api/health`、`/api/overview`（`source: local`，72 / 43 / 48 / 18 / 12）、`/api/offers?category=plans` 正常；在组装后的 `dist/` 内执行 `run.sh`，首页 200、数据解析到 `dist/data/snapshot.json`。线上重新部署为 `dep_6b0d9859312dd8998853a7f2`（succeeded），`https://agent-everything.traesite.cn/api/health`、`/api/overview`、`/api/offers` 返回结构与条数一致。
