@@ -1,0 +1,15 @@
+{
+  "skills": {
+    "trae-remote-official:deployment:deployment": {
+      "count": 1,
+      "first_used": "2026-11-30 22:47",
+      "last_used": "2026-11-30 22:47",
+      "notes": [
+        {
+          "at": "2026-11-30 22:47",
+          "note": "部署 Supabase 优先读取版本到 agent-everything.traesite.cn"
+        }
+      ]
+    }
+  }
+}
