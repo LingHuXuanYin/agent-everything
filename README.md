@@ -15,7 +15,7 @@
 
 - **四类价格视图**：GPU 裸金属、GPU 卡时、文本推理 API、图像 / 视频生成 API，外加月费套餐。
 - **价格浏览器**：分类切换、供应商筛选、关键词搜索、按价格/型号排序、USD/CNY 币种切换。
-- **算力行情**：按卡型记录每日全渠道的最低价 ~ 最高价，独立路由 `/market` 与 `/market/card/:key`；列表一个卡型一行，详情看各渠道报价。
+- **算力行情**：按卡型记录每日全渠道的最低价 ~ 最高价，独立路由 `/market` 与 `/market/card/:key`；列表一个卡型一行，详情看每日区间、卡参数与各渠道报价。
 - **帮助中心**：独立 `/help`，含公众号 / 微信二维码、使用手册与人工维护的产品迭代记录。
 - **对比图表**：同型号卡时价格带、文本模型输出成本、生图/生视频单次成本。
 - **实时数据 API**：服务端优先读取 Supabase，数据库不可用时按分类回退本地快照；站点与 Agent 共用同一份数据。
@@ -43,6 +43,7 @@ agent-everything/
 │   │   ├── env.ts              # 环境变量加载 / Supabase 配置
 │   │   ├── local-snapshot.ts   # 本地快照文件读写
 │   │   ├── market-history.ts   # data/market-history.json 只读访问
+│   │   ├── gpu-specs.ts        # data/gpu-specs.json 只读访问
 │   │   ├── market-service.ts   # 快照 + 历史合并，60 秒缓存
 │   │   ├── snapshot-service.ts # 读取编排 + 30 秒缓存（后端持有状态）
 │   │   ├── routes/data.ts      # /health /overview /snapshot /offers /ingest
@@ -159,6 +160,7 @@ npm run sync:supabase:check  # 只读比对数据库与快照的五类条数
 - 其余页面（极智算卡时与模型 token、阿里云、腾讯云、百度智能云）由 `npm run capture` 输出文本，核对后用 `node scripts/refresh-prices.mjs --set <row-id>=<价格>` 写入；
 - 单次变动超过 30% 会被跳过，确认无误后加 `--force`；每次写入同步更新 `meta.snapshotAt`。
 - `npm run market:backfill` 会遍历 `git log -- data/snapshot.json`，把每个交易日该卡在全部渠道的最低价 / 最高价聚合成每日区间写入 `data/market-history.json`；同一天以更晚的提交为准，并叠加当前工作区快照。该文件随 `data/` 一起部署，后端只读。
+- `data/gpu-specs.json` 是卡参数数据源，键为 `${gpu}|${vramGb}`，包含厂商、架构、发布时间、FP16 算力、显存、带宽、互联与功耗；后端读取后同时挂到 `/api/market` 与 `/api/gpu-specs`。
 
 首次使用渲染抓取需安装浏览器：
 
@@ -186,7 +188,8 @@ npx playwright install chromium && npx playwright install-deps chromium
 | GET | `/api/overview` | 覆盖统计、快照时间与数据来源（`source`） |
 | GET | `/api/snapshot` | 完整价格快照 |
 | GET | `/api/offers?category=&provider=&q=&limit=` | 分类查询 / 过滤 |
-| GET | `/api/market` | 算力行情：卡型列表 + 每日最低 / 最高价区间 |
+| GET | `/api/market` | 算力行情：卡型列表 + 每日最低 / 最高价区间 + 卡参数 |
+| GET | `/api/gpu-specs` | GPU 卡参数：架构、FP16 算力、显存、互联、功耗等 |
 | POST | `/api/ingest` | 抓取管道写入报价（需 `INGEST_TOKEN`） |
 
 `category` 取值：`gpu-baremetal`、`gpu-hourly`、`text-api`、`media-api`、`plans`。

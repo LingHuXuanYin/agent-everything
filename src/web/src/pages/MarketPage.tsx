@@ -67,10 +67,6 @@ export default function MarketPage() {
                 <h1>
                   算力<span>行情</span>
                 </h1>
-                <p className="lede">
-                  以卡型为单位，记录每日全渠道的报价区间：最低价到最高价。
-                  每个卡型一行，点进去查看各渠道的具体报价。
-                </p>
               </div>
               <div className="market-stamp">
                 <div>
@@ -273,11 +269,6 @@ export default function MarketPage() {
                 </table>
               </div>
             )}
-
-            <p className="market-note">
-              每个卡型一行：最低 / 最高价取当日该卡在全部渠道、全部区域报价中的极值，按单卡摊薄为
-              「元 / 卡时」或「元 / 卡·月」。历史自首次回填的交易日起累积，每日刷新后自动追加。
-            </p>
           </div>
         </section>
       </main>

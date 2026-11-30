@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { BrandMark } from './Bits';
 
 export function Footer() {
@@ -25,7 +26,8 @@ export function Footer() {
         </nav>
 
         <p className="footer-legal">
-          © {year} agent everything · 当前展示为演示快照，实际价格以各厂商官方渠道为准。
+          © {year} agent everything · 开源算力价格集市，实际价格以各厂商官方渠道为准，商务合作请跳转至
+          <Link to="/help">帮助界面</Link>。
         </p>
       </div>
     </footer>

@@ -2053,6 +2053,16 @@ img {
   color: var(--faint);
 }
 
+.footer-legal a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-legal a:hover {
+  color: var(--mint);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   .hero-inner {
@@ -2539,13 +2549,6 @@ img {
   margin: 0 auto;
 }
 
-.market-note {
-  margin: 18px 0 0;
-  font-size: 12px;
-  line-height: 1.75;
-  color: var(--faint);
-}
-
 /* ---------- market · detail ---------- */
 .detail-hero {
   padding: clamp(34px, 5vw, 58px) 0 0;
@@ -2869,6 +2872,12 @@ img {
 
 .side-card p:last-child {
   margin-bottom: 0;
+}
+
+.side-card .side-note {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--faint);
 }
 
 .quote-table td .num-main small {

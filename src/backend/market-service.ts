@@ -18,6 +18,7 @@ import type { MarketSeriesMeta } from '../features/market/normalize.js';
 import { buildInstrument, buildMarketDay } from '../features/market/normalize.js';
 import { mergeToday } from '../features/market/candle.js';
 import { readMarketHistory } from './market-history.js';
+import { readGpuSpecs } from './gpu-specs.js';
 import { getSnapshotEntry } from './snapshot-service.js';
 
 const CACHE_MS = 60_000;
@@ -45,6 +46,7 @@ export async function getMarket(): Promise<MarketResponse> {
 
   const { data: snapshot, source } = await getSnapshotEntry();
   const history = readMarketHistory();
+  const specs = readGpuSpecs()?.specs ?? {};
   const historyByKey = new Map<string, MarketSeries>(
     (history?.series ?? []).map((series) => [series.key, series]),
   );
@@ -80,6 +82,7 @@ export async function getMarket(): Promise<MarketResponse> {
     dates: [...dates].sort(),
     instruments,
     series,
+    specs,
     source,
   };
 

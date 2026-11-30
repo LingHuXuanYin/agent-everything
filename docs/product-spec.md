@@ -24,7 +24,8 @@
 
 - 标的定义为「卡型 × 显存 × 计费方式」，计费方式分 GPU 卡时与整机月租；渠道与区域只作为当日报价来源，不进标的键。
 - 列表页一个卡型一行，直接展示当日最低价 ~ 最高价、价差、渠道 / 区域数与迷你走势；不做渠道展开。搜索与排序写入 URL，可直接分享。
-- 详情页展示每日价格区间图（30 / 90 / 180 日 / 全部）、最低 / 最高 / 中位 / 样本统计，以及各渠道的原始报价与折合单价。
+- 详情页展示每日价格区间图（30 / 90 / 180 日 / 全部）、最低 / 最高 / 中位 / 样本统计、卡参数，以及各渠道的原始报价与折合单价。
+- 卡参数数据源为 `data/gpu-specs.json`，键为 `${gpu}|${vramGb}`，包含厂商、架构、发布时间、FP16 算力、显存、显存带宽、互联与功耗；详情页按当前卡型读取，后端同时通过 `/api/market` 与 `/api/gpu-specs` 暴露。
 - 价格统一为 CNY。卡时按「元 / 卡时」，整机按整机月租摊薄为「元 / 卡·月」。
 - 每日区间口径：不设开盘 / 收盘价；`low` / `high` 取当日该卡在全部渠道、全部区域报价中的最低 / 最高，`mid` 为当日报价中位数（参考）。无当日报价时沿用前一日区间并标记「沿用前一日」。
 - 历史来自 Git 中每次 `data/snapshot.json` 提交，由 `npm run market:backfill` 回填为 `data/market-history.json`；新的一天在下一个交易日刷新后自动追加。
@@ -42,8 +43,11 @@
 # 覆盖统计与来源
 curl https://agent-everything.traesite.cn/api/overview
 
-# 算力行情：卡型列表 + 每日最低 / 最高价区间
+# 算力行情：卡型列表 + 每日最低 / 最高价区间 + 卡参数
 curl https://agent-everything.traesite.cn/api/market
+
+# GPU 卡参数
+curl https://agent-everything.traesite.cn/api/gpu-specs
 
 # 五类报价
 curl "https://agent-everything.traesite.cn/api/offers?category=gpu-hourly&q=H100"

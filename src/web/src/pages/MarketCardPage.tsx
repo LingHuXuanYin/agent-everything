@@ -37,6 +37,9 @@ export default function MarketCardPage() {
   const bars = (data?.series[key] ?? []).slice();
   const visible = sliceBars(bars, days);
   const latest = bars[bars.length - 1];
+  const spec = instrument
+    ? (data?.specs?.[`${instrument.gpu}|${instrument.vramGb}`] ?? null)
+    : null;
 
   return (
     <>
@@ -203,15 +206,56 @@ export default function MarketCardPage() {
                   </div>
 
                   <div className="side-card">
-                    <h3>数据口径</h3>
-                    <p>
-                      每个交易日不设开盘 / 收盘价：最低价与最高价取当日该卡在全部渠道、全部区域报价中的极值，
-                      中位数为当日报价的中位数，仅作参考。
-                    </p>
-                    <p>
-                      价格统一折算为 CNY，并按 GPU 数量摊薄为「元 / 卡时」或「元 / 卡·月」。
-                      当日无报价时沿用前一日区间并标记「沿用前一日」。
-                    </p>
+                    <h3>卡参数</h3>
+                    {spec ? (
+                      <>
+                        <dl>
+                          <div>
+                            <dt>厂商</dt>
+                            <dd>{spec.vendor}</dd>
+                          </div>
+                          <div>
+                            <dt>架构</dt>
+                            <dd>{spec.architecture}</dd>
+                          </div>
+                          <div>
+                            <dt>发布时间</dt>
+                            <dd>{spec.releaseDate}</dd>
+                          </div>
+                          <div>
+                            <dt>FP16 算力</dt>
+                            <dd>
+                              {spec.fp16Tflops === null
+                                ? '—'
+                                : `${formatNumber(spec.fp16Tflops)} TFLOPS`}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>显存</dt>
+                            <dd>{spec.vramGb} GB</dd>
+                          </div>
+                          <div>
+                            <dt>显存带宽</dt>
+                            <dd>
+                              {spec.memoryBandwidthGbps === null
+                                ? '—'
+                                : `${formatNumber(spec.memoryBandwidthGbps)} GB/s`}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>互联</dt>
+                            <dd>{spec.interconnect}</dd>
+                          </div>
+                          <div>
+                            <dt>功耗</dt>
+                            <dd>{spec.tdpW === null ? '—' : `${spec.tdpW} W`}</dd>
+                          </div>
+                        </dl>
+                        <p className="side-note">公开资料整理，仅供参考。</p>
+                      </>
+                    ) : (
+                      <p className="side-note">暂无该卡型的公开规格，欢迎通过帮助页反馈补充。</p>
+                    )}
                   </div>
                 </aside>
               </div>

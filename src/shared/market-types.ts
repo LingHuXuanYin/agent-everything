@@ -105,6 +105,31 @@ export interface MarketHistoryFile {
   series: MarketSeries[];
 }
 
+/** 卡参数（data/gpu-specs.json）。 */
+export interface GpuSpec {
+  vendor: string;
+  architecture: string;
+  /** 发布 / 上市时间，YYYY-MM。 */
+  releaseDate: string;
+  /** FP16 Tensor Core 稠密算力，TFLOPS；无公开数据时为 null。 */
+  fp16Tflops: number | null;
+  vramGb: number;
+  /** 显存带宽，GB/s。 */
+  memoryBandwidthGbps: number | null;
+  interconnect: string;
+  tdpW: number | null;
+}
+
+/** data/gpu-specs.json 文件结构；specs 的键为 `${gpu}|${vramGb}`。 */
+export interface GpuSpecFile {
+  meta: {
+    version: string;
+    updatedAt: string;
+    note: string;
+  };
+  specs: Record<string, GpuSpec>;
+}
+
 /** GET /api/market 返回体。 */
 export interface MarketResponse {
   snapshotAt: string;
@@ -114,5 +139,7 @@ export interface MarketResponse {
   instruments: MarketInstrument[];
   /** key → 每日区间序列。 */
   series: Record<string, MarketBar[]>;
+  /** `${gpu}|${vramGb}` → 卡参数。 */
+  specs: Record<string, GpuSpec>;
   source?: DataSource;
 }

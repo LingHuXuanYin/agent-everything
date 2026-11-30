@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "version": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "note": "公开资料整理，FP16 为 Tensor Core 稠密算力；不同整机、封装与 SKU 的参数可能存在差异，仅供参考。"
+  },
+  "specs": {
+    "A100 PCIe|40": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-05",
+      "fp16Tflops": 312,
+      "vramGb": 40,
+      "memoryBandwidthGbps": 1555,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 250
+    },
+    "A100 SXM|40": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-05",
+      "fp16Tflops": 312,
+      "vramGb": 40,
+      "memoryBandwidthGbps": 1555,
+      "interconnect": "NVLink 600 GB/s",
+      "tdpW": 400
+    },
+    "A100 SXM|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-11",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 2039,
+      "interconnect": "NVLink 600 GB/s",
+      "tdpW": 400
+    },
+    "A100|40": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-05",
+      "fp16Tflops": 312,
+      "vramGb": 40,
+      "memoryBandwidthGbps": 1555,
+      "interconnect": "NVLink 600 GB/s",
+      "tdpW": 400
+    },
+    "A10|24": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2021-04",
+      "fp16Tflops": 125,
+      "vramGb": 24,
+      "memoryBandwidthGbps": 600,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 150
+    },
+    "A800 PCIe|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2022-08",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 1935,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 300
+    },
+    "A800 SXM|40": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2022-08",
+      "fp16Tflops": 312,
+      "vramGb": 40,
+      "memoryBandwidthGbps": 1555,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 400
+    },
+    "A800 SXM|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2022-08",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 2039,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 400
+    },
+    "A800|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2022-08",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 2039,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 400
+    },
+    "Ascend 910B2|64": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 280,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 400
+    },
+    "Ascend 910B3|64": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2024-03",
+      "fp16Tflops": 313,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 400
+    },
+    "Ascend 910B4|32": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 280,
+      "vramGb": 32,
+      "memoryBandwidthGbps": 800,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 300
+    },
+    "Ascend 910B4|64": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 280,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 400
+    },
+    "Ascend 910B|64": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 280,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 400
+    },
+    "Ascend 910C|128": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2024-09",
+      "fp16Tflops": 800,
+      "vramGb": 128,
+      "memoryBandwidthGbps": 3200,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 700
+    },
+    "B200|180": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "releaseDate": "2024-03",
+      "fp16Tflops": 2250,
+      "vramGb": 180,
+      "memoryBandwidthGbps": 8000,
+      "interconnect": "NVLink 1800 GB/s",
+      "tdpW": 1000
+    },
+    "H100 SXM|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2022-03",
+      "fp16Tflops": 989,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 3350,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 700
+    },
+    "H200 SXM|141": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2023-11",
+      "fp16Tflops": 989,
+      "vramGb": 141,
+      "memoryBandwidthGbps": 4800,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 700
+    },
+    "H200|141": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2023-11",
+      "fp16Tflops": 989,
+      "vramGb": 141,
+      "memoryBandwidthGbps": 4800,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 700
+    },
+    "H20|141": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2024-02",
+      "fp16Tflops": 148,
+      "vramGb": 141,
+      "memoryBandwidthGbps": 4000,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 400
+    },
+    "H20|96": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2024-02",
+      "fp16Tflops": 148,
+      "vramGb": 96,
+      "memoryBandwidthGbps": 4000,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 400
+    },
+    "H800 SXM|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2023-03",
+      "fp16Tflops": 989,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 3350,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 700
+    },
+    "L20|48": {
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "releaseDate": "2023-11",
+      "fp16Tflops": 119,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 864,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 275
+    },
+    "L40S|48": {
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 362,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 864,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 350
+    },
+    "L40|48": {
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "releaseDate": "2022-10",
+      "fp16Tflops": 362,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 864,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 300
+    },
+    "NVIDIA A100|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-11",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 2039,
+      "interconnect": "NVLink 600 GB/s",
+      "tdpW": 400
+    },
+    "NVIDIA A800|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2022-08",
+      "fp16Tflops": 312,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 2039,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 400
+    },
+    "NVIDIA B300|288": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell Ultra",
+      "releaseDate": "2025-03",
+      "fp16Tflops": 2250,
+      "vramGb": 288,
+      "memoryBandwidthGbps": 8000,
+      "interconnect": "NVLink 1800 GB/s",
+      "tdpW": 1400
+    },
+    "NVIDIA H100|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2022-03",
+      "fp16Tflops": 989,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 3350,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 700
+    },
+    "NVIDIA H200|141": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2023-11",
+      "fp16Tflops": 989,
+      "vramGb": 141,
+      "memoryBandwidthGbps": 4800,
+      "interconnect": "NVLink 900 GB/s",
+      "tdpW": 700
+    },
+    "NVIDIA H800|80": {
+      "vendor": "NVIDIA",
+      "architecture": "Hopper",
+      "releaseDate": "2023-03",
+      "fp16Tflops": 989,
+      "vramGb": 80,
+      "memoryBandwidthGbps": 3350,
+      "interconnect": "NVLink 400 GB/s",
+      "tdpW": 700
+    },
+    "NVIDIA PRO 5000|72": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "releaseDate": "2025-04",
+      "fp16Tflops": 209,
+      "vramGb": 72,
+      "memoryBandwidthGbps": 1344,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 300
+    },
+    "RTX 3090|24": {
+      "vendor": "NVIDIA",
+      "architecture": "Ampere",
+      "releaseDate": "2020-09",
+      "fp16Tflops": 142,
+      "vramGb": 24,
+      "memoryBandwidthGbps": 936,
+      "interconnect": "NVLink 112.5 GB/s",
+      "tdpW": 350
+    },
+    "RTX 4090 48G|48": {
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "releaseDate": "2022-10",
+      "fp16Tflops": 330,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 1008,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 450
+    },
+    "RTX 4090|24": {
+      "vendor": "NVIDIA",
+      "architecture": "Ada Lovelace",
+      "releaseDate": "2022-10",
+      "fp16Tflops": 330,
+      "vramGb": 24,
+      "memoryBandwidthGbps": 1008,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 450
+    },
+    "RTX 5090|32": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "releaseDate": "2025-01",
+      "fp16Tflops": 209,
+      "vramGb": 32,
+      "memoryBandwidthGbps": 1792,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 575
+    },
+    "RTX PRO 6000D|84": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "releaseDate": "2025-07",
+      "fp16Tflops": 419,
+      "vramGb": 84,
+      "memoryBandwidthGbps": 1344,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 300
+    },
+    "RTX PRO 6000|96": {
+      "vendor": "NVIDIA",
+      "architecture": "Blackwell",
+      "releaseDate": "2025-03",
+      "fp16Tflops": 419,
+      "vramGb": 96,
+      "memoryBandwidthGbps": 1596,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 600
+    },
+    "V100 NVLink 32G|32": {
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "releaseDate": "2017-05",
+      "fp16Tflops": 125,
+      "vramGb": 32,
+      "memoryBandwidthGbps": 900,
+      "interconnect": "NVLink 300 GB/s",
+      "tdpW": 300
+    },
+    "V100|32": {
+      "vendor": "NVIDIA",
+      "architecture": "Volta",
+      "releaseDate": "2017-05",
+      "fp16Tflops": 125,
+      "vramGb": 32,
+      "memoryBandwidthGbps": 900,
+      "interconnect": "NVLink 300 GB/s",
+      "tdpW": 300
+    },
+    "华为 910B|64": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2023-08",
+      "fp16Tflops": 280,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 400
+    },
+    "华为 910C|128": {
+      "vendor": "华为",
+      "architecture": "Da Vinci",
+      "releaseDate": "2024-09",
+      "fp16Tflops": 800,
+      "vramGb": 128,
+      "memoryBandwidthGbps": 3200,
+      "interconnect": "HCCS 392 GB/s",
+      "tdpW": 700
+    },
+    "摩尔线程 S4000|48": {
+      "vendor": "摩尔线程",
+      "architecture": "MUSA",
+      "releaseDate": "2023-11",
+      "fp16Tflops": 100,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 768,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 450
+    },
+    "昆仑芯 P800|96": {
+      "vendor": "昆仑芯",
+      "architecture": "XPU",
+      "releaseDate": "2024-09",
+      "fp16Tflops": 345,
+      "vramGb": 96,
+      "memoryBandwidthGbps": 2400,
+      "interconnect": "PCIe 5.0 ×16",
+      "tdpW": 400
+    },
+    "海光 BW1000|64": {
+      "vendor": "海光",
+      "architecture": "DCU",
+      "releaseDate": "2023-06",
+      "fp16Tflops": null,
+      "vramGb": 64,
+      "memoryBandwidthGbps": 1600,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 350
+    },
+    "燧原 S60|48": {
+      "vendor": "燧原科技",
+      "architecture": "邃思",
+      "releaseDate": "2023-07",
+      "fp16Tflops": 40,
+      "vramGb": 48,
+      "memoryBandwidthGbps": 800,
+      "interconnect": "PCIe 4.0 ×16",
+      "tdpW": 300
+    }
+  }
+}
