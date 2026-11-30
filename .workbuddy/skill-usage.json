@@ -16,13 +16,17 @@
       ]
     },
     "z-gen-ai-coding-spec": {
-      "count": 1,
+      "count": 2,
       "first_used": "2026-11-30 23:20",
-      "last_used": "2026-11-30 23:20",
+      "last_used": "2026-12-01 00:13",
       "notes": [
         {
           "at": "2026-11-30 23:20",
           "note": "按规范重构 src 三组分结构（shared/features/backend/web）"
+        },
+        {
+          "at": "2026-12-01 00:13",
+          "note": "实现算力行情第一版 UI"
         }
       ]
     }
