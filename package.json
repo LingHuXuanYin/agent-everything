@@ -17,9 +17,11 @@
     "crawl": "node scripts/refresh-prices.mjs",
     "crawl:check": "node scripts/refresh-prices.mjs --dry-run",
     "crawl:render": "node scripts/refresh-rendered.mjs",
-    "capture": "node scripts/render-capture.mjs"
+    "capture": "node scripts/render-capture.mjs",
+    "sync:supabase": "node scripts/sync-supabase.mjs"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "concurrently": "^8.2.2",
     "playwright": "^1.65.1"
   },

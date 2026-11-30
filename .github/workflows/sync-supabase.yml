@@ -1,0 +1,49 @@
+name: Sync prices to Supabase
+
+on:
+  schedule:
+    # 每天 00:00 UTC = 北京时间 08:00
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for rendered sources
+        run: npx playwright install --with-deps chromium
+
+      - name: Crawl static sources
+        run: npm run crawl
+        continue-on-error: true
+
+      - name: Crawl rendered sources
+        run: npm run crawl:render
+        continue-on-error: true
+
+      - name: Sync to Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run sync:supabase
