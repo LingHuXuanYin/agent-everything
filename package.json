@@ -21,7 +21,7 @@
     "sync:supabase": "node scripts/sync-supabase.mjs"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/supabase-js": "2.45.4",
     "concurrently": "^8.2.2",
     "playwright": "^1.65.1"
   },
