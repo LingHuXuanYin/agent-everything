@@ -18,4 +18,7 @@ cp -R src/web/dist dist/web/dist
 cp -R data dist/
 cp package.json run.sh dist/
 cp -R node_modules dist/node_modules
+# workspace 链接指向仓库源码目录，运行时不需要；复制后移除，
+# 避免构建产物里出现悬空符号链接（$dist/node_modules/@agent-everything）。
+rm -rf dist/node_modules/@agent-everything
 chmod 755 dist/run.sh

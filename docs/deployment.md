@@ -70,5 +70,6 @@
 | `source: mixed` | 某分类在数据库为空，已用本地快照补齐，检查同步任务 |
 | 启动报 `Cannot find module .../server/backend/index.js` | `dist/` 仍是旧结构（`server/index.js`），按新版 `build.sh` 重新构建 |
 | 首页 404 / 只返回 API | 未复制 `src/web/dist`，检查 `build.sh` 的 `dist/web/dist` 组装步骤 |
+| 构建报 `BUILD_OUTPUT_INVALID` / `symbolic link target is missing` | `dist/node_modules/@agent-everything/*` 是指向源码目录的 workspace 软链；确认 `build.sh` 复制后执行 `rm -rf dist/node_modules/@agent-everything` |
 | 时间显示为 UTC | 未执行北京时间迁移脚本 |
 | 同步失败提示 WebSocket | Node 版本过低或 `@supabase/supabase-js` 未固定为 2.45.4 |

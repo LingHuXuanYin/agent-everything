@@ -22,5 +22,6 @@
   2. 数据访问接口化：`SnapshotReader`、`HttpClient` 由后端注入；Supabase 读取器可从 `features` 复用于测试。
   3. 后端编译入口调整为 `dist/server/backend/index.js`，静态站点解析与本地快照解析同时兼容 `dist/` 与开发目录。
   4. `/api/health`、`/api/overview`、`/api/snapshot`、`/api/offers`、`/api/ingest` 路径与返回结构保持不变。
+  5. `build.sh` 在复制 `node_modules` 后移除 `@agent-everything` workspace 软链，避免产物包含悬空符号链接。
 - **影响面**：**部署方案已变更**——`run.sh` 启动入口、`build.sh` 组装路径、npm workspaces、Dockerfile 与 compose 构建路径全部同步；README「部署」章节与 `docs/deployment.md` 已更新。线上 `/api/*` 契约与每日同步流程不变。
 - **自测结论**：`npm run typecheck`、`npm run build` 通过；`node dist/server/backend/index.js` 本地验证 `/api/health`、`/api/overview`（`source: local`，72 / 43 / 48 / 18 / 12）、`/api/offers?category=plans` 正常；在组装后的 `dist/` 内执行 `run.sh`，首页 200、数据解析到 `dist/data/snapshot.json`。
