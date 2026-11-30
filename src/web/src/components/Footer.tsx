@@ -15,11 +15,12 @@ export function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="页脚导航">
-          <a href="#categories">分类</a>
-          <a href="#prices">报价单</a>
-          <a href="#charts">对比</a>
-          <a href="#method">数据获取</a>
-          <a href="#api">API</a>
+          <a href="/#categories">分类</a>
+          <a href="/#prices">报价单</a>
+          <a href="/market">行情</a>
+          <a href="/#charts">对比</a>
+          <a href="/#method">数据获取</a>
+          <a href="/#api">API</a>
         </nav>
 
         <p className="footer-legal">

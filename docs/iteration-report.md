@@ -1,5 +1,19 @@
 # 迭代报告（iteration-report）
 
+## 2026-12-01 · 算力行情第一版
+
+- **涉及模块**：
+  - 新增：`src/shared/market-types.ts`、`src/features/market/`（`normalize.ts` / `candle.ts` / `selectors.ts`）、`src/backend/market-history.ts`、`src/backend/market-service.ts`、`src/backend/routes/market.ts`、`src/web/src/pages/`（`HomePage.tsx` / `MarketPage.tsx` / `MarketCardPage.tsx`）、`src/web/src/components/MarketViz.tsx`、`src/web/src/lib/useMarket.ts`、`scripts/backfill-market-history.ts`、`data/market-history.json`。
+  - 修改：`src/backend/index.ts`（注册 `/api/market`）、`src/web/src/App.tsx`（路由）、`src/web/src/main.tsx`（BrowserRouter）、`src/web/src/components/{Nav,Footer}.tsx`、`src/web/src/styles.css`、`package.json` / `package-lock.json`（`react-router-dom`、`market:backfill`）。
+- **变更摘要**：
+  1. 新增行情标的模型：卡型 × 渠道 × 计费方式；卡时与整机月租分别归一化为「元 / 卡时」「元 / 卡·月」，区域只作为报价样本。
+  2. 日 K 聚合：`close` 取当日各区域最后报价中位数，`high` / `low` 取全部报价最高 / 最低，`open` 继承前收；无当日报价沿用前收并标记 `stale`。
+  3. 历史回填脚本遍历 `git log -- data/snapshot.json`，以真实提交生成 `data/market-history.json`；同日多次提交以更晚为准，并始终叠加当前工作区快照。当前仅有 1 个交易日（2026-11-30），共 100 个标的、100 根日 K。
+  4. 后端新增只读 `/api/market`，合并当前快照与历史，缓存 60 秒；原 `/api/health|overview|snapshot|offers|ingest` 未改动。
+  5. Web 端引入 `react-router-dom`，新增真实路由 `/market` 与 `/market/card/:key`；列表按卡型分组、可展开渠道行，筛选 / 排序 / 展开写入 URL；详情页自绘 SVG 日 K（红涨绿跌），并展示区域报价。
+- **影响面**：**部署方案无变更**。`build.sh` 的 `cp -R data dist/` 会自动带上 `market-history.json`；构建产物、端口、环境变量与现有 API 契约不变。每日刷新流程需追加 `npm run market:backfill`，已同步到定时任务。
+- **自测结论**：`npm run typecheck`、`npm run build` 通过；本地 `node dist/server/backend/index.js` 验证 `/api/market` 返回 100 个标的、100 条 series，`/api/overview` 与五类 `offers` 条数仍为 72 / 43 / 48 / 18 / 12；浏览器验证 `/market` 标题、分组展开、渠道价格与 `/market/card/:key` 的「日 K 线」及返回链路均正常。
+
 ## 2026-11-30 · Supabase 优先读取 + 北京时间
 
 - **涉及模块**：`server/src/env.ts`（新增）、`server/src/supabase.ts`（新增）、`server/src/store.ts`、`server/src/routes/data.ts`、`server/src/index.ts`、`server/src/types.ts`、`scripts/sync-supabase.mjs`、`supabase/schema.sql`、`supabase/migrations/20261130-beijing-time.sql`（新增）、`.github/workflows/sync-supabase.yml`、`package.json`。

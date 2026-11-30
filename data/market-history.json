@@ -1,0 +1,2211 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "updatedAt": "2026-11-30T08:05:46+08:00",
+    "currency": "CNY",
+    "unit": "元 / 卡时（hourly）· 元 / 卡·月（monthly）",
+    "note": "由 scripts/backfill-market-history.ts 从 Git 提交中的 data/snapshot.json 回填；收盘价为当日各区域最后报价的中位数。"
+  },
+  "series": [
+    {
+      "key": "hourly:baidu:A10",
+      "mode": "hourly",
+      "providerId": "baidu",
+      "providerShort": "百度",
+      "providerName": "百度智能云",
+      "gpu": "A10",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11.05,
+          "high": 11.05,
+          "low": 11.05,
+          "close": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:baidu:A100 SXM",
+      "mode": "hourly",
+      "providerId": "baidu",
+      "providerShort": "百度",
+      "providerName": "百度智能云",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 26.08,
+          "high": 30.18,
+          "low": 26.08,
+          "close": 26.08,
+          "avg": 28.13,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:baidu:V100 NVLink 32G",
+      "mode": "hourly",
+      "providerId": "baidu",
+      "providerShort": "百度",
+      "providerName": "百度智能云",
+      "gpu": "V100 NVLink 32G",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 15.52,
+          "high": 15.52,
+          "low": 15.52,
+          "close": 15.52,
+          "avg": 15.52,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:ecloud:A100 SXM",
+      "mode": "hourly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 28,
+          "high": 28,
+          "low": 28,
+          "close": 28,
+          "avg": 28,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:ecloud:A800 SXM",
+      "mode": "hourly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 43.125,
+          "high": 43.125,
+          "low": 43.125,
+          "close": 43.125,
+          "avg": 43.125,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:ecloud:Ascend 910B",
+      "mode": "hourly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "Ascend 910B",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 40.5,
+          "high": 40.5,
+          "low": 40.5,
+          "close": 40.5,
+          "avg": 40.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:ecloud:Ascend 910B4",
+      "mode": "hourly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "Ascend 910B4",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 30,
+          "high": 30,
+          "low": 30,
+          "close": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:ecloud:V100 NVLink 32G",
+      "mode": "hourly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "V100 NVLink 32G",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 19.6,
+          "high": 19.6,
+          "low": 19.6,
+          "close": 19.6,
+          "avg": 19.6,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:A100 SXM",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11.4,
+          "high": 11.4,
+          "low": 4.1,
+          "close": 11.4,
+          "avg": 7.75,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:A800 SXM",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 8.2,
+          "high": 8.2,
+          "low": 3.4,
+          "close": 8.2,
+          "avg": 5.8,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:Ascend 910B2",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "Ascend 910B2",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4.2,
+          "high": 4.2,
+          "low": 4.2,
+          "close": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:Ascend 910C",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "Ascend 910C",
+      "vramGb": 128,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13.2,
+          "high": 13.2,
+          "low": 13.2,
+          "close": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:H100 SXM",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 22.5,
+          "high": 22.5,
+          "low": 22.5,
+          "close": 22.5,
+          "avg": 22.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:H20",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H20",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13,
+          "high": 13,
+          "low": 12,
+          "close": 13,
+          "avg": 12.5,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:H200 SXM",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H200 SXM",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 35,
+          "high": 35,
+          "low": 35,
+          "close": 35,
+          "avg": 35,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:H800 SXM",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 19.5,
+          "high": 19.5,
+          "low": 19.5,
+          "close": 19.5,
+          "avg": 19.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:L20",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "L20",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4,
+          "high": 4,
+          "low": 4,
+          "close": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:L40",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "L40",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4.5,
+          "high": 4.5,
+          "low": 4.5,
+          "close": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:L40S",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "L40S",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4.98,
+          "high": 4.98,
+          "low": 4.98,
+          "close": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:RTX 4090",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1.98,
+          "high": 1.98,
+          "low": 1.98,
+          "close": 1.98,
+          "avg": 1.98,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:RTX 4090 48G",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 4090 48G",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 3.02,
+          "high": 3.02,
+          "low": 3.02,
+          "close": 3.02,
+          "avg": 3.02,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:RTX 5090",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 5090",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 3.78,
+          "high": 3.78,
+          "low": 3.78,
+          "close": 3.78,
+          "avg": 3.78,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:RTX PRO 6000",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX PRO 6000",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13,
+          "high": 13,
+          "low": 13,
+          "close": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:RTX PRO 6000D",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX PRO 6000D",
+      "vramGb": 84,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11,
+          "high": 11,
+          "low": 11,
+          "close": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:摩尔线程 S4000",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "摩尔线程 S4000",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2.5,
+          "high": 2.5,
+          "low": 2.5,
+          "close": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:昆仑芯 P800",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "昆仑芯 P800",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 8.5,
+          "high": 8.5,
+          "low": 8.5,
+          "close": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:gongji:海光 BW1000",
+      "mode": "hourly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "海光 BW1000",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 7,
+          "high": 7,
+          "low": 7,
+          "close": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:A800 SXM",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 7.15,
+          "high": 7.15,
+          "low": 7.15,
+          "close": 7.15,
+          "avg": 7.15,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:Ascend 910B",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "Ascend 910B",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 3.58,
+          "high": 3.58,
+          "low": 3.58,
+          "close": 3.58,
+          "avg": 3.58,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:H100 SXM",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 12.98,
+          "high": 12.98,
+          "low": 12.98,
+          "close": 12.98,
+          "avg": 12.98,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:H20",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H20",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6.2,
+          "high": 6.2,
+          "low": 6.2,
+          "close": 6.2,
+          "avg": 6.2,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:H200 SXM",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H200 SXM",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13.94,
+          "high": 13.94,
+          "low": 13.94,
+          "close": 13.94,
+          "avg": 13.94,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:H800 SXM",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13.88,
+          "high": 13.88,
+          "low": 13.88,
+          "close": 13.88,
+          "avg": 13.88,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:RTX 3090",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 3090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1.45,
+          "high": 1.45,
+          "low": 1.45,
+          "close": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:RTX 4090",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1.735,
+          "high": 1.9,
+          "low": 1.57,
+          "close": 1.735,
+          "avg": 1.735,
+          "sampleCount": 2,
+          "regionCount": 2
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:RTX 4090 48G",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 4090 48G",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2.86,
+          "high": 2.86,
+          "low": 2.86,
+          "close": 2.86,
+          "avg": 2.86,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:jygpu:燧原 S60",
+      "mode": "hourly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "燧原 S60",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1.24,
+          "high": 1.24,
+          "low": 1.24,
+          "close": 1.24,
+          "avg": 1.24,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "hourly:tencent:V100 NVLink 32G",
+      "mode": "hourly",
+      "providerId": "tencent",
+      "providerShort": "腾讯云",
+      "providerName": "腾讯云",
+      "gpu": "V100 NVLink 32G",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 19.84,
+          "high": 19.84,
+          "low": 19.84,
+          "close": 19.84,
+          "avg": 19.84,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:aliyun:H20",
+      "mode": "monthly",
+      "providerId": "aliyun",
+      "providerShort": "阿里云",
+      "providerName": "阿里云",
+      "gpu": "H20",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6918.3925,
+          "high": 6918.3925,
+          "low": 6918.3925,
+          "close": 6918.3925,
+          "avg": 6918.3925,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:ecloud:A800",
+      "mode": "monthly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "A800",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 20800,
+          "high": 20800,
+          "low": 20800,
+          "close": 20800,
+          "avg": 20800,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:ecloud:Ascend 910B",
+      "mode": "monthly",
+      "providerId": "ecloud",
+      "providerShort": "移动云",
+      "providerName": "移动云",
+      "gpu": "Ascend 910B",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 19500,
+          "high": 19500,
+          "low": 19500,
+          "close": 19500,
+          "avg": 19500,
+          "sampleCount": 6,
+          "regionCount": 3
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:A100 SXM",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6796.1588,
+          "high": 6796.1588,
+          "low": 6796.1588,
+          "close": 6796.1588,
+          "avg": 6796.1588,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:A800 SXM",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4888.465,
+          "high": 4888.465,
+          "low": 4888.465,
+          "close": 4888.465,
+          "avg": 4888.465,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:Ascend 910C",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "Ascend 910C",
+      "vramGb": 128,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 7869.2363,
+          "high": 7869.2363,
+          "low": 7869.2363,
+          "close": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:H100 SXM",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13413.47,
+          "high": 13413.47,
+          "low": 13413.47,
+          "close": 13413.47,
+          "avg": 13413.47,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:H20",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H20",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 7750.005,
+          "high": 7750.005,
+          "low": 7153.8513,
+          "close": 7750.005,
+          "avg": 7451.9282,
+          "sampleCount": 2,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:H200 SXM",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H200 SXM",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 20865.3988,
+          "high": 20865.3988,
+          "low": 20865.3988,
+          "close": 20865.3988,
+          "avg": 20865.3988,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:H800 SXM",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "H800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11625.0075,
+          "high": 11625.0075,
+          "low": 11625.0075,
+          "close": 11625.0075,
+          "avg": 11625.0075,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:RTX 4090",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1180.385,
+          "high": 1180.385,
+          "low": 1180.385,
+          "close": 1180.385,
+          "avg": 1180.385,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:RTX 4090 48G",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 4090 48G",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1800.3863,
+          "high": 1800.3863,
+          "low": 1800.3863,
+          "close": 1800.3863,
+          "avg": 1800.3863,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:gongji:RTX 5090",
+      "mode": "monthly",
+      "providerId": "gongji",
+      "providerShort": "共绩",
+      "providerName": "共绩算力",
+      "gpu": "RTX 5090",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2086.54,
+          "high": 2086.54,
+          "low": 2086.54,
+          "close": 2086.54,
+          "avg": 2086.54,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:A100 PCIe",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "A100 PCIe",
+      "vramGb": 40,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2600,
+          "high": 2600,
+          "low": 2600,
+          "close": 2600,
+          "avg": 2600,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:A100 SXM",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 5200,
+          "high": 5200,
+          "low": 5200,
+          "close": 5200,
+          "avg": 5200,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:A800 SXM",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4900,
+          "high": 4900,
+          "low": 4900,
+          "close": 4900,
+          "avg": 4900,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:Ascend 910B",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "Ascend 910B",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2685,
+          "high": 2720,
+          "low": 2650,
+          "close": 2685,
+          "avg": 2685,
+          "sampleCount": 2,
+          "regionCount": 2
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:H100 SXM",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11180,
+          "high": 11300,
+          "low": 11060,
+          "close": 11180,
+          "avg": 11180,
+          "sampleCount": 2,
+          "regionCount": 2
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:H20",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H20",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 5700,
+          "high": 5700,
+          "low": 5700,
+          "close": 5700,
+          "avg": 5700,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:H200 SXM",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H200 SXM",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 18990,
+          "high": 18990,
+          "low": 18990,
+          "close": 18990,
+          "avg": 18990,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:H800 SXM",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "H800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 10149.875,
+          "high": 10149.875,
+          "low": 10149.875,
+          "close": 10149.875,
+          "avg": 10149.875,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:NVIDIA B300",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "NVIDIA B300",
+      "vramGb": 288,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 49000,
+          "high": 49000,
+          "low": 49000,
+          "close": 49000,
+          "avg": 49000,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:RTX 4090",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1150,
+          "high": 1150,
+          "low": 1150,
+          "close": 1150,
+          "avg": 1150,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:RTX 4090 48G",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 4090 48G",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1420,
+          "high": 1420,
+          "low": 1420,
+          "close": 1420,
+          "avg": 1420,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:RTX 5090",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "RTX 5090",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1989.375,
+          "high": 1990,
+          "low": 1988.75,
+          "close": 1989.375,
+          "avg": 1989.375,
+          "sampleCount": 2,
+          "regionCount": 2
+        }
+      ]
+    },
+    {
+      "key": "monthly:jygpu:燧原 S60",
+      "mode": "monthly",
+      "providerId": "jygpu",
+      "providerShort": "极智算",
+      "providerName": "极智算",
+      "gpu": "燧原 S60",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1080,
+          "high": 1080,
+          "low": 1080,
+          "close": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:H20",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "H20",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 7000,
+          "high": 7000,
+          "low": 7000,
+          "close": 7000,
+          "avg": 7000,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA A100",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA A100",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 5625,
+          "high": 5625,
+          "low": 5625,
+          "close": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA A800",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA A800",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4750,
+          "high": 4750,
+          "low": 4750,
+          "close": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA B300",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA B300",
+      "vramGb": 288,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 48500,
+          "high": 48500,
+          "low": 48500,
+          "close": 48500,
+          "avg": 48500,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA H100",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA H100",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 12000,
+          "high": 12000,
+          "low": 12000,
+          "close": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA H200",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA H200",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 19375,
+          "high": 19375,
+          "low": 19375,
+          "close": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA H800",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA H800",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 10625,
+          "high": 10625,
+          "low": 10625,
+          "close": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:NVIDIA PRO 5000",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "NVIDIA PRO 5000",
+      "vramGb": 72,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 3500,
+          "high": 3500,
+          "low": 3500,
+          "close": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:RTX 4090",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1125,
+          "high": 1125,
+          "low": 1125,
+          "close": 1125,
+          "avg": 1125,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:RTX 5090",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "RTX 5090",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2062.5,
+          "high": 2062.5,
+          "low": 2062.5,
+          "close": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:RTX PRO 6000",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "RTX PRO 6000",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6875,
+          "high": 6875,
+          "low": 6875,
+          "close": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:华为 910B",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "华为 910B",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2062.5,
+          "high": 2062.5,
+          "low": 2062.5,
+          "close": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:华为 910C",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "华为 910C",
+      "vramGb": 128,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 8500,
+          "high": 8500,
+          "low": 8500,
+          "close": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:suanliquan:昆仑芯 P800",
+      "mode": "monthly",
+      "providerId": "suanliquan",
+      "providerShort": "算力圈",
+      "providerName": "算力圈",
+      "gpu": "昆仑芯 P800",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 3125,
+          "high": 3125,
+          "low": 3125,
+          "close": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:tencent:V100 NVLink 32G",
+      "mode": "monthly",
+      "providerId": "tencent",
+      "providerShort": "腾讯云",
+      "providerName": "腾讯云",
+      "gpu": "V100 NVLink 32G",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6325,
+          "high": 6325,
+          "low": 6325,
+          "close": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A100",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A100",
+      "vramGb": 40,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2350,
+          "high": 2350,
+          "low": 2350,
+          "close": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A100 PCIe",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A100 PCIe",
+      "vramGb": 40,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2450,
+          "high": 2450,
+          "low": 2450,
+          "close": 2450,
+          "avg": 2450,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A100 SXM",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6000,
+          "high": 6000,
+          "low": 6000,
+          "close": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A800",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A800",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4900,
+          "high": 4900,
+          "low": 4900,
+          "close": 4900,
+          "avg": 4900,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A800 PCIe",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A800 PCIe",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 4250,
+          "high": 4250,
+          "low": 4250,
+          "close": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:A800 SXM",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "A800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 5625,
+          "high": 5625,
+          "low": 5625,
+          "close": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:Ascend 910B2",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "Ascend 910B2",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2750,
+          "high": 2750,
+          "low": 2750,
+          "close": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:Ascend 910B3",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "Ascend 910B3",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2500,
+          "high": 2500,
+          "low": 2500,
+          "close": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:Ascend 910B4",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "Ascend 910B4",
+      "vramGb": 64,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2375,
+          "high": 2375,
+          "low": 2375,
+          "close": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:B200",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "B200",
+      "vramGb": 180,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 23500,
+          "high": 23500,
+          "low": 23500,
+          "close": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:H100 SXM",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "H100 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 13125,
+          "high": 13125,
+          "low": 13125,
+          "close": 13125,
+          "avg": 13125,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:H20",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "H20",
+      "vramGb": 96,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6875,
+          "high": 6875,
+          "low": 6875,
+          "close": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:H200",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "H200",
+      "vramGb": 141,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 20625,
+          "high": 20625,
+          "low": 20625,
+          "close": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:H800 SXM",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "H800 SXM",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 11875,
+          "high": 11875,
+          "low": 11875,
+          "close": 11875,
+          "avg": 11875,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:L20",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "L20",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2562.5,
+          "high": 2562.5,
+          "low": 2562.5,
+          "close": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:L40",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "L40",
+      "vramGb": 48,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2937.5,
+          "high": 2937.5,
+          "low": 2937.5,
+          "close": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:RTX 3090",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "RTX 3090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 975,
+          "high": 975,
+          "low": 975,
+          "close": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:RTX 4090",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "RTX 4090",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1125,
+          "high": 1125,
+          "low": 1125,
+          "close": 1125,
+          "avg": 1125,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:RTX 5090",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "RTX 5090",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 2437.5,
+          "high": 2437.5,
+          "low": 2437.5,
+          "close": 2437.5,
+          "avg": 2437.5,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:RTX PRO 6000D",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "RTX PRO 6000D",
+      "vramGb": 84,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 6000,
+          "high": 6000,
+          "low": 6000,
+          "close": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    },
+    {
+      "key": "monthly:yuanjie:V100",
+      "mode": "monthly",
+      "providerId": "yuanjie",
+      "providerShort": "猿界",
+      "providerName": "猿界算力",
+      "gpu": "V100",
+      "vramGb": 32,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-30",
+          "open": 1625,
+          "high": 1625,
+          "low": 1625,
+          "close": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1
+        }
+      ]
+    }
+  ]
+}

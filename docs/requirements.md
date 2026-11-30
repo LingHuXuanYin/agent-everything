@@ -10,6 +10,30 @@ agent-everything 是对外的 AI 算力与模型 API 价格情报站：抓取、
 2. `scripts/sync-supabase.mjs` 把快照同步到 Supabase（providers / offers / snapshot_meta）；
 3. `server` 运行时优先读取 Supabase，数据库不可用时按分类回退本地快照。
 
+## 本次迭代（2026-12-01 · 算力行情第一版）
+
+### 范围
+
+- 新增「卡型 × 渠道 × 计费方式」行情标的，计费方式为 GPU 卡时（hourly）与整机月租（monthly）；价格统一折算为 CNY，并摊薄为「元 / 卡时」「元 / 卡·月」。
+- 日 K 口径：`open` = 前一日 `close`（首日等于当日收盘）；`close` = 当日各区域最后报价的中位数；`high` / `low` = 当日全部报价的最高 / 最低；另存 `avg`、`sampleCount`、`regionCount`。当日无报价时沿用前收并标记 `stale`。
+- 历史文件 `data/market-history.json` 由 `scripts/backfill-market-history.ts` 从 Git 中 `data/snapshot.json` 的真实提交回填，后端只读；不生成模拟数据。
+- 新增独立路由：`/market` 卡列表（按卡型分组、可展开渠道行，筛选 / 排序写入 URL）；`/market/card/:key` 单卡详情（日 K 线 + 当前区域报价）。红涨绿跌，SVG 自绘，不引入图表库。
+- 新增只读 API `GET /api/market`；原有五类报价 API 与首页保持不变。
+
+### 验收标准
+
+1. `npm run typecheck`、`npm run build` 通过。
+2. `GET /api/market` 返回 hourly + monthly 标的及各自日 K 序列；当前快照聚合为 38 个卡时标的、62 个整机标的（共 100 个）。
+3. `/market` 默认展示卡型分组与起价；展开后可见各渠道价格、涨跌幅与迷你走势；搜索、渠道筛选、排序、展开状态可通过 URL 复现。
+4. `/market/card/:key` 展示日 K、OHLC 统计与当前区域报价；历史不足 2 天时提示「自首次回填起累积」。
+5. `/api/overview` 与 `/api/offers` 五类条数仍为 72 / 43 / 48 / 18 / 12，首页价格视图不受影响。
+
+### 不做
+
+- 不接入实时成交或分钟级 K 线，仅提供日 K。
+- 不改变现有五类报价字段、抓取规则与 Supabase 同步链路。
+- 不把 token / 媒体 / 套餐纳入行情标的。
+
 ## 本次迭代（2026-11-30）
 
 ### 范围

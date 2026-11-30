@@ -15,6 +15,7 @@
 
 - **四类价格视图**：GPU 裸金属、GPU 卡时、文本推理 API、图像 / 视频生成 API，外加月费套餐。
 - **价格浏览器**：分类切换、供应商筛选、关键词搜索、按价格/型号排序、USD/CNY 币种切换。
+- **算力行情**：按「卡型 × 渠道 × 计费方式」每日收盘的日 K 线，独立路由 `/market` 与 `/market/card/:key`，红涨绿跌。
 - **对比图表**：同型号卡时价格带、文本模型输出成本、生图/生视频单次成本。
 - **实时数据 API**：服务端优先读取 Supabase，数据库不可用时按分类回退本地快照；站点与 Agent 共用同一份数据。
 - **抓取入库接口**：抓取管道可将归一化后的报价 POST 到 `/api/ingest`。
@@ -35,16 +36,21 @@ agent-everything/
 │   │   ├── merge.ts            # Supabase 与本地快照合并
 │   │   ├── reader.ts           # SnapshotReader + HttpClient 接口 + Supabase 读取器
 │   │   └── upsert.ts           # 按 id 增量写入（纯函数）
+│   ├── features/market/        # 行情纯逻辑：归一化 / 日 K 聚合 / 分组排序
 │   ├── backend/                # Fastify 数据 API（TypeScript）
 │   │   ├── index.ts            # 服务入口
 │   │   ├── env.ts              # 环境变量加载 / Supabase 配置
 │   │   ├── local-snapshot.ts   # 本地快照文件读写
+│   │   ├── market-history.ts   # data/market-history.json 只读访问
+│   │   ├── market-service.ts   # 快照 + 历史合并，60 秒缓存
 │   │   ├── snapshot-service.ts # 读取编排 + 30 秒缓存（后端持有状态）
-│   │   └── routes/data.ts      # /health /overview /snapshot /offers /ingest
+│   │   ├── routes/data.ts      # /health /overview /snapshot /offers /ingest
+│   │   └── routes/market.ts    # /market
 │   └── web/                    # React + Vite 展示站（含 vite/tsconfig/Dockerfile）
 │       └── src/
 │           ├── App.tsx
 │           ├── styles.css
+│           ├── pages/          # 首页 / 行情列表 / 单卡详情
 │           ├── components/     # Hero / 分类卡 / 价格浏览器 / 图表 / 方法论 / API
 │           └── data/snapshot.ts # 内置快照回退
 ├── data/                       # 唯一价格数据源与数据源注册表
@@ -142,6 +148,7 @@ npm run crawl:check    # 静态源：只抓取并打印差异，不写文件
 npm run crawl          # 静态源：抓取并写回 data/snapshot.json
 npm run crawl:render   # 渲染源：极智算裸金属 + 共绩卡时，写回快照
 npm run capture        # 渲染源：把其余页面文本抓到 data/rendered/ 供核对
+npm run market:backfill  # 从 Git 中的 snapshot.json 提交回填行情日 K
 npm run sync:supabase  # 把快照同步到 Supabase（需 service_role key）
 npm run sync:supabase:check  # 只读比对数据库与快照的五类条数
 ```
@@ -150,6 +157,7 @@ npm run sync:supabase:check  # 只读比对数据库与快照的五类条数
 - 渲染解析（Playwright + Chromium）：极智算 GPU 裸金属 16 台、共绩算力 22 个卡时价，按机型 + 区域 / 显存映射；
 - 其余页面（极智算卡时与模型 token、阿里云、腾讯云、百度智能云）由 `npm run capture` 输出文本，核对后用 `node scripts/refresh-prices.mjs --set <row-id>=<价格>` 写入；
 - 单次变动超过 30% 会被跳过，确认无误后加 `--force`；每次写入同步更新 `meta.snapshotAt`。
+- `npm run market:backfill` 会遍历 `git log -- data/snapshot.json`，把每个交易日的报价聚合成日 K 写入 `data/market-history.json`；同一天以更晚的提交为准，并叠加当前工作区快照。该文件随 `data/` 一起部署，后端只读。
 
 首次使用渲染抓取需安装浏览器：
 
@@ -177,6 +185,7 @@ npx playwright install chromium && npx playwright install-deps chromium
 | GET | `/api/overview` | 覆盖统计、快照时间与数据来源（`source`） |
 | GET | `/api/snapshot` | 完整价格快照 |
 | GET | `/api/offers?category=&provider=&q=&limit=` | 分类查询 / 过滤 |
+| GET | `/api/market` | 算力行情：标的列表 + 日 K 序列 |
 | POST | `/api/ingest` | 抓取管道写入报价（需 `INGEST_TOKEN`） |
 
 `category` 取值：`gpu-baremetal`、`gpu-hourly`、`text-api`、`media-api`、`plans`。

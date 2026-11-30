@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { BrandMark } from './Bits';
 
 const LINKS = [
-  { href: '#categories', label: '分类' },
-  { href: '#prices', label: '报价单' },
-  { href: '#charts', label: '对比' },
-  { href: '#method', label: '数据方法' },
-  { href: '#api', label: 'API' },
+  { href: '/#categories', label: '分类' },
+  { href: '/#prices', label: '报价单' },
+  { href: '/#charts', label: '对比' },
+  { href: '/#method', label: '数据方法' },
+  { href: '/#api', label: 'API' },
 ];
 
 export function Nav({ live }: { live: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const onMarket = location.pathname.startsWith('/market');
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
   );
@@ -34,12 +37,12 @@ export function Nav({ live }: { live: boolean }) {
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container nav-inner">
-        <a className="brand" href="#top" aria-label="agent everything — 回到顶部">
+        <Link className="brand" to="/" aria-label="agent everything — 返回首页">
           <BrandMark />
           <span className="brand-word">
             agent <b>everything</b>
           </span>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="主导航">
           {LINKS.map((link) => (
@@ -47,6 +50,9 @@ export function Nav({ live }: { live: boolean }) {
               {link.label}
             </a>
           ))}
+          <Link className={onMarket ? 'is-active' : undefined} to="/market">
+            行情
+          </Link>
         </nav>
 
         <div className="nav-right">
@@ -66,7 +72,7 @@ export function Nav({ live }: { live: boolean }) {
             <i aria-hidden="true" />
             {live ? 'LIVE' : 'SNAPSHOT'}
           </span>
-          <a className="btn btn-primary btn-sm" href="#prices">
+          <a className="btn btn-primary btn-sm" href="/#prices">
             浏览价格
           </a>
           <button
@@ -85,6 +91,9 @@ export function Nav({ live }: { live: boolean }) {
       </div>
 
       <div id="mobile-nav" className={`nav-mobile${open ? ' is-open' : ''}`}>
+        <Link to="/market" onClick={() => setOpen(false)}>
+          行情
+        </Link>
         {LINKS.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}

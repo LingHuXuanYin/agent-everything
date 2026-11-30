@@ -12,7 +12,8 @@
 | --- | --- |
 | `src/shared/` | 类型、分类常量、格式化工具，前后端共用 |
 | `src/features/snapshot/` | 框架无关、无状态逻辑：查询、合并、Supabase 读取器、增量写入 |
-| `src/backend/` | Fastify 路由、环境变量、本地快照文件、缓存与读取编排（TypeScript） |
+| `src/features/market/` | 行情纯逻辑：报价归一化、日 K 聚合、分组与筛选 |
+| `src/backend/` | Fastify 路由、环境变量、本地快照文件、行情历史文件、缓存与读取编排（TypeScript） |
 | `src/web/` | React + Vite 展示站，含自身 `tsconfig.json`、`vite.config.ts`、`Dockerfile`、`nginx.conf` |
 | `scripts/` | 抓取与同步工具，保留在项目根（非运行时业务源码） |
 
@@ -29,6 +30,7 @@
 | `PORT` | 否 | `8000` | 监听端口 |
 | `HOST` | 否 | `0.0.0.0` | 监听地址 |
 | `DATA_FILE` | 否 | 自动探测 | 本地回退快照路径 |
+| `MARKET_HISTORY_FILE` | 否 | 自动探测 | 行情历史路径，默认 `data/market-history.json` |
 | `INGEST_TOKEN` | 否 | — | 生产启用 `/api/ingest` 时必填 |
 
 未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。
@@ -53,6 +55,7 @@
 ## 数据同步
 
 - `.github/workflows/sync-supabase.yml`：每天 00:00 UTC（北京时间 08:00）抓取 → 同步 → 校验（`sync:supabase:check`）。
+- 行情历史：每日价格更新后运行 `npm run market:backfill`，把 Git 中 `data/snapshot.json` 的提交聚合为 `data/market-history.json`；该文件随 `data/` 一起进入构建产物，后端只读。
 - 手动触发：GitHub Actions → Sync prices to Supabase → Run workflow。
 - 本地：`SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... npm run sync:supabase`。
 

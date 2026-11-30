@@ -15,6 +15,7 @@ import fastifyStatic from '@fastify/static';
 import { fileURLToPath } from 'node:url';
 import { loadEnv } from './env.js';
 import { dataRoutes } from './routes/data.js';
+import { marketRoutes } from './routes/market.js';
 import { getDataFile, getSnapshotEntry } from './snapshot-service.js';
 
 loadEnv();
@@ -78,6 +79,7 @@ async function bootstrap() {
   app.get('/health', async () => ({ status: 'ok', uptime: process.uptime() }));
 
   await app.register(dataRoutes, { prefix: '/api' });
+  await app.register(marketRoutes, { prefix: '/api' });
 
   try {
     await app.listen({ port: PORT, host: HOST });
