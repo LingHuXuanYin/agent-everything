@@ -9,3 +9,18 @@
   3. 数据库时间列迁移为 `timestamp without time zone`（Asia/Shanghai），新增一次性迁移脚本。
 - **影响面**：**部署方案已变更**——新增 `SUPABASE_URL` / 只读 key / `SNAPSHOT_CACHE_MS` 环境变量，README「部署」章节与 `docs/deployment.md` 已同步更新；数据库需执行一次时间迁移。
 - **自测结论**：`npm run typecheck`、`npm run build` 通过；无 Supabase 配置时本地启动 `/api/overview` 返回 `source: local`，五类条数 72 / 43 / 48 / 18 / 12；`toBeijingIso` 对 timestamptz 与无时区字符串均正确归一为 `+08:00`；`sync:supabase --dry-run` 输出五类条数；`sync:supabase:check` 在缺配置时给出明确提示。
+
+## 2026-11-30 · 源码结构重构（Z 时代规范）
+
+- **涉及模块**：
+  - 新增分组：`src/shared/`（`types.ts` / `constants.ts` / `format.ts`）、`src/features/snapshot/`（`query.ts` / `merge.ts` / `reader.ts` / `upsert.ts`）、`src/backend/`（`index.ts` / `env.ts` / `http-client.ts` / `local-snapshot.ts` / `snapshot-service.ts` / `routes/data.ts`）、`src/web/`（原 `web/` 整体迁入）。
+  - 删除旧结构：`server/`、`web/` 顶层目录与重复的 `web/src/types.ts`。
+  - 配置：根 `package.json`（workspaces 改为 `src/web` + `src/backend`）、新增 `tsconfig.server.json`、`build.sh`、`run.sh`、`docker-compose.yml`、`src/backend/Dockerfile`、`src/web/Dockerfile`、`src/web/vite.config.ts`、`src/web/src/**` 的 shared 引用。
+  - 文档：`README.md`、`docs/deployment.md`、`docs/requirements.md`、本文件。
+- **变更摘要**：
+  1. 源码按 `src/shared` / `src/features` / `src/backend` / `src/web` 四组分物理隔离；`features` 为纯逻辑、无状态、无 UI，缓存与文件访问收敛到后端。
+  2. 数据访问接口化：`SnapshotReader`、`HttpClient` 由后端注入；Supabase 读取器可从 `features` 复用于测试。
+  3. 后端编译入口调整为 `dist/server/backend/index.js`，静态站点解析与本地快照解析同时兼容 `dist/` 与开发目录。
+  4. `/api/health`、`/api/overview`、`/api/snapshot`、`/api/offers`、`/api/ingest` 路径与返回结构保持不变。
+- **影响面**：**部署方案已变更**——`run.sh` 启动入口、`build.sh` 组装路径、npm workspaces、Dockerfile 与 compose 构建路径全部同步；README「部署」章节与 `docs/deployment.md` 已更新。线上 `/api/*` 契约与每日同步流程不变。
+- **自测结论**：`npm run typecheck`、`npm run build` 通过；`node dist/server/backend/index.js` 本地验证 `/api/health`、`/api/overview`（`source: local`，72 / 43 / 48 / 18 / 12）、`/api/offers?category=plans` 正常；在组装后的 `dist/` 内执行 `run.sh`，首页 200、数据解析到 `dist/data/snapshot.json`。

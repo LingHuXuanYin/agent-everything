@@ -11,7 +11,7 @@ services:
   server:
     build:
       context: .
-      dockerfile: server/Dockerfile
+      dockerfile: src/backend/Dockerfile
     image: agent-everything-server:latest
     container_name: agent-everything-server
     restart: unless-stopped
@@ -38,7 +38,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: web/Dockerfile
+      dockerfile: src/web/Dockerfile
     image: agent-everything-web:latest
     container_name: agent-everything-web
     restart: unless-stopped

@@ -28,6 +28,28 @@ agent-everything 是对外的 AI 算力与模型 API 价格情报站：抓取、
 
 ### 不做
 
-- 不迁移现有 monorepo 到 skill 的 `src/` 三组分目录（历史结构，单独迭代处理）。
+- 不迁移现有 monorepo 到 skill 的 `src/` 三组分目录（已在同日「源码结构重构」迭代完成）。
 - 不改抓取源的解析规则与价格口径。
 - 不把 service_role key 暴露给前端或写入仓库。
+
+## 本次迭代（2026-11-30 · 源码结构重构）
+
+### 范围
+
+- 按 Z 时代规范把源码迁入 `src/` 并物理隔离：`shared/`（类型 / 常量 / 格式化）、`features/snapshot/`（无状态业务逻辑）、`backend/`（Fastify + TypeScript）、`web/`（React + Vite）。
+- 业务逻辑接口化：`SnapshotReader` / `HttpClient` 以接口注入实现；`features` 不依赖文件系统、缓存或 UI。
+- 状态收敛到后端：30 秒缓存、并发合并、本地文件读写只存在于 `src/backend/snapshot-service.ts` 与 `local-snapshot.ts`。
+- 部署脚本与 workspaces 同步到新目录；`docker-compose.yml`、Dockerfile 路径同步。
+
+### 验收标准
+
+1. `npm run typecheck`、`npm run build` 通过。
+2. 以 `node dist/server/backend/index.js` 启动后，`/api/health`、`/api/overview`、`/api/offers?category=plans` 返回结构与改动前一致；五类条数为 72 / 43 / 48 / 18 / 12。
+3. 在组装后的 `dist/` 内执行 `run.sh`，首页与 `/api` 同一端口可用，数据文件解析到 `dist/data/snapshot.json`。
+4. 线上域名 `/api/*` 路径、字段、每日同步与部署方式不变。
+
+### 不做
+
+- 后端不迁移到 Python（保留 TypeScript），属于对规范基线的显式偏离。
+- 不改任何 API 字段、分类键、抓取规则或数据库结构。
+- 不新增小程序端（当前产品只有 Web 端）。

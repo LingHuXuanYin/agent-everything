@@ -2,8 +2,22 @@
 
 ## 运行形态
 
-- 单进程 FunctionWeb（Node.js 20+），`run.sh` 在 `dist/` 内启动，监听 `PORT`（默认 8000），同一端口托管前端静态站点与 `/api`。
-- `build.sh`：`npm ci` → `npm run build` → prune → 组装 `dist/`（`server/`、`web/dist/`、`data/`、生产 `node_modules/`）。
+- 单进程 FunctionWeb（Node.js 20+），`run.sh` 在 `dist/` 内执行 `node server/backend/index.js`，监听 `PORT`（默认 8000），同一端口托管前端静态站点与 `/api`。
+- `build.sh`：`npm ci` → `npm run build` → prune → 组装 `dist/`（`server/`、`web/dist/`、`data/`、`生产 node_modules/`）。
+- 后端编译产物位于 `dist/server/`：`backend/`、`features/`、`shared/` 三组目录保持源码层级，入口为 `dist/server/backend/index.js`。
+
+## 源码结构
+
+| 目录 | 职责 |
+| --- | --- |
+| `src/shared/` | 类型、分类常量、格式化工具，前后端共用 |
+| `src/features/snapshot/` | 框架无关、无状态逻辑：查询、合并、Supabase 读取器、增量写入 |
+| `src/backend/` | Fastify 路由、环境变量、本地快照文件、缓存与读取编排（TypeScript） |
+| `src/web/` | React + Vite 展示站，含自身 `tsconfig.json`、`vite.config.ts`、`Dockerfile`、`nginx.conf` |
+| `scripts/` | 抓取与同步工具，保留在项目根（非运行时业务源码） |
+
+- 后端编译配置为根目录 `tsconfig.server.json`（include `src/backend`、`src/features`、`src/shared`，`rootDir=src`，`outDir=dist/server`）。
+- npm workspaces 为 `src/web` 与 `src/backend`；`scripts/` 不参与 workspace。
 
 ## 环境变量
 
@@ -29,9 +43,12 @@
 ## 发布流程
 
 1. 合并代码到 `main`；
-2. 平台按 `build.sh` 构建、`run.sh` 启动；
+2. 平台按 `build.sh` 构建（`dist/server` 由 tsc 直接产出，`dist/web/dist` 来自 `src/web/dist`）、`run.sh` 启动；
 3. 访问 `/api/health` 确认 `source` 与 `snapshotAt`；
-4. 访问 `/api/overview` 确认五类条数。
+4. 访问 `/api/overview` 确认五类条数；
+5. 访问首页确认静态资源正常（后端会依次探测 `dist/web/dist`、`src/web/dist` 等候选目录）。
+
+变更源码目录后不得沿用旧部署脚本：`run.sh` 入口已从 `server/index.js` 改为 `server/backend/index.js`。
 
 ## 数据同步
 
@@ -51,5 +68,7 @@
 | --- | --- |
 | `/api/overview` 返回 `source: local` | 部署环境缺少 `SUPABASE_URL` / 只读 key，或数据库不可达 |
 | `source: mixed` | 某分类在数据库为空，已用本地快照补齐，检查同步任务 |
+| 启动报 `Cannot find module .../server/backend/index.js` | `dist/` 仍是旧结构（`server/index.js`），按新版 `build.sh` 重新构建 |
+| 首页 404 / 只返回 API | 未复制 `src/web/dist`，检查 `build.sh` 的 `dist/web/dist` 组装步骤 |
 | 时间显示为 UTC | 未执行北京时间迁移脚本 |
 | 同步失败提示 WebSocket | Node 版本过低或 `@supabase/supabase-js` 未固定为 2.45.4 |

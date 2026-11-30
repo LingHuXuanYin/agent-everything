@@ -7,13 +7,14 @@ set -eu
 export NPM_CONFIG_REGISTRY='https://registry.npmjs.org/'
 # 抓取用的浏览器只在本机运行，构建环境不要下载 Chromium
 export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+
+rm -rf dist
 npm ci --registry='https://registry.npmjs.org/'
 npm run build
 npm prune --omit=dev
 
 mkdir -p dist/web
-cp -R server/dist dist/server
-cp -R web/dist dist/web/dist
+cp -R src/web/dist dist/web/dist
 cp -R data dist/
 cp package.json run.sh dist/
 cp -R node_modules dist/node_modules

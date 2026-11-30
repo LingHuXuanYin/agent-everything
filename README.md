@@ -21,29 +21,43 @@
 
 ## 项目结构
 
+源码统一放在 `src/`，按「共享 / 业务逻辑 / 后端 / Web」四组分物理隔离：
+
 ```
 agent-everything/
-├── data/
-│   ├── snapshot.json          # 唯一价格数据源（前后端共用）
-│   └── sources.json           # 数据源注册表（抓取入口清单）
-├── server/                    # Fastify 数据 API
-│   └── src/
-│       ├── index.ts           # 服务入口
-│       ├── env.ts             # 环境变量加载 / Supabase 配置
-│       ├── supabase.ts        # Supabase 只读读取（还原快照）
-│       ├── store.ts           # 快照读取（Supabase 优先 + 本地回退）/ 查询 / 入库
-│       ├── types.ts
-│       └── routes/data.ts     # /health /overview /snapshot /offers /ingest
-├── web/                       # React + Vite 展示站
-│   └── src/
-│       ├── App.tsx
-│       ├── styles.css
-│       ├── components/        # Hero / 分类卡 / 价格浏览器 / 图表 / 方法论 / API
-│       └── data/snapshot.ts   # 内置快照回退
-├── docker-compose.yml         # web(10001) + api(10002)
-├── build.sh / run.sh          # 部署构建与启动脚本
-└── package.json               # npm workspaces
+├── src/
+│   ├── shared/                 # 类型 / 常量 / 格式化（前后端共用）
+│   │   ├── types.ts            # Category / Snapshot / Overview 等
+│   │   ├── constants.ts        # CATEGORY_KEYS / isCategory
+│   │   └── format.ts           # 币种折算与日期格式化
+│   ├── features/snapshot/      # 框架无关、无状态业务逻辑
+│   │   ├── query.ts            # 统计 / 分类过滤 / overview
+│   │   ├── merge.ts            # Supabase 与本地快照合并
+│   │   ├── reader.ts           # SnapshotReader + HttpClient 接口 + Supabase 读取器
+│   │   └── upsert.ts           # 按 id 增量写入（纯函数）
+│   ├── backend/                # Fastify 数据 API（TypeScript）
+│   │   ├── index.ts            # 服务入口
+│   │   ├── env.ts              # 环境变量加载 / Supabase 配置
+│   │   ├── local-snapshot.ts   # 本地快照文件读写
+│   │   ├── snapshot-service.ts # 读取编排 + 30 秒缓存（后端持有状态）
+│   │   └── routes/data.ts      # /health /overview /snapshot /offers /ingest
+│   └── web/                    # React + Vite 展示站（含 vite/tsconfig/Dockerfile）
+│       └── src/
+│           ├── App.tsx
+│           ├── styles.css
+│           ├── components/     # Hero / 分类卡 / 价格浏览器 / 图表 / 方法论 / API
+│           └── data/snapshot.ts # 内置快照回退
+├── data/                       # 唯一价格数据源与数据源注册表
+├── scripts/                    # 抓取 / 同步脚本（工具目录，保留在根）
+├── supabase/                   # 建表与迁移 SQL
+├── docs/                       # 需求 / 产品 / 部署 / 迭代记录
+├── docker-compose.yml          # web(10001) + api(10002)
+├── build.sh / run.sh           # 部署构建与启动脚本
+├── tsconfig.server.json        # 后端 + features + shared 的编译配置
+└── package.json                # npm workspaces: src/web + src/backend
 ```
+
+> 说明：`scripts/` 是抓取工具而非业务源码，按部署文档约定保留在项目根；后端沿用 TypeScript（未使用 Python），属于对本项目规范基线的显式偏离。
 
 ## 本地开发
 
@@ -76,17 +90,17 @@ npm start              # 运行编译后的 API
 
 仓库根目录的 `build.sh` / `run.sh` 是部署适配脚本，部署平台直接复用，不再依赖临时脚本：
 
-- `build.sh`：`npm ci`（官方源）→ `npm run build` → prune → 组装 `dist/`（server + web/dist + data + 生产 node_modules）
+- `build.sh`：`npm ci`（官方源）→ `npm run build` → prune → 组装 `dist/`（`server/`、`web/dist/`、`data/`、生产 `node_modules/`）
 - `run.sh`：在 `dist/` 内以单进程启动，监听 `PORT`（默认 8000），同时托管站点与 `/api`
 
 产物结构：
 
 ```
 dist/
-├── server/index.js     # Fastify 入口
-├── web/dist/           # 前端构建产物
-├── data/snapshot.json  # 价格快照
-├── node_modules/       # 生产依赖
+├── server/backend/index.js  # Fastify 入口（features/shared 编译在 server/ 内）
+├── web/dist/                # 前端构建产物
+├── data/snapshot.json       # 价格快照
+├── node_modules/            # 生产依赖
 └── run.sh
 ```
 
