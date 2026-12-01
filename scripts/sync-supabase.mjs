@@ -14,14 +14,17 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SNAPSHOT = path.join(ROOT, 'data/snapshot.json');
+const MARKET_HISTORY = path.join(ROOT, 'data/market-history.json');
 const SQL_OUT = path.join(ROOT, 'supabase/seed.sql');
 const DRY_RUN = process.argv.includes('--dry-run');
 const SQL_MODE = process.argv.includes('--sql');
 const CHECK = process.argv.includes('--check');
+const BACKFILL_OFFERS = process.argv.includes('--backfill-offers');
 const CHUNK_SIZE = 200;
 
 /** 统一使用北京时间（+08:00）写入数据库，避免默认 UTC 造成的时差。 */
@@ -150,6 +153,113 @@ function chunks(items, size) {
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
 }
+
+/** 快照所属的北京日期（YYYY-MM-DD）。 */
+function snapshotDay(snapshot) {
+  const value = typeof snapshot?.meta?.snapshotAt === 'string' ? snapshot.meta.snapshotAt : '';
+  const matched = value.match(/^(\d{4}-\d{2}-\d{2})/);
+  return matched ? matched[1] : nowShanghaiIso().slice(0, 10);
+}
+
+/** 每日原始报价：按 (day, offer_id) 追加，历史行不会被覆盖。 */
+function buildOfferDailyRows(snapshot) {
+  const day = snapshotDay(snapshot);
+  const snapshotAt = snapshot?.meta?.snapshotAt ?? null;
+  const rows = [];
+  for (const mapping of CATEGORY_MAP) {
+    for (const row of snapshot[mapping.key] ?? []) {
+      rows.push({
+        day,
+        offer_id: row.id,
+        provider_id: row.providerId ?? null,
+        category: mapping.category,
+        title: mapping.title(row) ?? null,
+        price: mapping.price(row) ?? null,
+        currency: row.currency ?? null,
+        unit: mapping.unit(row) ?? null,
+        region: row.region ?? null,
+        source_url: row.sourceUrl ?? null,
+        payload: row,
+        snapshot_at: snapshotAt,
+      });
+    }
+  }
+  return rows;
+}
+
+/** 每日聚合行情：来自 market-history.json，按 (instrument_key, day) 幂等写入。 */
+function buildMarketDailyRows() {
+  if (!fs.existsSync(MARKET_HISTORY)) return [];
+  const history = JSON.parse(fs.readFileSync(MARKET_HISTORY, 'utf8'));
+  const rows = [];
+  for (const series of history.series ?? []) {
+    for (const bar of series.bars ?? []) {
+      rows.push({
+        instrument_key: series.key,
+        day: bar.date,
+        mode: series.mode,
+        gpu: series.gpu,
+        vram_gb: series.vramGb ?? null,
+        currency: series.currency,
+        low: bar.low,
+        high: bar.high,
+        mid: bar.mid ?? null,
+        samples: bar.sampleCount ?? 0,
+      });
+    }
+  }
+  return rows;
+}
+
+/** 历史表写入：表缺失或权限不足时只告警，不阻断主同步。 */
+async function upsertHistory(client, table, rows, onConflict, label) {
+  if (rows.length === 0) return;
+  try {
+    for (const part of chunks(rows, CHUNK_SIZE)) {
+      const { error } = await client.from(table).upsert(part, { onConflict });
+      if (error) throw error;
+    }
+    console.log(`[OK] ${label}：${rows.length} 条`);
+  } catch (error) {
+    console.warn(
+      `[skip] ${label} 写入失败（表可能尚未创建）：${error.message ?? error}`,
+    );
+  }
+}
+
+/** 读取 Git 中 data/snapshot.json 的历史快照，按从旧到新排序。 */
+function readGitSnapshots() {
+  try {
+    const hashes = execFileSync(
+      'git',
+      ['log', '--format=%H', '--', 'data/snapshot.json'],
+      { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+    )
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .reverse();
+
+    const snapshots = [];
+    for (const hash of hashes) {
+      try {
+        const raw = execFileSync('git', ['show', `${hash}:data/snapshot.json`], {
+          cwd: ROOT,
+          encoding: 'utf8',
+          maxBuffer: 64 * 1024 * 1024,
+        });
+        snapshots.push(JSON.parse(raw));
+      } catch {
+        console.warn(`跳过无法解析的提交 ${hash.slice(0, 7)}`);
+      }
+    }
+    return snapshots;
+  } catch {
+    console.warn('Git 历史读取失败，跳过历史回填');
+    return [];
+  }
+}
+
 
 function sqlValue(value) {
   if (value === null || value === undefined) return 'NULL';
@@ -334,6 +444,30 @@ async function main() {
 
   const client = await createSupabaseClient();
 
+  if (BACKFILL_OFFERS) {
+    const snapshots = [...readGitSnapshots(), snapshot];
+    const deduped = new Map();
+    for (const snap of snapshots) {
+      for (const row of buildOfferDailyRows(snap)) {
+        deduped.set(`${row.day}|${row.offer_id}`, row);
+      }
+    }
+    const rows = [...deduped.values()];
+    console.log(
+      `Git 历史：${snapshots.length} 个快照 · ${new Set(rows.map((row) => row.day)).size} 个交易日`,
+    );
+    await upsertHistory(client, 'offer_daily', rows, 'day,offer_id', 'offer_daily（Git 回填）');
+    await upsertHistory(
+      client,
+      'market_daily_bars',
+      buildMarketDailyRows(),
+      'instrument_key,day',
+      'market_daily_bars',
+    );
+    console.log('\n历史回填完成。');
+    return;
+  }
+
   for (const part of chunks(providers, CHUNK_SIZE)) {
     const { error } = await client.from('providers').upsert(part, { onConflict: 'id' });
     if (error) throw new Error(`providers 写入失败：${error.message}`);
@@ -351,6 +485,21 @@ async function main() {
     .upsert(meta, { onConflict: 'id' });
   if (metaError) throw new Error(`snapshot_meta 写入失败：${metaError.message}`);
   console.log(`[OK] snapshot_meta：${meta.snapshot_at}（北京时间）`);
+
+  await upsertHistory(
+    client,
+    'offer_daily',
+    buildOfferDailyRows(snapshot),
+    'day,offer_id',
+    'offer_daily',
+  );
+  await upsertHistory(
+    client,
+    'market_daily_bars',
+    buildMarketDailyRows(),
+    'instrument_key,day',
+    'market_daily_bars',
+  );
 
   console.log('\n同步完成。');
 }

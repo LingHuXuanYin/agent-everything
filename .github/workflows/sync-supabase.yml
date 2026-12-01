@@ -5,6 +5,11 @@ on:
     # 每天 00:00 UTC = 北京时间 08:00
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      backfill_history:
+        description: '从 Git 历史回填每日报价（offer_daily / market_daily_bars）'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +26,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # 行情历史由 data/snapshot.json 的提交回填，需要完整 Git 历史
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -42,6 +50,16 @@ jobs:
       - name: Crawl rendered sources
         run: npm run crawl:render
         continue-on-error: true
+
+      - name: Rebuild market history
+        run: npm run market:backfill
+
+      - name: Backfill offer history
+        if: github.event_name == 'workflow_dispatch' && inputs.backfill_history == true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run sync:supabase -- --backfill-offers
 
       - name: Sync to Supabase
         env:
