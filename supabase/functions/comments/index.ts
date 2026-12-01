@@ -186,6 +186,13 @@ function mapRpcError(message: string): { status: number; error: string } {
   if (message.includes('invalid content')) {
     return { status: 400, error: '评论内容需为 1-500 个字符' };
   }
+  if (message.includes('invalid salt')) {
+    return {
+      status: 503,
+      error:
+        '评论授权码哈希格式不正确：请在 SQL Editor 执行 select public.set_comment_code(\'你的授权码\'); 重新设置',
+    };
+  }
   return { status: 503, error: '评论写入失败，请稍后再试' };
 }
 
@@ -277,7 +284,12 @@ Deno.serve(async (req: Request) => {
       if (mapped.status >= 500) {
         console.error(`[comments] 写入失败：${error.message}`);
       }
-      return json({ error: mapped.error }, mapped.status);
+      return json(
+        mapped.status >= 500
+          ? { error: mapped.error, detail: error.message }
+          : { error: mapped.error },
+        mapped.status,
+      );
     }
 
     const result = Array.isArray(data) ? data[0] : data;

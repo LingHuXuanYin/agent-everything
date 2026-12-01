@@ -61,6 +61,7 @@ language plpgsql
 security definer
 set search_path = public, extensions
 as $$
+#variable_conflict use_column
 declare
   v_hash text;
   v_id uuid;
