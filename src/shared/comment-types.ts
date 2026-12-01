@@ -12,7 +12,7 @@ export interface CommentItem {
   content: string;
 }
 
-/** GET 评论接口返回体（内置后端或 Edge Function）。 */
+/** GET 评论接口返回体（前端读取 Supabase REST 或内置后端）。 */
 export interface CommentsResponse {
   /** 评论数据库与授权码哈希是否已配置。 */
   enabled: boolean;
