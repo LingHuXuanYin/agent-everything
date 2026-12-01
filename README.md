@@ -135,7 +135,7 @@ dist/
 
 评论 Beta 需要依次执行：
 
-1. 在 Supabase SQL Editor 执行 [20261202-comments-quota.sql](supabase/migrations/20261202-comments-quota.sql)（新库直接执行 [schema.sql](supabase/schema.sql)）。
+1. 若还没有 `comments` 表，先执行 [20261201-comments.sql](supabase/migrations/20261201-comments.sql)；然后执行 [20261202-comments-quota.sql](supabase/migrations/20261202-comments-quota.sql)（新库直接执行 [schema.sql](supabase/schema.sql)）。
 2. 在同一 SQL Editor 手动写入授权码哈希（把 `你的授权码` 换成真实值）：
    ```sql
    select public.set_comment_code('你的授权码');

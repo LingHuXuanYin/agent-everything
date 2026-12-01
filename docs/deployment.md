@@ -48,7 +48,7 @@
 2. 已有库执行 [supabase/migrations/20261130-beijing-time.sql](../supabase/migrations/20261130-beijing-time.sql)，把时间列迁移为北京时间。
 3. 在 GitHub 仓库 Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`，供每日同步使用。
 4. 在部署平台注入 `SUPABASE_URL` 与只读 key（anon / publishable）。
-5. 评论 Beta：执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comments` / `comment_settings` / `comment_quota` 与数据库函数；在 Supabase SQL Editor 手动执行 `select public.set_comment_code('你的授权码');` 写入哈希；部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`，可选 `GITHUB_REPO` 与 `GITHUB_DISPATCH_TOKEN`。
+5. 评论 Beta：先执行 [20261201-comments.sql](../supabase/migrations/20261201-comments.sql)（若 `comments` 表尚未创建），再执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comment_settings` / `comment_quota` 与数据库函数；在 Supabase SQL Editor 手动执行 `select public.set_comment_code('你的授权码');` 写入哈希；部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`，可选 `GITHUB_REPO` 与 `GITHUB_DISPATCH_TOKEN`。
 
 ## 发布流程
 
