@@ -57,16 +57,22 @@ export function loadEnv(): void {
   }
 }
 
+/** 公开只读默认配置：publishable key 可公开，未注入环境变量时使用。 */
+const DEFAULT_SUPABASE_URL = 'https://njjavzhqduohhaycxoqt.supabase.co';
+const DEFAULT_SUPABASE_KEY =
+  'sb_publishable__on02gKRz7CUWX5T5ehNGA_u_kvMWq6';
+
 /**
  * 读取 Supabase 连接配置。
- * 返回：配置对象；缺少 url 或 key 时返回 null（调用方回退本地快照）。
+ * 优先使用环境变量；未配置时回退内置的公开只读 URL / publishable key。
  */
 export function getSupabaseConfig(): SupabaseConfig | null {
-  const url = process.env.SUPABASE_URL?.trim();
+  const url = process.env.SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL;
   const key = (
     process.env.SUPABASE_PUBLISHABLE_KEY ??
     process.env.SUPABASE_ANON_KEY ??
-    process.env.SUPABASE_SERVICE_ROLE_KEY
+    process.env.SUPABASE_SERVICE_ROLE_KEY ??
+    DEFAULT_SUPABASE_KEY
   )?.trim();
   if (!url || !key) return null;
   return { url: url.replace(/\/+$/, ''), key };
