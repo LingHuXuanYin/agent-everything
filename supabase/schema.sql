@@ -182,7 +182,8 @@ grant select, insert, update, delete on public.comments to service_role;
 
 -- ---------------------------------------------------------------------------
 -- 评论 Beta：授权码哈希 + 每日 10 条配额 + 人工审核视图。
--- 明文授权码只保存在 GitHub Repository Secrets；这里只保存 bcrypt 哈希。
+-- 明文授权码不要写入数据库；数据库只保存 bcrypt 哈希。
+-- 手动写入 / 轮换：select public.set_comment_code('你的授权码');
 -- ---------------------------------------------------------------------------
 create table if not exists public.comment_settings (
   id int primary key default 1 check (id = 1),
@@ -279,7 +280,7 @@ begin
 
   insert into public.comments (nickname, content, status, ip_hash)
   values (v_nickname, v_content, v_status, p_ip_hash)
-  returning comments.id into v_id;
+  returning id into v_id;
 
   return query select v_id, v_status;
 end;

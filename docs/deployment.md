@@ -40,7 +40,7 @@
 | `GPU_SPECS_FILE` | 否 | 自动探测 | 卡参数路径，默认 `data/gpu-specs.json` |
 | `INGEST_TOKEN` | 否 | — | 生产启用 `/api/ingest` 时必填 |
 
-未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。评论 Beta 额外要求 `SUPABASE_SERVICE_ROLE_KEY`；`COMMENT_CODE` 不放在运行时，只放 GitHub Repository Secrets，由 Actions 同步哈希。
+未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。评论 Beta 额外要求 `SUPABASE_SERVICE_ROLE_KEY`；授权码哈希由管理员在 Supabase SQL Editor 手动写入，不经过运行时环境变量。
 
 ## Supabase 初始化
 
@@ -48,7 +48,7 @@
 2. 已有库执行 [supabase/migrations/20261130-beijing-time.sql](../supabase/migrations/20261130-beijing-time.sql)，把时间列迁移为北京时间。
 3. 在 GitHub 仓库 Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`，供每日同步使用。
 4. 在部署平台注入 `SUPABASE_URL` 与只读 key（anon / publishable）。
-5. 评论 Beta：执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comments` / `comment_settings` / `comment_quota` 与数据库函数；在 GitHub Repository Secrets 增加 `COMMENT_CODE`（≥ 8 位），运行「Sync comment code」工作流同步哈希；部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`，可选 `GITHUB_REPO` 与 `GITHUB_DISPATCH_TOKEN`。
+5. 评论 Beta：执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comments` / `comment_settings` / `comment_quota` 与数据库函数；在 Supabase SQL Editor 手动执行 `select public.set_comment_code('你的授权码');` 写入哈希；部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`，可选 `GITHUB_REPO` 与 `GITHUB_DISPATCH_TOKEN`。
 
 ## 发布流程
 

@@ -4,8 +4,9 @@
  * 通过 Supabase PostgREST 访问，使用仅服务端可见的
  * SUPABASE_SERVICE_ROLE_KEY；前端与公开页面永远拿不到该 key。
  *
- * 授权码不保存在这里：GitHub Actions 把 COMMENT_CODE 的 bcrypt 哈希
- * 同步到 public.comment_settings，提交时由 submit_comment() 在数据库内比对。
+ * 授权码不保存在这里：管理员在 Supabase SQL Editor 手动执行
+ * select public.set_comment_code('...'); 写入 bcrypt 哈希，
+ * 提交时由 submit_comment() 在数据库内比对。
  * 每日 10 条上限也在同一个数据库事务内校验。
  */
 

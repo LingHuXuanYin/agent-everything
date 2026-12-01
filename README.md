@@ -136,9 +136,12 @@ dist/
 评论 Beta 需要依次执行：
 
 1. 在 Supabase SQL Editor 执行 [20261202-comments-quota.sql](supabase/migrations/20261202-comments-quota.sql)（新库直接执行 [schema.sql](supabase/schema.sql)）。
-2. 在 GitHub Repository Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_CODE`（≥ 8 位，建议 16 位以上）。
-3. 运行 GitHub Actions「Sync comment code」，把 `COMMENT_CODE` 的 bcrypt 哈希写入 `comment_settings`。明文只存在 GitHub Secrets，数据库不保存明文。
-4. 部署环境配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`；可选 `GITHUB_REPO` + `GITHUB_DISPATCH_TOKEN` 触发审计。
+2. 在同一 SQL Editor 手动写入授权码哈希（把 `你的授权码` 换成真实值）：
+   ```sql
+   select public.set_comment_code('你的授权码');
+   ```
+   数据库只保存 bcrypt 哈希，不保存明文；轮换授权码时重复执行即可。
+3. 部署环境配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`；可选 `GITHUB_REPO` + `GITHUB_DISPATCH_TOKEN` 触发审计。
 
 每日全站上限 10 条（北京时间），由数据库 `submit_comment()` 在同一事务内原子校验；写成功后后端用 `repository_dispatch` 触发「Comment audit」工作流做二次检查。未配置评论数据库时 `/api/comments` 返回 `enabled:false`。
 

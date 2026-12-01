@@ -1,6 +1,6 @@
 -- 评论 Beta：授权码哈希 + 每日 10 条配额 + 审核视图。
 -- 在 Supabase SQL Editor 中执行，可重复运行。
--- 明文授权码只保存在 GitHub Repository Secrets；这里只保存 bcrypt 哈希。
+-- 明文授权码不要写入数据库；数据库只保存 bcrypt 哈希。
 
 create extension if not exists pgcrypto;
 
@@ -25,7 +25,8 @@ alter table public.comment_quota enable row level security;
 revoke all on public.comment_quota from anon, authenticated;
 grant select, insert, update, delete on public.comment_quota to service_role;
 
--- 由 GitHub Actions 从 secret COMMENT_CODE 写入哈希
+-- 手动写入 / 轮换授权码哈希：
+--   select public.set_comment_code('你的授权码');
 create or replace function public.set_comment_code(p_code text)
 returns void
 language plpgsql
@@ -103,7 +104,7 @@ begin
 
   insert into public.comments (nickname, content, status, ip_hash)
   values (v_nickname, v_content, v_status, p_ip_hash)
-  returning comments.id into v_id;
+  returning id into v_id;
 
   return query select v_id, v_status;
 end;

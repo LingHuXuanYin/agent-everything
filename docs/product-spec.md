@@ -40,7 +40,7 @@
 ## 评论 Beta（/comments）
 
 - 展示 `approved` 评论，按北京时间倒序；默认先审后发，提交成功提示“审核通过后显示”。
-- 授权码明文只保存在 GitHub Repository Secrets `COMMENT_CODE`；GitHub Actions「Sync comment code」把 bcrypt 哈希同步到 Supabase `comment_settings`，提交时由数据库函数 `submit_comment()` 比对，后端与前端都不保存明文。
+- 授权码明文不写入仓库、不写入数据库；管理员在 Supabase SQL Editor 手动执行 `select public.set_comment_code('...');`，由数据库函数生成 bcrypt 哈希写入 `comment_settings`。提交时由 `submit_comment()` 在数据库内比对。
 - 评论独立存放在 Supabase `public.comments` 表，与报价表分离；匿名用户只能读取 `approved`，写入只允许 `service_role`。
 - 每日全站最多写入 10 条（北京时间），由 `submit_comment()` 在事务内 `select ... for update` 配额行并原子递增；超过后返回 429。
 - 写成功后后端通过 `repository_dispatch` 触发 GitHub Actions「Comment audit」做二次审计；审计只传 comment id，不传内容与授权码。
