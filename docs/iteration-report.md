@@ -13,6 +13,7 @@
   5. Web 端引入 `react-router-dom`，新增真实路由 `/market` 与 `/market/card/:key`。列表一个卡型一行，直接展示今日最低 ~ 最高价与价差，不做渠道展开；详情页自绘 SVG 每日区间图，并在下方展示各渠道报价。
   6. 新增 `/help` 帮助页：联系我们（公众号 / 微信二维码，图片缺失时占位）、使用手册、人工维护的迭代记录 `src/web/src/data/changelog.ts`。导航「浏览价格」改为「算力行情」，「行情」入口改为「帮助」。
   7. 单卡详情新增「卡参数」：数据源为 `data/gpu-specs.json`，后端 `gpu-specs.ts` 读取并挂到 `/api/market` 与新增的 `/api/gpu-specs`；展示厂商、架构、发布时间、FP16 算力、显存、带宽、互联与功耗。移除行情列表与详情中的口径说明文字，页脚改为「开源算力价格集市…商务合作请跳转至帮助界面」。
+  8. 新增评论 Beta：独立 `/comments` 页面与 `public.comments` 表；提交需服务端 `COMMENT_CODE`，默认 `pending`，公开只读 `approved`；提供 `COMMENT_ADMIN_TOKEN` 审核/删除接口。未配置 Supabase 时页面提示功能未开通，不写入实例本地文件。
 - **影响面**：**部署方案无变更**。`build.sh` 的 `cp -R data dist/` 会自动带上 `market-history.json`；构建产物、端口、环境变量与现有 API 契约不变。每日刷新流程需追加 `npm run market:backfill`，已同步到定时任务。
 - **自测结论**：`npm run typecheck`、`npm run build` 通过；本地 `node dist/server/backend/index.js` 验证 `/api/market` 返回 67 个卡型标的（28 卡时 + 39 整机）与 67 条区间序列，`/api/overview` 与五类 `offers` 条数仍为 72 / 43 / 48 / 18 / 12；浏览器验证 `/market` 的单卡一行、今日最低 / 最高价，`/market/card/:key` 的「每日价格区间」「各渠道报价」，以及 `/help` 的三个区块与导航跳转均正常。
 

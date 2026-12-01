@@ -23,6 +23,7 @@ export function Footer() {
           <a href="/#method">数据获取</a>
           <a href="/#api">API</a>
           <a href="/help">帮助</a>
+          <a href="/comments">评论 Beta</a>
         </nav>
 
         <p className="footer-legal">

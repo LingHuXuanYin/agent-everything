@@ -15,6 +15,7 @@ export function Nav({ live }: { live: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const onHelp = location.pathname.startsWith('/help');
+  const onComments = location.pathname.startsWith('/comments');
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
   );
@@ -52,6 +53,9 @@ export function Nav({ live }: { live: boolean }) {
           ))}
           <Link className={onHelp ? 'is-active' : undefined} to="/help">
             帮助
+          </Link>
+          <Link className={onComments ? 'is-active' : undefined} to="/comments">
+            评论<span className="nav-beta">beta</span>
           </Link>
         </nav>
 
@@ -96,6 +100,9 @@ export function Nav({ live }: { live: boolean }) {
         </Link>
         <Link to="/help" onClick={() => setOpen(false)}>
           帮助
+        </Link>
+        <Link to="/comments" onClick={() => setOpen(false)}>
+          评论 Beta
         </Link>
         {LINKS.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>

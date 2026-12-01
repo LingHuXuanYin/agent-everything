@@ -17,6 +17,7 @@
 - **价格浏览器**：分类切换、供应商筛选、关键词搜索、按价格/型号排序、USD/CNY 币种切换。
 - **算力行情**：按卡型记录每日全渠道的最低价 ~ 最高价，独立路由 `/market` 与 `/market/card/:key`；列表一个卡型一行，详情看每日区间、卡参数与各渠道报价。
 - **帮助中心**：独立 `/help`，含公众号 / 微信二维码、使用手册与人工维护的产品迭代记录。
+- **评论 Beta**：独立 `/comments`，展示已审核评论；提交需授权码，默认先审后发，评论存放在 Supabase 独立 `comments` 表。
 - **对比图表**：同型号卡时价格带、文本模型输出成本、生图/生视频单次成本。
 - **实时数据 API**：服务端优先读取 Supabase，数据库不可用时按分类回退本地快照；站点与 Agent 共用同一份数据。
 - **抓取入库接口**：抓取管道可将归一化后的报价 POST 到 `/api/ingest`。
@@ -44,6 +45,7 @@ agent-everything/
 │   │   ├── local-snapshot.ts   # 本地快照文件读写
 │   │   ├── market-history.ts   # data/market-history.json 只读访问
 │   │   ├── gpu-specs.ts        # data/gpu-specs.json 只读访问
+│   │   ├── comments-service.ts # 评论表读写（Supabase service_role）
 │   │   ├── market-service.ts   # 快照 + 历史合并，60 秒缓存
 │   │   ├── snapshot-service.ts # 读取编排 + 30 秒缓存（后端持有状态）
 │   │   ├── routes/data.ts      # /health /overview /snapshot /offers /ingest
@@ -122,8 +124,15 @@ dist/
 | `PORT` | 否 | 监听端口，默认 `8000` |
 | `DATA_FILE` | 否 | 指定本地回退快照路径 |
 | `INGEST_TOKEN` | 否 | 启用 `POST /api/ingest` 写入时必填 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 评论 | 仅服务端使用；评论写库需要，切勿注入前端 |
+| `COMMENT_CODE` | 评论 | 评论授权码，建议至少 16 位随机字符 |
+| `COMMENT_ADMIN_TOKEN` | 评论 | 审核 / 删除评论的管理员令牌 |
+| `COMMENT_AUTO_APPROVE` | 否 | 设为 `1` 时评论直接公开；默认先审后发 |
+| `COMMENT_IP_SALT` | 否 | 限流 IP 哈希盐，默认内置值 |
 
 未配置 Supabase 时，服务端自动回退到构建产物内的 `data/snapshot.json`，站点仍完整可用；配置后优先读取数据库，五类数据（裸金属 / 卡时 / 文本 / 媒体 / 套餐）任一分类为空时仅该分类回退本地。
+
+评论 Beta 需要先在 Supabase SQL Editor 执行 [supabase/migrations/20261201-comments.sql](supabase/migrations/20261201-comments.sql)，并配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` 与 `COMMENT_CODE`。未配置时 `/api/comments` 返回 `enabled: false`，评论页会提示“评论功能尚未开通”。
 
 ## 数据源
 
@@ -190,6 +199,9 @@ npx playwright install chromium && npx playwright install-deps chromium
 | GET | `/api/offers?category=&provider=&q=&limit=` | 分类查询 / 过滤 |
 | GET | `/api/market` | 算力行情：卡型列表 + 每日最低 / 最高价区间 + 卡参数 |
 | GET | `/api/gpu-specs` | GPU 卡参数：架构、FP16 算力、显存、互联、功耗等 |
+| GET | `/api/comments` | 评论 Beta：已审核评论；`enabled` 表示数据库是否已配置 |
+| POST | `/api/comments` | 提交评论，需授权码；默认写入 `pending` |
+| POST | `/api/comments/:id/moderate` | 审核 / 删除评论，需 `COMMENT_ADMIN_TOKEN` |
 | POST | `/api/ingest` | 抓取管道写入报价（需 `INGEST_TOKEN`） |
 
 `category` 取值：`gpu-baremetal`、`gpu-hourly`、`text-api`、`media-api`、`plans`。
@@ -231,7 +243,7 @@ docker compose up -d --build
 3. GitHub Actions 每日 08:00（北京时间）抓取并同步五类数据到 Supabase，写入时间统一为北京时间；
 4. `POST /api/ingest` 仍写入本地快照，仅用于临时 / 调试，生产以 Supabase 为准。
 
-首次接入请在 Supabase SQL Editor 执行 [supabase/schema.sql](supabase/schema.sql)；已有库执行 [supabase/migrations/20261130-beijing-time.sql](supabase/migrations/20261130-beijing-time.sql) 把时间列迁移为北京时间。
+首次接入请在 Supabase SQL Editor 执行 [supabase/schema.sql](supabase/schema.sql)；已有库执行 [supabase/migrations/20261130-beijing-time.sql](supabase/migrations/20261130-beijing-time.sql) 把时间列迁移为北京时间，评论功能另执行 [supabase/migrations/20261201-comments.sql](supabase/migrations/20261201-comments.sql) 建 `comments` 表。
 
 ## 数据说明
 

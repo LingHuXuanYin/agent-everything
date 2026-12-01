@@ -25,15 +25,21 @@
 | 变量 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `SUPABASE_URL` | 建议 | — | Supabase 项目地址 |
-| `SUPABASE_ANON_KEY` / `SUPABASE_PUBLISHABLE_KEY` | 建议 | — | 只读 key；`SUPABASE_SERVICE_ROLE_KEY` 仅用于同步脚本，不要注入前端 |
+| `SUPABASE_ANON_KEY` / `SUPABASE_PUBLISHABLE_KEY` | 建议 | — | 只读 key，用于报价读取 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 评论 | — | 仅服务端；评论写库使用，切勿注入前端 |
+| `COMMENT_CODE` | 评论 | — | 评论授权码，建议至少 16 位随机字符 |
+| `COMMENT_ADMIN_TOKEN` | 评论 | — | 审核 / 删除评论的管理员令牌 |
+| `COMMENT_AUTO_APPROVE` | 否 | — | 设为 `1` 时评论直接公开；默认先审后发 |
+| `COMMENT_IP_SALT` | 否 | 内置 | 限流 IP 哈希盐 |
 | `SNAPSHOT_CACHE_MS` | 否 | `30000` | 快照缓存毫秒；`0` 为每次请求都读库 |
 | `PORT` | 否 | `8000` | 监听端口 |
 | `HOST` | 否 | `0.0.0.0` | 监听地址 |
 | `DATA_FILE` | 否 | 自动探测 | 本地回退快照路径 |
 | `MARKET_HISTORY_FILE` | 否 | 自动探测 | 行情历史路径，默认 `data/market-history.json` |
+| `GPU_SPECS_FILE` | 否 | 自动探测 | 卡参数路径，默认 `data/gpu-specs.json` |
 | `INGEST_TOKEN` | 否 | — | 生产启用 `/api/ingest` 时必填 |
 
-未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。
+未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。评论 Beta 额外要求 `SUPABASE_SERVICE_ROLE_KEY` 与 `COMMENT_CODE`，缺任一项时评论接口返回 `enabled:false`。
 
 ## Supabase 初始化
 
@@ -41,6 +47,7 @@
 2. 已有库执行 [supabase/migrations/20261130-beijing-time.sql](../supabase/migrations/20261130-beijing-time.sql)，把时间列迁移为北京时间。
 3. 在 GitHub 仓库 Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`，供每日同步使用。
 4. 在部署平台注入 `SUPABASE_URL` 与只读 key（anon / publishable）。
+5. 评论 Beta：执行 [supabase/migrations/20261201-comments.sql](../supabase/migrations/20261201-comments.sql) 建 `comments` 表；在部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_CODE`、`COMMENT_ADMIN_TOKEN`，需要自动公开再设 `COMMENT_AUTO_APPROVE=1`。
 
 ## 发布流程
 

@@ -37,6 +37,15 @@
 - 迭代记录：由产品团队手动维护的 `src/web/src/data/changelog.ts`，按上线时间倒序展示，与 Git 提交历史无关。
 - 顶部导航：「算力行情」按钮进入 `/market`，「帮助」进入 `/help`。
 
+## 评论 Beta（/comments）
+
+- 展示 `approved` 评论，按北京时间倒序；默认先审后发，提交成功提示“审核通过后显示”。
+- 提交需要授权码，授权码只存在于服务端环境变量 `COMMENT_CODE`，使用恒定时间比较。
+- 评论独立存放在 Supabase `public.comments` 表，与报价表分离；匿名用户只能读取 `approved`，写入只允许 `service_role`。
+- 后端默认 `pending`；`COMMENT_AUTO_APPROVE=1` 时直接公开。管理员用 `COMMENT_ADMIN_TOKEN` 调用 `/api/comments/:id/moderate` 审核或删除。
+- 内容按纯文本渲染；昵称最多 24 字，内容最多 500 字；单 IP 10 分钟内最多 6 次提交，并限制 5 秒最小间隔。
+- 未配置 Supabase 或授权码时，评论页提示“评论功能尚未开通”。
+
 ## API 用法
 
 ```bash

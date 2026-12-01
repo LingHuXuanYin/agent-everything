@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { loadEnv } from './env.js';
 import { dataRoutes } from './routes/data.js';
 import { marketRoutes } from './routes/market.js';
+import { commentRoutes } from './routes/comments.js';
 import { getDataFile, getSnapshotEntry } from './snapshot-service.js';
 
 loadEnv();
@@ -44,6 +45,8 @@ function resolveWebRoot(): string | null {
 
 async function bootstrap() {
   const app = Fastify({
+    // 部署在单层反向代理后；只信任最近一跳，避免客户端伪造 X-Forwarded-For 绕过限流。
+    trustProxy: 1,
     logger: {
       level: process.env.LOG_LEVEL ?? 'info',
       ...(process.env.LOG_PRETTY === '1' && {
@@ -57,7 +60,7 @@ async function bootstrap() {
 
   await app.register(cors, {
     origin: [WEB_ORIGIN, 'http://localhost:5173', 'http://127.0.0.1:5173'],
-    methods: ['GET', 'POST', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   });
 
   const webRoot = resolveWebRoot();
@@ -80,6 +83,7 @@ async function bootstrap() {
 
   await app.register(dataRoutes, { prefix: '/api' });
   await app.register(marketRoutes, { prefix: '/api' });
+  await app.register(commentRoutes, { prefix: '/api' });
 
   try {
     await app.listen({ port: PORT, host: HOST });
