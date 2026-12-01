@@ -3,6 +3,8 @@ import type { FastifyInstance } from 'fastify';
 import { normalizeCommentInput } from '../../features/comments/validate.js';
 import {
   createComment,
+  dispatchCommentAudit,
+  getDailyQuota,
   isCommentsEnabled,
   listComments,
   moderateComment,
@@ -35,7 +37,7 @@ function allowAttempt(ip: string): boolean {
   return true;
 }
 
-/** 恒定时间比较，避免通过响应时间猜测授权码。 */
+/** 恒定时间比较，用于管理员令牌。 */
 function safeEqual(input: string | undefined, expected: string | undefined): boolean {
   if (!input || !expected) return false;
   const a = createHash('sha256').update(input).digest();
@@ -48,14 +50,36 @@ function hashIp(ip: string): string {
   return createHash('sha256').update(`${salt}:${ip}`).digest('hex').slice(0, 32);
 }
 
+/** 把数据库函数抛出的错误映射为 HTTP 响应。 */
+function mapSubmitError(error: unknown): { status: number; message: string } {
+  const message = error instanceof Error ? error.message : '';
+  if (message.includes('invalid comment code')) {
+    return { status: 401, message: '授权码不正确' };
+  }
+  if (message.includes('daily comment limit reached')) {
+    return { status: 429, message: '今日评论名额已用完（10 条/天），请明天再试' };
+  }
+  if (message.includes('comment code not configured')) {
+    return { status: 503, message: '评论授权码未初始化，请联系管理员' };
+  }
+  if (message.includes('invalid nickname')) {
+    return { status: 400, message: '昵称需为 1-24 个字符' };
+  }
+  if (message.includes('invalid content')) {
+    return { status: 400, message: '评论内容需为 1-500 个字符' };
+  }
+  return { status: 503, message: '评论写入失败，请稍后再试' };
+}
+
 export async function commentRoutes(app: FastifyInstance) {
   app.get('/comments', async (_request, reply) => {
     reply.header('cache-control', 'no-store');
-    if (!isCommentsEnabled()) {
+    if (!(await isCommentsEnabled())) {
       return { enabled: false, comments: [] };
     }
     try {
-      return { enabled: true, comments: await listComments(60) };
+      const [comments, quota] = await Promise.all([listComments(60), getDailyQuota()]);
+      return { enabled: true, comments, quota };
     } catch (error) {
       app.log.warn(`[comments] 读取失败：${(error as Error).message}`);
       return reply.code(503).send({
@@ -67,8 +91,8 @@ export async function commentRoutes(app: FastifyInstance) {
   });
 
   app.post('/comments', async (request, reply) => {
-    if (!isCommentsEnabled()) {
-      return reply.code(503).send({ error: '评论功能尚未开通：数据库或授权码未配置' });
+    if (!(await isCommentsEnabled())) {
+      return reply.code(503).send({ error: '评论功能尚未开通：数据库或授权码未初始化' });
     }
 
     if (!allowAttempt(request.ip)) {
@@ -76,33 +100,33 @@ export async function commentRoutes(app: FastifyInstance) {
     }
 
     const body = (request.body ?? {}) as Record<string, unknown>;
-    const headerCode = request.headers['x-comment-code'];
-    const code =
-      typeof body.code === 'string'
-        ? body.code
-        : typeof headerCode === 'string'
-          ? headerCode
-          : undefined;
-
-    if (!safeEqual(code, process.env.COMMENT_CODE)) {
-      return reply.code(401).send({ error: '授权码不正确' });
-    }
-
     const parsed = normalizeCommentInput(body);
     if (!parsed.ok) {
       return reply.code(400).send({ error: parsed.error });
     }
 
     try {
-      const status = await createComment(
+      const result = await createComment(
+        parsed.value.code,
         parsed.value.nickname,
         parsed.value.content,
         hashIp(request.ip),
       );
-      return reply.code(201).send({ ok: true, status });
+
+      // 写请求成功后触发 GitHub Actions 审计；失败不影响评论写入。
+      await dispatchCommentAudit(result.id);
+
+      return reply.code(201).send({
+        ok: true,
+        status: result.status,
+        quota: await getDailyQuota(),
+      });
     } catch (error) {
-      app.log.error(`[comments] 写入失败：${(error as Error).message}`);
-      return reply.code(503).send({ error: '评论写入失败，请稍后再试' });
+      const mapped = mapSubmitError(error);
+      if (mapped.status >= 500) {
+        app.log.error(`[comments] 写入失败：${(error as Error).message}`);
+      }
+      return reply.code(mapped.status).send({ error: mapped.message });
     }
   });
 

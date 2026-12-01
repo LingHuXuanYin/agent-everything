@@ -14,9 +14,11 @@ export interface CommentItem {
 
 /** GET /api/comments 返回体。 */
 export interface CommentsResponse {
-  /** 数据库与服务端授权码是否已配置。 */
+  /** 评论数据库与授权码哈希是否已配置。 */
   enabled: boolean;
   comments: CommentItem[];
+  /** 当日全局配额（北京时间）。 */
+  quota?: { limit: number; used: number; remaining: number };
   error?: string;
 }
 
@@ -25,4 +27,5 @@ export interface CommentSubmitResult {
   ok: boolean;
   /** pending = 待审核；approved = 已自动通过。 */
   status: 'pending' | 'approved';
+  quota?: { limit: number; used: number; remaining: number };
 }

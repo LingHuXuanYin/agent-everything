@@ -3278,6 +3278,16 @@ img {
   line-height: 1.6;
 }
 
+.comment-quota {
+  margin: 0 0 14px;
+  font: 11px/1.6 var(--mono);
+  color: var(--faint);
+}
+
+.comment-quota.is-sold-out {
+  color: var(--amber);
+}
+
 .comment-field {
   display: block;
   margin-bottom: 14px;

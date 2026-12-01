@@ -20,7 +20,8 @@
     "market:backfill": "tsx scripts/backfill-market-history.ts",
     "capture": "node scripts/render-capture.mjs",
     "sync:supabase": "node scripts/sync-supabase.mjs",
-    "sync:supabase:check": "node scripts/sync-supabase.mjs --check"
+    "sync:supabase:check": "node scripts/sync-supabase.mjs --check",
+    "comments:review": "node scripts/review-comments.mjs"
   },
   "devDependencies": {
     "@supabase/supabase-js": "2.45.4",

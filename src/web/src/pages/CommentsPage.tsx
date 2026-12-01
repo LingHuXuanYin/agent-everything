@@ -23,6 +23,8 @@ export default function CommentsPage() {
 
   const enabled = data?.enabled === true;
   const comments = data?.comments ?? [];
+  const quota = data?.quota;
+  const soldOut = quota?.remaining === 0;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -37,6 +39,11 @@ export default function CommentsPage() {
 
     if (!content.trim()) {
       setNotice({ type: 'error', text: '请填写评论内容。' });
+      return;
+    }
+
+    if (soldOut) {
+      setNotice({ type: 'error', text: '今日评论名额已用完，请明天再试。' });
       return;
     }
 
@@ -98,8 +105,18 @@ export default function CommentsPage() {
 
               {data && !enabled ? (
                 <div className="comment-alert">
-                  评论功能尚未开通：需要先配置评论数据库与授权码。
+                  评论功能尚未开通：需要先配置评论数据库并同步授权码。
                 </div>
+              ) : null}
+
+              {quota ? (
+                <p className={`comment-quota${soldOut ? ' is-sold-out' : ''}`}>
+                  今日全局名额 {quota.limit} 条 · 已用 {quota.used} 条 · 剩余 {quota.remaining} 条
+                </p>
+              ) : null}
+
+              {soldOut ? (
+                <div className="comment-alert">今日评论名额已用完，请明天再试。</div>
               ) : null}
 
               <form onSubmit={submit}>
@@ -156,7 +173,7 @@ export default function CommentsPage() {
                 <button
                   type="submit"
                   className="btn btn-primary comment-submit"
-                  disabled={!enabled || submitting}
+                  disabled={!enabled || submitting || soldOut}
                 >
                   {submitting ? '提交中…' : '提交评论'}
                 </button>
@@ -170,7 +187,8 @@ export default function CommentsPage() {
               </form>
 
               <p className="comment-privacy">
-                请勿填写手机号、微信号等个人信息。评论仅作产品反馈，不代表本站立场。
+                请勿填写手机号、微信号等个人信息。同一 IP 10 分钟内最多提交 6 次，两次提交至少间隔 5 秒；
+                每日全站最多写入 10 条。评论仅作产品反馈，不代表本站立场。
               </p>
             </div>
 

@@ -1,11 +1,12 @@
 /**
  * 评论读写服务（src/backend）。
  *
- * 直接访问 Supabase PostgREST，使用仅服务端可见的
+ * 通过 Supabase PostgREST 访问，使用仅服务端可见的
  * SUPABASE_SERVICE_ROLE_KEY；前端与公开页面永远拿不到该 key。
  *
- * 启用条件（全部满足）：
- *   SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY + COMMENT_CODE
+ * 授权码不保存在这里：GitHub Actions 把 COMMENT_CODE 的 bcrypt 哈希
+ * 同步到 public.comment_settings，提交时由 submit_comment() 在数据库内比对。
+ * 每日 10 条上限也在同一个数据库事务内校验。
  */
 
 import type { CommentItem } from '../shared/comment-types.js';
@@ -22,10 +23,23 @@ interface CommentConfig {
   key: string;
 }
 
-/** 评论数据库 / 授权码是否已配置。 */
-export function isCommentsEnabled(): boolean {
-  return Boolean(getConfig() && process.env.COMMENT_CODE?.trim());
+export interface DailyQuota {
+  limit: number;
+  used: number;
+  remaining: number;
 }
+
+export class CommentsError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status = 503) {
+    super(message);
+    this.name = 'CommentsError';
+    this.status = status;
+  }
+}
+
+export const DAILY_LIMIT = 10;
 
 function getConfig(): CommentConfig | null {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '');
@@ -53,17 +67,63 @@ async function rest<T>(
     headers: authHeaders(config.key, init.headers as Record<string, string> | undefined),
     signal: AbortSignal.timeout(6000),
   });
-  if (!response.ok) {
-    throw new Error(`Supabase ${response.status}`);
-  }
   const text = await response.text();
+  if (!response.ok) {
+    let message = `Supabase ${response.status}`;
+    try {
+      const body = JSON.parse(text) as { message?: string };
+      if (body.message) message = body.message;
+    } catch {
+      // ignore non-JSON error body
+    }
+    throw new CommentsError(message, response.status);
+  }
   return text ? (JSON.parse(text) as T) : null;
 }
 
-/**
- * 读取已审核评论，按时间倒序。
- * 入参：条数上限（1-100）。
- */
+/** 评论是否可用：数据库已配置且授权码哈希已初始化。 */
+export async function isCommentsEnabled(): Promise<boolean> {
+  const config = getConfig();
+  if (!config) return false;
+  try {
+    const rows = await rest<Array<{ code_hash: string | null }>>(
+      'comment_settings?id=eq.1&select=code_hash',
+      { method: 'GET' },
+      config,
+    );
+    return Boolean(rows?.[0]?.code_hash);
+  } catch {
+    return false;
+  }
+}
+
+/** 北京时间当天，YYYY-MM-DD。 */
+function beijingDay(): string {
+  return new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** 读取当天全局配额。 */
+export async function getDailyQuota(): Promise<DailyQuota> {
+  const config = getConfig();
+  if (!config) return { limit: DAILY_LIMIT, used: 0, remaining: DAILY_LIMIT };
+  try {
+    const rows = await rest<Array<{ used: number }>>(
+      `comment_quota?day=eq.${beijingDay()}&select=used`,
+      { method: 'GET' },
+      config,
+    );
+    const used = rows?.[0]?.used ?? 0;
+    return {
+      limit: DAILY_LIMIT,
+      used,
+      remaining: Math.max(0, DAILY_LIMIT - used),
+    };
+  } catch {
+    return { limit: DAILY_LIMIT, used: 0, remaining: DAILY_LIMIT };
+  }
+}
+
+/** 读取已审核评论，按时间倒序。 */
 export async function listComments(limit = 60): Promise<CommentItem[]> {
   const config = getConfig();
   if (!config) return [];
@@ -86,28 +146,36 @@ export async function listComments(limit = 60): Promise<CommentItem[]> {
 }
 
 /**
- * 写入一条评论。
- * 默认 pending（先审后发）；COMMENT_AUTO_APPROVE=1 时直接 approved。
+ * 通过数据库函数提交评论。
+ * 授权码比对、每日 10 条上限与写入在同一事务内完成。
  */
 export async function createComment(
+  code: string,
   nickname: string,
   content: string,
   ipHash: string,
-): Promise<'pending' | 'approved'> {
+): Promise<{ id: string; status: 'pending' | 'approved' }> {
   const config = getConfig();
-  if (!config) throw new Error('comment database not configured');
+  if (!config) throw new CommentsError('comment database not configured');
 
-  const status = process.env.COMMENT_AUTO_APPROVE === '1' ? 'approved' : 'pending';
-  await rest(
-    'comments',
+  const rows = await rest<Array<{ id: string; status: 'pending' | 'approved' }>>(
+    'rpc/submit_comment',
     {
       method: 'POST',
-      headers: { prefer: 'return=minimal' },
-      body: JSON.stringify([{ nickname, content, status, ip_hash: ipHash }]),
+      body: JSON.stringify({
+        p_code: code,
+        p_nickname: nickname,
+        p_content: content,
+        p_ip_hash: ipHash,
+        p_auto_approve: process.env.COMMENT_AUTO_APPROVE === '1',
+      }),
     },
     config,
   );
-  return status;
+
+  const result = rows?.[0];
+  if (!result) throw new CommentsError('评论写入失败');
+  return result;
 }
 
 /** 审核 / 删除评论。delete 会物理删除，其余只改 status。 */
@@ -116,7 +184,7 @@ export async function moderateComment(
   action: 'approve' | 'reject' | 'delete',
 ): Promise<void> {
   const config = getConfig();
-  if (!config) throw new Error('comment database not configured');
+  if (!config) throw new CommentsError('comment database not configured');
 
   const filter = `comments?id=eq.${encodeURIComponent(id)}`;
   if (action === 'delete') {
@@ -133,4 +201,33 @@ export async function moderateComment(
     },
     config,
   );
+}
+
+/**
+ * 写请求成功后触发 GitHub Actions 审计。
+ * 只传 commentId，不传评论内容与授权码。
+ * 未配置 GITHUB_DISPATCH_TOKEN / GITHUB_REPO 时静默跳过。
+ */
+export async function dispatchCommentAudit(commentId: string): Promise<void> {
+  const token = process.env.GITHUB_DISPATCH_TOKEN?.trim();
+  const repo = process.env.GITHUB_REPO?.trim();
+  if (!token || !repo) return;
+
+  try {
+    await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${token}`,
+        accept: 'application/vnd.github+json',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        event_type: 'comment-created',
+        client_payload: { commentId },
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch (error) {
+    console.warn(`[comments] 触发 GitHub 审计失败：${(error as Error).message}`);
+  }
 }

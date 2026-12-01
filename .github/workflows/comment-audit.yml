@@ -1,0 +1,56 @@
+name: Comment audit
+
+# 每次评论写入成功后由后端 repository_dispatch 触发；
+# 数据库 submit_comment() 已经强制 10 条/天，这里做二次审计与告警。
+on:
+  repository_dispatch:
+    types: [comment-created]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check daily comment count
+        id: check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]; then
+            echo "Supabase secrets not configured; skip."
+            exit 0
+          fi
+
+          day=$(TZ=Asia/Shanghai date +%F)
+          used=$(curl -sS \
+            "$SUPABASE_URL/rest/v1/comment_quota?day=eq.${day}&select=used" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            | python3 -c 'import json,sys; rows=json.load(sys.stdin); print(rows[0]["used"] if rows else 0)')
+
+          echo "day=$day used=$used"
+          echo "count=$used" >> "$GITHUB_OUTPUT"
+
+          if [ "$used" -gt 10 ]; then
+            echo "::error::Daily comment quota exceeded: $used > 10"
+            exit 1
+          fi
+
+      - name: Open audit issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const count = '${{ steps.check.outputs.count }}';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[评论审计] 当日评论配额异常：${count}`,
+              body: `自动审计发现 comment_quota.used = ${count}，已超过 10 条上限。请检查 public.comment_quota 与 public.comments。`
+            });

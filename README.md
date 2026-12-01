@@ -125,14 +125,31 @@ dist/
 | `DATA_FILE` | 否 | 指定本地回退快照路径 |
 | `INGEST_TOKEN` | 否 | 启用 `POST /api/ingest` 写入时必填 |
 | `SUPABASE_SERVICE_ROLE_KEY` | 评论 | 仅服务端使用；评论写库需要，切勿注入前端 |
-| `COMMENT_CODE` | 评论 | 评论授权码，建议至少 16 位随机字符 |
 | `COMMENT_ADMIN_TOKEN` | 评论 | 审核 / 删除评论的管理员令牌 |
 | `COMMENT_AUTO_APPROVE` | 否 | 设为 `1` 时评论直接公开；默认先审后发 |
 | `COMMENT_IP_SALT` | 否 | 限流 IP 哈希盐，默认内置值 |
+| `GITHUB_REPO` | 否 | `owner/repo`；配置后每次评论成功会触发 GitHub 审计 |
+| `GITHUB_DISPATCH_TOKEN` | 否 | 触发 `repository_dispatch` 的 GitHub token，仅服务端 |
 
 未配置 Supabase 时，服务端自动回退到构建产物内的 `data/snapshot.json`，站点仍完整可用；配置后优先读取数据库，五类数据（裸金属 / 卡时 / 文本 / 媒体 / 套餐）任一分类为空时仅该分类回退本地。
 
-评论 Beta 需要先在 Supabase SQL Editor 执行 [supabase/migrations/20261201-comments.sql](supabase/migrations/20261201-comments.sql)，并配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` 与 `COMMENT_CODE`。未配置时 `/api/comments` 返回 `enabled: false`，评论页会提示“评论功能尚未开通”。
+评论 Beta 需要依次执行：
+
+1. 在 Supabase SQL Editor 执行 [20261202-comments-quota.sql](supabase/migrations/20261202-comments-quota.sql)（新库直接执行 [schema.sql](supabase/schema.sql)）。
+2. 在 GitHub Repository Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_CODE`（≥ 8 位，建议 16 位以上）。
+3. 运行 GitHub Actions「Sync comment code」，把 `COMMENT_CODE` 的 bcrypt 哈希写入 `comment_settings`。明文只存在 GitHub Secrets，数据库不保存明文。
+4. 部署环境配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`；可选 `GITHUB_REPO` + `GITHUB_DISPATCH_TOKEN` 触发审计。
+
+每日全站上限 10 条（北京时间），由数据库 `submit_comment()` 在同一事务内原子校验；写成功后后端用 `repository_dispatch` 触发「Comment audit」工作流做二次检查。未配置评论数据库时 `/api/comments` 返回 `enabled:false`。
+
+人工审核：
+
+```bash
+npm run comments:review -- list pending
+npm run comments:review -- approve <id>
+npm run comments:review -- reject <id>
+npm run comments:review -- delete <id>
+```
 
 ## 数据源
 

@@ -40,11 +40,13 @@
 ## 评论 Beta（/comments）
 
 - 展示 `approved` 评论，按北京时间倒序；默认先审后发，提交成功提示“审核通过后显示”。
-- 提交需要授权码，授权码只存在于服务端环境变量 `COMMENT_CODE`，使用恒定时间比较。
+- 授权码明文只保存在 GitHub Repository Secrets `COMMENT_CODE`；GitHub Actions「Sync comment code」把 bcrypt 哈希同步到 Supabase `comment_settings`，提交时由数据库函数 `submit_comment()` 比对，后端与前端都不保存明文。
 - 评论独立存放在 Supabase `public.comments` 表，与报价表分离；匿名用户只能读取 `approved`，写入只允许 `service_role`。
-- 后端默认 `pending`；`COMMENT_AUTO_APPROVE=1` 时直接公开。管理员用 `COMMENT_ADMIN_TOKEN` 调用 `/api/comments/:id/moderate` 审核或删除。
-- 内容按纯文本渲染；昵称最多 24 字，内容最多 500 字；单 IP 10 分钟内最多 6 次提交，并限制 5 秒最小间隔。
-- 未配置 Supabase 或授权码时，评论页提示“评论功能尚未开通”。
+- 每日全站最多写入 10 条（北京时间），由 `submit_comment()` 在事务内 `select ... for update` 配额行并原子递增；超过后返回 429。
+- 写成功后后端通过 `repository_dispatch` 触发 GitHub Actions「Comment audit」做二次审计；审计只传 comment id，不传内容与授权码。
+- 人工审核使用 `npm run comments:review -- list|approve|reject|delete`，或使用 Supabase `pending_comments` 视图。
+- 内容按纯文本渲染；昵称最多 24 字，内容最多 500 字；单 IP 10 分钟内最多 6 次提交，两次提交至少间隔 5 秒。
+- 未配置 Supabase 或授权码哈希未同步时，评论页提示“评论功能尚未开通”。
 
 ## API 用法
 
