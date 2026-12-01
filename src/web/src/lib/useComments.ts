@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CommentsResponse } from '../../../shared/comment-types';
+import { COMMENTS_ENDPOINT } from './comments-endpoint';
 
 /**
- * 读取 /api/comments。
+ * 读取评论 Edge Function。
  * 返回：已审核评论 / 是否启用 / 错误 / 重新加载。
  */
 export function useComments() {
@@ -17,7 +18,7 @@ export function useComments() {
     const controller = new AbortController();
     setLoading(true);
 
-    fetch('/api/comments', { signal: controller.signal, cache: 'no-store' })
+    fetch(COMMENTS_ENDPOINT, { signal: controller.signal, cache: 'no-store' })
       .then(async (response) => {
         const json = (await response.json().catch(() => null)) as
           | (CommentsResponse & { error?: string })

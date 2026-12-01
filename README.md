@@ -124,12 +124,12 @@ dist/
 | `PORT` | 否 | 监听端口，默认 `8000` |
 | `DATA_FILE` | 否 | 指定本地回退快照路径 |
 | `INGEST_TOKEN` | 否 | 启用 `POST /api/ingest` 写入时必填 |
-| `SUPABASE_SERVICE_ROLE_KEY` | 评论 | 仅服务端使用；评论写库需要，切勿注入前端 |
-| `COMMENT_ADMIN_TOKEN` | 评论 | 审核 / 删除评论的管理员令牌 |
-| `COMMENT_AUTO_APPROVE` | 否 | 设为 `1` 时评论直接公开；默认先审后发 |
-| `COMMENT_IP_SALT` | 否 | 限流 IP 哈希盐，默认内置值 |
-| `GITHUB_REPO` | 否 | `owner/repo`；配置后每次评论成功会触发 GitHub 审计 |
-| `GITHUB_DISPATCH_TOKEN` | 否 | 触发 `repository_dispatch` 的 GitHub token，仅服务端 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 旧版后端 | 仅当使用内置 `/api/comments` 时需要；Edge Function 由 Supabase 自动注入，不需要 Trae 环境变量 |
+| `COMMENT_ADMIN_TOKEN` | 旧版后端 | 内置后端的审核 / 删除令牌；Edge Function 审核走脚本，不需要 |
+| `COMMENT_AUTO_APPROVE` | 否 | 旧版后端专用；设为 `1` 时评论直接公开 |
+| `COMMENT_IP_SALT` | 否 | 旧版后端限流 IP 哈希盐 |
+| `GITHUB_REPO` | 否 | `owner/repo`；旧版后端触发审计用；Edge Function 在 Supabase secrets 配置 |
+| `GITHUB_DISPATCH_TOKEN` | 否 | 触发 `repository_dispatch` 的 GitHub token；Edge Function 在 Supabase secrets 配置 |
 
 未配置 Supabase 时，服务端自动回退到构建产物内的 `data/snapshot.json`，站点仍完整可用；配置后优先读取数据库，五类数据（裸金属 / 卡时 / 文本 / 媒体 / 套餐）任一分类为空时仅该分类回退本地。
 
@@ -141,9 +141,21 @@ dist/
    select public.set_comment_code('你的授权码');
    ```
    数据库只保存 bcrypt 哈希，不保存明文；轮换授权码时重复执行即可。
-3. 部署环境配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`；可选 `GITHUB_REPO` + `GITHUB_DISPATCH_TOKEN` 触发审计。
+3. 部署评论 Edge Function（不需要给 Trae 站点加任何 Supabase 环境变量）：
+   ```bash
+   npx supabase functions deploy comments \
+     --project-ref njjavzhqduohhaycxoqt --no-verify-jwt
+   ```
+   Supabase 会自动注入 `SUPABASE_URL` 和 `SUPABASE_SERVICE_ROLE_KEY`。若要在写成功后触发 GitHub 审计，再配置函数 secrets：
+   ```bash
+   npx supabase secrets set \
+     GITHUB_REPO=LingHuXuanYin/agent-everything \
+     GITHUB_DISPATCH_TOKEN=<有 repository_dispatch 权限的 PAT> \
+     --project-ref njjavzhqduohhaycxoqt
+   ```
+4. 前端地址在 [comments-endpoint.ts](src/web/src/lib/comments-endpoint.ts)，部署前端即可，不需要环境变量。
 
-每日全站上限 10 条（北京时间），由数据库 `submit_comment()` 在同一事务内原子校验；写成功后后端用 `repository_dispatch` 触发「Comment audit」工作流做二次检查。未配置评论数据库时 `/api/comments` 返回 `enabled:false`。
+每日全站上限 10 条（北京时间），由数据库 `submit_comment()` 在同一事务内原子校验；写成功后 Edge Function 用 `repository_dispatch` 触发「Comment audit」工作流做二次检查。内置 `/api/comments` 仍保留，但只作为可选后端，需要单独配置上面的旧版环境变量。
 
 人工审核：
 
@@ -219,9 +231,10 @@ npx playwright install chromium && npx playwright install-deps chromium
 | GET | `/api/offers?category=&provider=&q=&limit=` | 分类查询 / 过滤 |
 | GET | `/api/market` | 算力行情：卡型列表 + 每日最低 / 最高价区间 + 卡参数 |
 | GET | `/api/gpu-specs` | GPU 卡参数：架构、FP16 算力、显存、互联、功耗等 |
-| GET | `/api/comments` | 评论 Beta：已审核评论；`enabled` 表示数据库是否已配置 |
-| POST | `/api/comments` | 提交评论，需授权码；默认写入 `pending` |
-| POST | `/api/comments/:id/moderate` | 审核 / 删除评论，需 `COMMENT_ADMIN_TOKEN` |
+| GET | `/api/comments` | 旧版内置后端（可选）：已审核评论；线上前端改用 Edge Function |
+| POST | `/api/comments` | 旧版内置后端（可选）：提交评论，需授权码 |
+| POST | `/api/comments/:id/moderate` | 旧版内置后端（可选）：审核 / 删除评论 |
+| GET/POST | `https://<project>.supabase.co/functions/v1/comments` | 线上评论接口（Supabase Edge Function） |
 | POST | `/api/ingest` | 抓取管道写入报价（需 `INGEST_TOKEN`） |
 
 `category` 取值：`gpu-baremetal`、`gpu-hourly`、`text-api`、`media-api`、`plans`。

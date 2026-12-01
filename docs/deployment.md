@@ -26,12 +26,12 @@
 | --- | --- | --- | --- |
 | `SUPABASE_URL` | 建议 | — | Supabase 项目地址 |
 | `SUPABASE_ANON_KEY` / `SUPABASE_PUBLISHABLE_KEY` | 建议 | — | 只读 key，用于报价读取 |
-| `SUPABASE_SERVICE_ROLE_KEY` | 评论 | — | 仅服务端；评论写库与读取配额使用，切勿注入前端 |
-| `COMMENT_ADMIN_TOKEN` | 评论 | — | 审核 / 删除评论的管理员令牌 |
-| `COMMENT_AUTO_APPROVE` | 否 | — | 设为 `1` 时评论直接公开；默认先审后发 |
-| `COMMENT_IP_SALT` | 否 | 内置 | 限流 IP 哈希盐 |
-| `GITHUB_REPO` | 否 | — | `owner/repo`；配置后评论成功会触发审计工作流 |
-| `GITHUB_DISPATCH_TOKEN` | 否 | — | 触发 `repository_dispatch` 的 token，仅服务端 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 旧版后端 | — | 仅当使用内置 `/api/comments` 时需要；Edge Function 自动注入，不需要 Trae 环境变量 |
+| `COMMENT_ADMIN_TOKEN` | 旧版后端 | — | 内置后端的审核 / 删除令牌 |
+| `COMMENT_AUTO_APPROVE` | 否 | — | 旧版后端专用；设为 `1` 时评论直接公开 |
+| `COMMENT_IP_SALT` | 否 | 内置 | 旧版后端限流 IP 哈希盐 |
+| `GITHUB_REPO` | 否 | — | `owner/repo`；旧版后端触发审计用；Edge Function 在 Supabase secrets 配置 |
+| `GITHUB_DISPATCH_TOKEN` | 否 | — | 触发 `repository_dispatch` 的 token；Edge Function 在 Supabase secrets 配置 |
 | `SNAPSHOT_CACHE_MS` | 否 | `30000` | 快照缓存毫秒；`0` 为每次请求都读库 |
 | `PORT` | 否 | `8000` | 监听端口 |
 | `HOST` | 否 | `0.0.0.0` | 监听地址 |
@@ -40,7 +40,7 @@
 | `GPU_SPECS_FILE` | 否 | 自动探测 | 卡参数路径，默认 `data/gpu-specs.json` |
 | `INGEST_TOKEN` | 否 | — | 生产启用 `/api/ingest` 时必填 |
 
-未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。评论 Beta 额外要求 `SUPABASE_SERVICE_ROLE_KEY`；授权码哈希由管理员在 Supabase SQL Editor 手动写入，不经过运行时环境变量。
+未配置 Supabase 时服务端自动回退本地快照，站点仍可用；配置后数据库优先。评论 Beta 默认走 Supabase Edge Function，**不需要 Trae 运行时环境变量**；只有继续使用内置 `/api/comments` 时才需要 `SUPABASE_SERVICE_ROLE_KEY` 等旧版变量。授权码哈希始终由管理员在 Supabase SQL Editor 手动写入。
 
 ## Supabase 初始化
 
@@ -48,7 +48,22 @@
 2. 已有库执行 [supabase/migrations/20261130-beijing-time.sql](../supabase/migrations/20261130-beijing-time.sql)，把时间列迁移为北京时间。
 3. 在 GitHub 仓库 Secrets 配置 `SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY`，供每日同步使用。
 4. 在部署平台注入 `SUPABASE_URL` 与只读 key（anon / publishable）。
-5. 评论 Beta：先执行 [20261201-comments.sql](../supabase/migrations/20261201-comments.sql)（若 `comments` 表尚未创建），再执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comment_settings` / `comment_quota` 与数据库函数；在 Supabase SQL Editor 手动执行 `select public.set_comment_code('你的授权码');` 写入哈希；部署平台注入 `SUPABASE_SERVICE_ROLE_KEY`、`COMMENT_ADMIN_TOKEN`，可选 `GITHUB_REPO` 与 `GITHUB_DISPATCH_TOKEN`。
+5. 评论 Beta：
+   - 先执行 [20261201-comments.sql](../supabase/migrations/20261201-comments.sql)（若 `comments` 表尚未创建），再执行 [20261202-comments-quota.sql](../supabase/migrations/20261202-comments-quota.sql) 建 `comment_settings` / `comment_quota` 与数据库函数；
+   - 在 Supabase SQL Editor 执行 `select public.set_comment_code('你的授权码');` 写入哈希；
+   - 部署 Edge Function（Supabase 自动注入 `SUPABASE_URL` 与 `SUPABASE_SERVICE_ROLE_KEY`）：
+     ```bash
+     npx supabase functions deploy comments \
+       --project-ref njjavzhqduohhaycxoqt --no-verify-jwt
+     ```
+   - 可选：在 Supabase 函数 secrets 配置 GitHub 审计触发：
+     ```bash
+     npx supabase secrets set \
+       GITHUB_REPO=LingHuXuanYin/agent-everything \
+       GITHUB_DISPATCH_TOKEN=<有 repository_dispatch 权限的 PAT> \
+       --project-ref njjavzhqduohhaycxoqt
+     ```
+   - 前端地址在 [comments-endpoint.ts](../src/web/src/lib/comments-endpoint.ts)；Trae 部署不需要评论相关环境变量。
 
 ## 发布流程
 

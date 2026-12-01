@@ -1,0 +1,5 @@
+project_id = "njjavzhqduohhaycxoqt"
+
+[functions.comments]
+# 评论接口由授权码保护，不依赖 Supabase JWT；允许浏览器匿名调用。
+verify_jwt = false

@@ -41,12 +41,12 @@
 
 - 展示 `approved` 评论，按北京时间倒序；默认先审后发，提交成功提示“审核通过后显示”。
 - 授权码明文不写入仓库、不写入数据库；管理员在 Supabase SQL Editor 手动执行 `select public.set_comment_code('...');`，由数据库函数生成 bcrypt 哈希写入 `comment_settings`。提交时由 `submit_comment()` 在数据库内比对。
-- 评论独立存放在 Supabase `public.comments` 表，与报价表分离；匿名用户只能读取 `approved`，写入只允许 `service_role`。
+- 评论独立存放在 Supabase `public.comments` 表，与报价表分离；匿名用户只能读取 `approved`，写入由 Supabase Edge Function 以 `service_role` 调用数据库函数完成，Trae 站点不需要评论相关环境变量。
 - 每日全站最多写入 10 条（北京时间），由 `submit_comment()` 在事务内 `select ... for update` 配额行并原子递增；超过后返回 429。
-- 写成功后后端通过 `repository_dispatch` 触发 GitHub Actions「Comment audit」做二次审计；审计只传 comment id，不传内容与授权码。
+- 写成功后 Edge Function 通过 `repository_dispatch` 触发 GitHub Actions「Comment audit」做二次审计；审计只传 comment id，不传内容与授权码。
 - 人工审核使用 `npm run comments:review -- list|approve|reject|delete`，或使用 Supabase `pending_comments` 视图。
 - 内容按纯文本渲染；昵称最多 24 字，内容最多 500 字；单 IP 10 分钟内最多 6 次提交，两次提交至少间隔 5 秒。
-- 未配置 Supabase 或授权码哈希未同步时，评论页提示“评论功能尚未开通”。
+- 未部署评论 Edge Function 或授权码哈希未初始化时，评论页提示“评论功能尚未开通”。
 
 ## API 用法
 

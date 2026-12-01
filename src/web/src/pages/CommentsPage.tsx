@@ -4,6 +4,7 @@ import type { CommentSubmitResult } from '../../../shared/comment-types';
 import { Nav } from '../components/Nav';
 import { Footer } from '../components/Footer';
 import { useComments } from '../lib/useComments';
+import { COMMENTS_ENDPOINT } from '../lib/comments-endpoint';
 
 const MAX_CONTENT = 500;
 
@@ -49,7 +50,7 @@ export default function CommentsPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/comments', {
+      const response = await fetch(COMMENTS_ENDPOINT, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ nickname, content, code }),

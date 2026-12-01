@@ -30,7 +30,7 @@ agent-everything 是对外的 AI 算力与模型 API 价格情报站：抓取、
 5. 卡参数来自 `data/gpu-specs.json`，由后端读取并通过 `/api/market` 与 `/api/gpu-specs` 暴露；不允许在前端硬编码规格。
 6. `/help` 展示联系我们、使用手册与人工维护的迭代记录；导航中「算力行情」进入 `/market`，「帮助」进入 `/help`。
 7. `/api/overview` 与 `/api/offers` 五类条数仍为 72 / 43 / 48 / 18 / 12，首页价格视图不受影响。
-8. 评论 Beta：`/comments` 展示已审核评论；授权码明文不入库，管理员在 Supabase SQL Editor 手动执行 `select public.set_comment_code('...');` 写入 bcrypt 哈希，数据库函数比对后再写入。评论默认 `pending`，公开接口只返回 `approved`；每日全站上限 10 条，由数据库事务原子校验。写成功后触发 GitHub Actions 审计。未配置数据库或哈希时返回 `enabled:false`，不得写入实例本地文件。
+8. 评论 Beta：`/comments` 展示已审核评论；授权码明文不入库，管理员在 Supabase SQL Editor 手动执行 `select public.set_comment_code('...');` 写入 bcrypt 哈希，数据库函数比对后再写入。评论默认 `pending`，公开接口只返回 `approved`；每日全站上限 10 条，由数据库事务原子校验。前端通过 Supabase Edge Function 写入，Trae 站点不需要评论相关环境变量；写成功后由 Edge Function 触发 GitHub Actions 审计。未部署函数或哈希未初始化时返回 `enabled:false`，不得写入实例本地文件。
 
 ### 不做
 

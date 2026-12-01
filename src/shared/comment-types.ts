@@ -12,7 +12,7 @@ export interface CommentItem {
   content: string;
 }
 
-/** GET /api/comments 返回体。 */
+/** GET 评论接口返回体（内置后端或 Edge Function）。 */
 export interface CommentsResponse {
   /** 评论数据库与授权码哈希是否已配置。 */
   enabled: boolean;
@@ -22,7 +22,7 @@ export interface CommentsResponse {
   error?: string;
 }
 
-/** POST /api/comments 返回体。 */
+/** POST 评论接口返回体（内置后端或 Edge Function）。 */
 export interface CommentSubmitResult {
   ok: boolean;
   /** pending = 待审核；approved = 已自动通过。 */
