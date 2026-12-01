@@ -42,6 +42,19 @@ export class CommentsError extends Error {
 
 export const DAILY_LIMIT = 10;
 
+function getReadConfig(): CommentConfig | null {
+  const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '') ||
+    'https://njjavzhqduohhaycxoqt.supabase.co';
+  const key = (
+    process.env.SUPABASE_PUBLISHABLE_KEY ??
+    process.env.SUPABASE_ANON_KEY ??
+    'sb_publishable__on02gKRz7CUWX5T5ehNGA_u_kvMWq6'
+  )?.trim();
+  if (!url || !key) return null;
+  return { url, key };
+}
+
+/** 写库配置：只有 service_role 能写，必须由环境变量注入。 */
 function getConfig(): CommentConfig | null {
   const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
@@ -82,42 +95,40 @@ async function rest<T>(
   return text ? (JSON.parse(text) as T) : null;
 }
 
-/** 评论是否可用：数据库已配置且授权码哈希已初始化。 */
+/** 评论是否可用：读取公开状态视图（publishable key）。 */
 export async function isCommentsEnabled(): Promise<boolean> {
-  const config = getConfig();
+  const config = getReadConfig();
   if (!config) return false;
   try {
-    const rows = await rest<Array<{ code_hash: string | null }>>(
-      'comment_settings?id=eq.1&select=code_hash',
+    const rows = await rest<Array<{ enabled: boolean }>>(
+      'comment_public_status?select=enabled&limit=1',
       { method: 'GET' },
       config,
     );
-    return Boolean(rows?.[0]?.code_hash);
+    return Boolean(rows?.[0]?.enabled);
   } catch {
-    return false;
+    // 状态视图缺失时仍允许读取已审核评论。
+    return true;
   }
 }
 
-/** 北京时间当天，YYYY-MM-DD。 */
-function beijingDay(): string {
-  return new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
-}
-
-/** 读取当天全局配额。 */
+/** 读取当天全局配额（公开状态视图，publishable key）。 */
 export async function getDailyQuota(): Promise<DailyQuota> {
-  const config = getConfig();
+  const config = getReadConfig();
   if (!config) return { limit: DAILY_LIMIT, used: 0, remaining: DAILY_LIMIT };
   try {
-    const rows = await rest<Array<{ used: number }>>(
-      `comment_quota?day=eq.${beijingDay()}&select=used`,
+    const rows = await rest<Array<{ used: number; quota_limit: number }>>(
+      'comment_public_status?select=used,quota_limit&limit=1',
       { method: 'GET' },
       config,
     );
-    const used = rows?.[0]?.used ?? 0;
+    const row = rows?.[0];
+    const limit = row?.quota_limit ?? DAILY_LIMIT;
+    const used = row?.used ?? 0;
     return {
-      limit: DAILY_LIMIT,
+      limit,
       used,
-      remaining: Math.max(0, DAILY_LIMIT - used),
+      remaining: Math.max(0, limit - used),
     };
   } catch {
     return { limit: DAILY_LIMIT, used: 0, remaining: DAILY_LIMIT };
@@ -126,7 +137,7 @@ export async function getDailyQuota(): Promise<DailyQuota> {
 
 /** 读取已审核评论，按时间倒序。 */
 export async function listComments(limit = 60): Promise<CommentItem[]> {
-  const config = getConfig();
+  const config = getReadConfig();
   if (!config) return [];
 
   const take = Math.min(Math.max(Math.trunc(limit), 1), 100);

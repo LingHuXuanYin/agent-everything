@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { MarketResponse } from '../../../shared/market-types';
-import { loadMarket } from './market-source';
 
 /**
- * 浏览器端构建行情：Supabase 快照 + 打包的历史区间 / 卡参数。
- * 返回：data / error / loading；组件卸载时忽略迟到的结果。
+ * 读取后端 /api/market（后端用 publishable key 读 Supabase 并聚合行情）。
+ * 返回：data / error / loading；组件卸载时中止请求。
  */
 export function useMarket() {
   const [data, setData] = useState<MarketResponse | null>(null);
@@ -12,28 +11,26 @@ export function useMarket() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
 
-    loadMarket()
-      .then((json) => {
-        if (cancelled) return;
+    fetch('/api/market', { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((json: MarketResponse) => {
         if (!json || !Array.isArray(json.instruments)) {
           throw new Error('行情数据格式异常');
         }
         setData(json);
         setError(null);
       })
-      .catch(() => {
-        if (cancelled) return;
-        setError('行情数据暂不可用');
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(typeof reason === 'number' ? `接口返回 ${reason}` : '行情接口暂不可用');
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
 
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   return { data, error, loading };
