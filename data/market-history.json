@@ -15,6 +15,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 11.05,
           "high": 11.05,
@@ -43,6 +93,56 @@
       "vramGb": 40,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 4.1,
@@ -73,6 +173,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 20.79,
+          "avg": 20.79,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 28,
+          "avg": 23.1933,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 28,
+          "avg": 23.1933,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 28,
+          "avg": 23.1933,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 28,
+          "avg": 23.1933,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
           "date": "2026-12-01",
           "low": 11.4,
           "high": 30.18,
@@ -101,6 +251,56 @@
       "vramGb": 40,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 3.4,
@@ -131,6 +331,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 7.15,
+          "high": 8.2,
+          "mid": 7.675,
+          "avg": 7.675,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 7.15,
+          "high": 43.125,
+          "mid": 8.2,
+          "avg": 19.4917,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 7.15,
+          "high": 43.125,
+          "mid": 8.2,
+          "avg": 19.4917,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 7.15,
+          "high": 43.125,
+          "mid": 8.2,
+          "avg": 19.4917,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 7.15,
+          "high": 43.125,
+          "mid": 8.2,
+          "avg": 19.4917,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
           "date": "2026-12-01",
           "low": 7.15,
           "high": 43.125,
@@ -159,6 +409,56 @@
       "vramGb": 64,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 3.58,
+          "high": 3.58,
+          "mid": 3.58,
+          "avg": 3.58,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 3.58,
+          "high": 40.5,
+          "mid": 22.04,
+          "avg": 22.04,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 3.58,
+          "high": 40.5,
+          "mid": 22.04,
+          "avg": 22.04,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 3.58,
+          "high": 40.5,
+          "mid": 22.04,
+          "avg": 22.04,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 3.58,
+          "high": 40.5,
+          "mid": 22.04,
+          "avg": 22.04,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 3.58,
@@ -189,6 +489,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 4.2,
           "high": 4.2,
@@ -217,6 +567,46 @@
       "vramGb": 32,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-26",
+          "low": 30,
+          "high": 30,
+          "mid": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 30,
+          "high": 30,
+          "mid": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 30,
+          "high": 30,
+          "mid": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 30,
+          "high": 30,
+          "mid": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 30,
@@ -247,6 +637,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 13.2,
           "high": 13.2,
@@ -269,12 +709,81 @@
       ]
     },
     {
+      "key": "hourly:H100 PCIe:80",
+      "mode": "hourly",
+      "gpu": "H100 PCIe",
+      "vramGb": 80,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 14.328,
+          "high": 14.328,
+          "mid": 14.328,
+          "avg": 14.328,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        }
+      ]
+    },
+    {
       "key": "hourly:H100 SXM:80",
       "mode": "hourly",
       "gpu": "H100 SXM",
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 12.98,
@@ -305,6 +814,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 13,
           "high": 13,
@@ -333,6 +892,56 @@
       "vramGb": 96,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 6.2,
@@ -363,6 +972,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 13.94,
           "high": 35,
@@ -391,6 +1050,56 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 13.88,
@@ -421,6 +1130,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 4,
           "high": 4,
@@ -449,6 +1208,56 @@
       "vramGb": 48,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 4.5,
@@ -479,6 +1288,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 4.98,
           "high": 4.98,
@@ -507,6 +1366,56 @@
       "vramGb": 24,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 1.45,
@@ -537,6 +1446,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 2.86,
           "high": 3.02,
@@ -565,6 +1524,56 @@
       "vramGb": 24,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 1.57,
@@ -595,6 +1604,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 3.25,
+          "high": 3.25,
+          "mid": 3.25,
+          "avg": 3.25,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 3.25,
+          "high": 3.25,
+          "mid": 3.25,
+          "avg": 3.25,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 3.78,
+          "high": 3.78,
+          "mid": 3.78,
+          "avg": 3.78,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 3.78,
+          "high": 3.78,
+          "mid": 3.78,
+          "avg": 3.78,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 3.78,
+          "high": 3.78,
+          "mid": 3.78,
+          "avg": 3.78,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 3.78,
           "high": 3.78,
@@ -623,6 +1682,56 @@
       "vramGb": 96,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 13,
@@ -653,6 +1762,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 11,
           "high": 11,
@@ -681,6 +1840,56 @@
       "vramGb": 32,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 17.68,
+          "avg": 17.68,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 19.6,
+          "avg": 18.32,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 19.6,
+          "avg": 18.32,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 19.6,
+          "avg": 18.32,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 19.6,
+          "avg": 18.32,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
         {
           "date": "2026-12-01",
           "low": 15.52,
@@ -711,6 +1920,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 2.5,
           "high": 2.5,
@@ -739,6 +1998,56 @@
       "vramGb": 96,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 8.5,
@@ -769,6 +2078,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 7,
           "high": 7,
@@ -797,6 +2156,56 @@
       "vramGb": 48,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1.68,
+          "high": 1.68,
+          "mid": 1.68,
+          "avg": 1.68,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1.68,
+          "high": 1.68,
+          "mid": 1.68,
+          "avg": 1.68,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1.68,
+          "high": 1.68,
+          "mid": 1.68,
+          "avg": 1.68,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1.68,
+          "high": 1.68,
+          "mid": 1.68,
+          "avg": 1.68,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1.24,
+          "high": 1.24,
+          "mid": 1.24,
+          "avg": 1.24,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 1.24,
@@ -827,6 +2236,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 2450,
           "high": 2600,
@@ -849,12 +2308,81 @@
       ]
     },
     {
+      "key": "monthly:A100 SXM:40",
+      "mode": "monthly",
+      "gpu": "A100 SXM",
+      "vramGb": 40,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 11,
+          "high": 29.493,
+          "mid": 20.2465,
+          "avg": 20.2465,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        }
+      ]
+    },
+    {
       "key": "monthly:A100 SXM:80",
       "mode": "monthly",
       "gpu": "A100 SXM",
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-26",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
         {
           "date": "2026-12-01",
           "low": 5200,
@@ -885,6 +2413,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2350,
+          "high": 2350,
+          "mid": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2350,
+          "high": 2350,
+          "mid": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2350,
+          "high": 2350,
+          "mid": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2350,
+          "high": 2350,
+          "mid": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2350,
+          "high": 2350,
+          "mid": 2350,
+          "avg": 2350,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 2350,
           "high": 2350,
@@ -913,6 +2491,56 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 4250,
@@ -943,6 +2571,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
           "date": "2026-12-01",
           "low": 4888.465,
           "high": 5625,
@@ -971,6 +2649,56 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 4900,
+          "high": 4900,
+          "mid": 4900,
+          "avg": 4900,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 4900,
+          "high": 20800,
+          "mid": 20800,
+          "avg": 15500,
+          "sampleCount": 3,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4900,
+          "high": 20800,
+          "mid": 20800,
+          "avg": 15500,
+          "sampleCount": 3,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4900,
+          "high": 20800,
+          "mid": 20800,
+          "avg": 15500,
+          "sampleCount": 3,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4900,
+          "high": 20800,
+          "mid": 20800,
+          "avg": 15500,
+          "sampleCount": 3,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 4900,
@@ -1001,6 +2729,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2650,
+          "high": 2720,
+          "mid": 2685,
+          "avg": 2685,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2650,
+          "high": 19500,
+          "mid": 19500,
+          "avg": 15296.25,
+          "sampleCount": 8,
+          "regionCount": 5,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2650,
+          "high": 19500,
+          "mid": 19500,
+          "avg": 15296.25,
+          "sampleCount": 8,
+          "regionCount": 5,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2650,
+          "high": 19500,
+          "mid": 19500,
+          "avg": 15296.25,
+          "sampleCount": 8,
+          "regionCount": 5,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2650,
+          "high": 19500,
+          "mid": 19500,
+          "avg": 15296.25,
+          "sampleCount": 8,
+          "regionCount": 5,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 2650,
           "high": 19500,
@@ -1029,6 +2807,56 @@
       "vramGb": 64,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 2750,
@@ -1059,6 +2887,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 2500,
           "high": 2500,
@@ -1087,6 +2965,56 @@
       "vramGb": 64,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 2375,
@@ -1117,6 +3045,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 7869.2363,
           "high": 7869.2363,
@@ -1145,6 +3123,56 @@
       "vramGb": 180,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 23500,
+          "high": 23500,
+          "mid": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 23500,
+          "high": 23500,
+          "mid": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 23500,
+          "high": 23500,
+          "mid": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 23500,
+          "high": 23500,
+          "mid": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 23500,
+          "high": 23500,
+          "mid": 23500,
+          "avg": 23500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 23500,
@@ -1175,6 +3203,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 11060,
+          "high": 13413.47,
+          "mid": 12212.5,
+          "avg": 12224.6175,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-26",
+          "low": 11060,
+          "high": 13413.47,
+          "mid": 12212.5,
+          "avg": 12224.6175,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 11060,
+          "high": 13413.47,
+          "mid": 12212.5,
+          "avg": 12224.6175,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 11060,
+          "high": 13413.47,
+          "mid": 12212.5,
+          "avg": 12224.6175,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 11060,
+          "high": 13413.47,
+          "mid": 12212.5,
+          "avg": 12224.6175,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
+        },
+        {
           "date": "2026-12-01",
           "low": 11060,
           "high": 13413.47,
@@ -1203,6 +3281,56 @@
       "vramGb": 141,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 7000,
@@ -1233,6 +3361,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6896.6963,
+          "avg": 6661.811,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-26",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6896.6963,
+          "avg": 6661.811,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-27",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6896.6963,
+          "avg": 6661.811,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-28",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6896.6963,
+          "avg": 6661.811,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-30",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6896.6963,
+          "avg": 6661.811,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
           "date": "2026-12-01",
           "low": 5700,
           "high": 7153.8513,
@@ -1261,6 +3439,56 @@
       "vramGb": 141,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 18990,
+          "high": 20865.3988,
+          "mid": 19927.6994,
+          "avg": 19927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 18990,
+          "high": 20865.3988,
+          "mid": 19927.6994,
+          "avg": 19927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 18990,
+          "high": 20865.3988,
+          "mid": 19927.6994,
+          "avg": 19927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 18990,
+          "high": 20865.3988,
+          "mid": 19927.6994,
+          "avg": 19927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 18990,
+          "high": 20865.3988,
+          "mid": 19927.6994,
+          "avg": 19927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
         {
           "date": "2026-12-01",
           "low": 18990,
@@ -1291,6 +3519,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 20625,
+          "high": 20625,
+          "mid": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 20625,
+          "high": 20625,
+          "mid": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 20625,
+          "high": 20625,
+          "mid": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 20625,
+          "high": 20625,
+          "mid": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 20625,
+          "high": 20625,
+          "mid": 20625,
+          "avg": 20625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 20625,
           "high": 20625,
@@ -1319,6 +3597,56 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-26",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-27",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-28",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-11-30",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
         {
           "date": "2026-12-01",
           "low": 10149.875,
@@ -1349,6 +3677,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 2562.5,
+          "high": 2562.5,
+          "mid": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2562.5,
+          "high": 2562.5,
+          "mid": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2562.5,
+          "high": 2562.5,
+          "mid": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2562.5,
+          "high": 2562.5,
+          "mid": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2562.5,
+          "high": 2562.5,
+          "mid": 2562.5,
+          "avg": 2562.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 2562.5,
           "high": 2562.5,
@@ -1377,6 +3755,56 @@
       "vramGb": 48,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 2937.5,
@@ -1407,6 +3835,46 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-26",
+          "low": 5625,
+          "high": 5625,
+          "mid": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 5625,
+          "high": 5625,
+          "mid": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 5625,
+          "high": 5625,
+          "mid": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 5625,
+          "high": 5625,
+          "mid": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 5625,
           "high": 5625,
@@ -1435,6 +3903,46 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-26",
+          "low": 4750,
+          "high": 4750,
+          "mid": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 4750,
+          "high": 4750,
+          "mid": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 4750,
+          "high": 4750,
+          "mid": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 4750,
+          "high": 4750,
+          "mid": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 4750,
@@ -1465,6 +3973,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 49000,
+          "high": 49000,
+          "mid": 49000,
+          "avg": 49000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 48500,
+          "high": 49000,
+          "mid": 48750,
+          "avg": 48750,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 48500,
+          "high": 49000,
+          "mid": 48750,
+          "avg": 48750,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 48500,
+          "high": 49000,
+          "mid": 48750,
+          "avg": 48750,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 48500,
+          "high": 49000,
+          "mid": 48750,
+          "avg": 48750,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 48500,
           "high": 49000,
@@ -1493,6 +4051,46 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-26",
+          "low": 12000,
+          "high": 12000,
+          "mid": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 12000,
+          "high": 12000,
+          "mid": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 12000,
+          "high": 12000,
+          "mid": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 12000,
+          "high": 12000,
+          "mid": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 12000,
@@ -1523,6 +4121,46 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-26",
+          "low": 19375,
+          "high": 19375,
+          "mid": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 19375,
+          "high": 19375,
+          "mid": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 19375,
+          "high": 19375,
+          "mid": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 19375,
+          "high": 19375,
+          "mid": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 19375,
           "high": 19375,
@@ -1551,6 +4189,46 @@
       "vramGb": 80,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-26",
+          "low": 10625,
+          "high": 10625,
+          "mid": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 10625,
+          "high": 10625,
+          "mid": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 10625,
+          "high": 10625,
+          "mid": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 10625,
+          "high": 10625,
+          "mid": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 10625,
@@ -1581,6 +4259,46 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-26",
+          "low": 3500,
+          "high": 3500,
+          "mid": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 3500,
+          "high": 3500,
+          "mid": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 3500,
+          "high": 3500,
+          "mid": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 3500,
+          "high": 3500,
+          "mid": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 3500,
           "high": 3500,
@@ -1609,6 +4327,56 @@
       "vramGb": 24,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 975,
@@ -1639,6 +4407,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 1420,
+          "high": 1800.3863,
+          "mid": 1610.1932,
+          "avg": 1610.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1420,
+          "high": 1800.3863,
+          "mid": 1610.1932,
+          "avg": 1610.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1420,
+          "high": 1800.3863,
+          "mid": 1610.1932,
+          "avg": 1610.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1420,
+          "high": 1800.3863,
+          "mid": 1610.1932,
+          "avg": 1610.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1420,
+          "high": 1800.3863,
+          "mid": 1610.1932,
+          "avg": 1610.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
           "date": "2026-12-01",
           "low": 1420,
           "high": 1800.3863,
@@ -1668,6 +4486,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 1125,
+          "high": 1180.385,
+          "mid": 1137.5,
+          "avg": 1145.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1125,
+          "high": 1180.385,
+          "mid": 1137.5,
+          "avg": 1145.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1125,
+          "high": 1180.385,
+          "mid": 1137.5,
+          "avg": 1145.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1125,
+          "high": 1180.385,
+          "mid": 1137.5,
+          "avg": 1145.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1125,
+          "high": 1180.385,
+          "mid": 1137.5,
+          "avg": 1145.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
           "date": "2026-12-01",
           "low": 1125,
           "high": 1180.385,
@@ -1690,12 +4558,81 @@
       ]
     },
     {
+      "key": "monthly:RTX 4090D:24",
+      "mode": "monthly",
+      "gpu": "RTX 4090D",
+      "vramGb": 24,
+      "currency": "CNY",
+      "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1000,
+          "high": 1000,
+          "mid": 1000,
+          "avg": 1000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        }
+      ]
+    },
+    {
       "key": "monthly:RTX 5090:32",
       "mode": "monthly",
       "gpu": "RTX 5090",
       "vramGb": 32,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1988.75,
+          "high": 2437.5,
+          "mid": 2062.5,
+          "avg": 2113.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1988.75,
+          "high": 2437.5,
+          "mid": 2062.5,
+          "avg": 2113.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1988.75,
+          "high": 2437.5,
+          "mid": 2062.5,
+          "avg": 2113.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1988.75,
+          "high": 2437.5,
+          "mid": 2062.5,
+          "avg": 2113.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1988.75,
+          "high": 2437.5,
+          "mid": 2062.5,
+          "avg": 2113.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
+        },
         {
           "date": "2026-12-01",
           "low": 1988.75,
@@ -1726,6 +4663,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 6875,
           "high": 6875,
@@ -1754,6 +4741,56 @@
       "vramGb": 84,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 6000,
@@ -1784,6 +4821,56 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-25",
+          "low": 5750,
+          "high": 5750,
+          "mid": 5750,
+          "avg": 5750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 6325,
+          "high": 6325,
+          "mid": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 6325,
+          "high": 6325,
+          "mid": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 6325,
+          "high": 6325,
+          "mid": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 6325,
+          "high": 6325,
+          "mid": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 6325,
           "high": 6325,
@@ -1812,6 +4899,56 @@
       "vramGb": 32,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1625,
+          "high": 1625,
+          "mid": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1625,
+          "high": 1625,
+          "mid": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1625,
+          "high": 1625,
+          "mid": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1625,
+          "high": 1625,
+          "mid": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1625,
+          "high": 1625,
+          "mid": 1625,
+          "avg": 1625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 1625,
@@ -1842,6 +4979,46 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-26",
+          "low": 2062.5,
+          "high": 2062.5,
+          "mid": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 2062.5,
+          "high": 2062.5,
+          "mid": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 2062.5,
+          "high": 2062.5,
+          "mid": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 2062.5,
+          "high": 2062.5,
+          "mid": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 2062.5,
           "high": 2062.5,
@@ -1870,6 +5047,46 @@
       "vramGb": 128,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-26",
+          "low": 8500,
+          "high": 8500,
+          "mid": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 8500,
+          "high": 8500,
+          "mid": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 8500,
+          "high": 8500,
+          "mid": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 8500,
+          "high": 8500,
+          "mid": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 8500,
@@ -1900,6 +5117,46 @@
       "currency": "CNY",
       "bars": [
         {
+          "date": "2026-11-26",
+          "low": 3125,
+          "high": 3125,
+          "mid": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 3125,
+          "high": 3125,
+          "mid": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 3125,
+          "high": 3125,
+          "mid": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 3125,
+          "high": 3125,
+          "mid": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
           "date": "2026-12-01",
           "low": 3125,
           "high": 3125,
@@ -1928,6 +5185,56 @@
       "vramGb": 48,
       "currency": "CNY",
       "bars": [
+        {
+          "date": "2026-11-25",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-26",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-27",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-28",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-11-30",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
         {
           "date": "2026-12-01",
           "low": 1080,
