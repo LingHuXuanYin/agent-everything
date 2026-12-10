@@ -47,6 +47,10 @@ jobs:
         run: npm run crawl
         continue-on-error: true
 
+      - name: Crawl MofCloud server sources
+        run: npm run crawl:cloud
+        continue-on-error: true
+
       - name: Crawl rendered sources
         run: npm run crawl:render
         continue-on-error: true
