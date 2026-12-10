@@ -117,6 +117,7 @@ function buildRows(snapshot) {
         category: mapping.category,
         title: mapping.title(row),
         price: mapping.price(row) ?? null,
+        memory_gb: row.memoryGb ?? null,
         currency: row.currency ?? null,
         unit: mapping.unit(row),
         region: row.region ?? null,
@@ -175,6 +176,7 @@ function buildOfferDailyRows(snapshot) {
         category: mapping.category,
         title: mapping.title(row) ?? null,
         price: mapping.price(row) ?? null,
+        memory_gb: row.memoryGb ?? null,
         currency: row.currency ?? null,
         unit: mapping.unit(row) ?? null,
         region: row.region ?? null,
@@ -444,6 +446,24 @@ async function main() {
 
   const client = await createSupabaseClient();
 
+  const memoryProbe = await client.from('offers').select('memory_gb').limit(1);
+  const hasMemoryColumn = !memoryProbe.error;
+  if (!hasMemoryColumn) {
+    console.warn(
+      '[warn] offers.memory_gb 列不存在，本次仍会写入 payload.memoryGb；' +
+        '请执行：alter table public.offers add column if not exists memory_gb integer;',
+    );
+  }
+
+  const historyMemoryProbe = await client.from('offer_daily').select('memory_gb').limit(1);
+  const hasHistoryMemoryColumn = !historyMemoryProbe.error;
+  if (!hasHistoryMemoryColumn) {
+    console.warn(
+      '[warn] offer_daily.memory_gb 列不存在，本次仍会写入 payload.memoryGb；' +
+        '请执行：alter table public.offer_daily add column if not exists memory_gb integer;',
+    );
+  }
+
   if (BACKFILL_OFFERS) {
     const snapshots = [...readGitSnapshots(), snapshot];
     const deduped = new Map();
@@ -474,11 +494,15 @@ async function main() {
   }
   console.log(`[OK] providers：${providers.length} 条`);
 
-  for (const part of chunks(offers, CHUNK_SIZE)) {
+  const writeOffers = hasMemoryColumn
+    ? offers
+    : offers.map(({ memory_gb, ...rest }) => rest);
+
+  for (const part of chunks(writeOffers, CHUNK_SIZE)) {
     const { error } = await client.from('offers').upsert(part, { onConflict: 'id' });
     if (error) throw new Error(`offers 写入失败：${error.message}`);
   }
-  console.log(`[OK] offers：${offers.length} 条（${JSON.stringify(countByCategory(snapshot))}）`);
+  console.log(`[OK] offers：${writeOffers.length} 条（${JSON.stringify(countByCategory(snapshot))}）`);
 
   const { error: metaError } = await client
     .from('snapshot_meta')
@@ -486,10 +510,15 @@ async function main() {
   if (metaError) throw new Error(`snapshot_meta 写入失败：${metaError.message}`);
   console.log(`[OK] snapshot_meta：${meta.snapshot_at}（北京时间）`);
 
+  const dailyRows = buildOfferDailyRows(snapshot);
+  const writeDailyRows = hasHistoryMemoryColumn
+    ? dailyRows
+    : dailyRows.map(({ memory_gb, ...rest }) => rest);
+
   await upsertHistory(
     client,
     'offer_daily',
-    buildOfferDailyRows(snapshot),
+    writeDailyRows,
     'day,offer_id',
     'offer_daily',
   );

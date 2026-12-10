@@ -49,6 +49,8 @@ export interface GpuBaremetalOffer {
   gpu: string;
   gpuCount: number;
   vramGb: number;
+  /** 整机内存，GiB。 */
+  memoryGb?: number;
   price: number;
   currency: Currency;
   region: string;
@@ -64,6 +66,8 @@ export interface GpuHourlyOffer {
   gpu: string;
   gpuCount: number;
   vramGb: number;
+  /** 整机内存，GiB。 */
+  memoryGb?: number;
   price: number;
   prevPrice?: number;
   currency: Currency;
