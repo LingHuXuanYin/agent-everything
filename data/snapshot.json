@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.1.0",
-    "snapshotAt": "2026-12-11T00:19:13+08:00",
+    "snapshotAt": "2026-12-11T00:30:55+08:00",
     "rates": {
       "USD": 1,
       "CNY": 7.2
@@ -3106,7 +3106,7 @@
       "gpu": "A10",
       "gpuCount": 1,
       "vramGb": 2,
-      "memoryGb": 15.5,
+      "memoryGb": 16,
       "price": 177,
       "currency": "USD",
       "region": "多地域",

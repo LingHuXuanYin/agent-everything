@@ -10,6 +10,15 @@ on:
         description: '从 Git 历史回填每日报价（offer_daily / market_daily_bars）'
         type: boolean
         default: false
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/snapshot.json'
+      - 'data/sources.json'
+      - 'scripts/refresh-*.mjs'
+      - 'scripts/sync-supabase.mjs'
+      - '.github/workflows/sync-supabase.yml'
 
 permissions:
   contents: read
