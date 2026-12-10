@@ -92,15 +92,41 @@ const SUANLIQUAN_RULES = [
   [/5090/, 'bm-slq-5090'],
 ];
 
+function memoryGbFromText(text) {
+  const raw = text
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/,/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // 32*64GB / 16*64G / 24*128GB
+  let matched = raw.match(/(\d+)\s*\*\s*([\d.]+)\s*G/i);
+  if (matched) return Math.round(Number(matched[1]) * Number(matched[2]));
+  // 64GB DDR5-4800*32 / 64G 5600 DDR5 *24 / 128G*2
+  matched = raw.match(/([\d.]+)\s*G(?:B)?.*?\*\s*(\d+)/i);
+  if (matched) return Math.round(Number(matched[1]) * Number(matched[2]));
+  // 2048G / 512GB
+  matched = raw.match(/([\d.]+)\s*G/i);
+  if (matched) return Math.round(Number(matched[1]));
+  // 1T / 2TB
+  matched = raw.match(/([\d.]+)\s*T/i);
+  if (matched) return Math.round(Number(matched[1]) * 1024);
+  return undefined;
+}
+
 function parseApetops(html, pageUrl) {
   const items = [];
-  const re = /￥(\d+)元\/月/g;
-  let m;
-  while ((m = re.exec(html))) {
-    const tail = html.slice(m.index + m[0].length, m.index + m[0].length + 800);
-    const title = tail.match(/<h5>([^<]+)<\/h5>/)?.[1]?.trim();
-    if (!title) continue;
-    items.push({ title, price: Number(m[1]), pageUrl });
+  for (const part of html.split('id="item_').slice(1)) {
+    const price = part.match(/￥(\d+)元\/月/)?.[1];
+    const title = part.match(/<h5>([^<]+)<\/h5>/)?.[1]?.trim();
+    if (!price || !title) continue;
+    const memoryText =
+      part.match(/<strong>内存[：:]<\/strong>([\s\S]*?)<\/p>/)?.[1] ?? '';
+    items.push({
+      title,
+      price: Number(price),
+      memoryGb: memoryText ? memoryGbFromText(memoryText) : undefined,
+      pageUrl,
+    });
   }
   return items;
 }
@@ -180,11 +206,16 @@ async function main() {
 
   const changes = [];
   const skipped = [];
+  const memoryUpdated = [];
   for (const item of plan) {
     const row = byId.get(item.id);
     if (!row) {
       problems.push(`未知记录 ${item.id}（${item.title}）`);
       continue;
+    }
+    if (item.memoryGb && item.memoryGb !== row.memoryGb) {
+      memoryUpdated.push({ id: item.id, from: row.memoryGb, to: item.memoryGb });
+      row.memoryGb = item.memoryGb;
     }
     if (!Number.isFinite(item.price) || item.price <= 0) {
       problems.push(`${item.id} 价格无效：${item.price}`);
@@ -211,6 +242,12 @@ async function main() {
   } else {
     console.log('\n无价格变动。');
   }
+  if (memoryUpdated.length) {
+    console.log('\n内存更新：');
+    for (const item of memoryUpdated) {
+      console.log(`  ${item.id.padEnd(22)} ${item.from ?? '空'} → ${item.to}G`);
+    }
+  }
   if (skipped.length) {
     console.log('\n超出 30% 变动幅度、需人工确认后加 --force 重跑：');
     for (const s of skipped) console.log(`  ${s}`);
@@ -233,7 +270,7 @@ async function main() {
   const CATEGORY_FIELDS = ['gpuBaremetal', 'gpuHourly', 'textModels', 'mediaModels', 'plans'];
   const total = CATEGORY_FIELDS.reduce((sum, key) => sum + snapshot[key].length, 0);
   console.log(`\n已写入 ${path.relative(ROOT, SNAPSHOT)}：${snapshot.gpuBaremetal.length} 条裸金属，共 ${total} 条记录，快照时间 ${snapshot.meta.snapshotAt}`);
-  console.log(`来源成功 ${fetched}/${sources.length}，变动 ${changes.length} 条，跳过 ${skipped.length} 条，告警 ${problems.length} 条`);
+  console.log(`来源成功 ${fetched}/${sources.length}，价格变动 ${changes.length} 条，内存更新 ${memoryUpdated.length} 条，跳过 ${skipped.length} 条，告警 ${problems.length} 条`);
 
   if (fetched === 0 && manual.length === 0) process.exit(1);
 }

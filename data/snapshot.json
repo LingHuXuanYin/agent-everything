@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.1.0",
-    "snapshotAt": "2026-12-11T00:30:55+08:00",
+    "snapshotAt": "2026-12-11T00:45:37+08:00",
     "rates": {
       "USD": 1,
       "CNY": 7.2
@@ -541,7 +541,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 3072
     },
     {
       "id": "bm-yj-h200-8",
@@ -550,12 +551,13 @@
       "gpu": "H200",
       "gpuCount": 8,
       "vramGb": 141,
-      "price": 165000,
+      "price": 168000,
       "currency": "CNY",
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-h100-8",
@@ -564,12 +566,13 @@
       "gpu": "H100 SXM",
       "gpuCount": 8,
       "vramGb": 80,
-      "price": 105000,
+      "price": 118000,
       "currency": "CNY",
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-h800-8",
@@ -583,7 +586,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-a100-80-8",
@@ -597,7 +601,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-a800-80-8",
@@ -611,7 +616,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-a800-80-8-pcie",
@@ -625,7 +631,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-a800-80-2",
@@ -639,7 +646,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-a100-40-8",
@@ -653,7 +661,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 640
     },
     {
       "id": "bm-yj-910b2-8",
@@ -667,7 +676,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-910b3-8",
@@ -681,7 +691,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-910b4-8",
@@ -695,7 +706,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/"
+      "sourceUrl": "https://apetops.com/gaoxingnengsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-h20-8",
@@ -709,7 +721,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-yj-pro6000d-8",
@@ -723,7 +736,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 1536
     },
     {
       "id": "bm-yj-5090-8",
@@ -737,7 +751,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-4090-8",
@@ -746,12 +761,13 @@
       "gpu": "RTX 4090",
       "gpuCount": 8,
       "vramGb": 24,
-      "price": 9000,
+      "price": 9800,
       "currency": "CNY",
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 512
     },
     {
       "id": "bm-yj-a100-40-4",
@@ -765,7 +781,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 256
     },
     {
       "id": "bm-yj-v100-32-8",
@@ -779,7 +796,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 640
     },
     {
       "id": "bm-yj-3090-8",
@@ -793,7 +811,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 512
     },
     {
       "id": "bm-yj-l40-8",
@@ -807,7 +826,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 1024
     },
     {
       "id": "bm-yj-l20-8",
@@ -821,7 +841,8 @@
       "region": "官网未标注",
       "minTerm": "按月租",
       "availability": "available",
-      "sourceUrl": "https://apetops.com/tongyongsuanli/"
+      "sourceUrl": "https://apetops.com/tongyongsuanli/",
+      "memoryGb": 2048
     },
     {
       "id": "bm-slq-pro6000-96",
