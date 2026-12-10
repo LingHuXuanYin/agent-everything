@@ -104,7 +104,9 @@ function parseList(html, page) {
         instance,
         gpu: matched[1].trim(),
         gpuCount: Number(matched[2]),
-        memoryGb: numberText(memory.match(/([\d.]+)\s*GiB/i)?.[1] ?? 0),
+        memoryGb: Math.round(
+          numberText(memory.match(/([\d.]+)\s*GiB/i)?.[1] ?? 0),
+        ),
         price: numberText(price.match(/\$([\d,]+)/)?.[1] ?? 0),
         detailUrl,
         page,
