@@ -14,6 +14,10 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    lines: ['修复一些展示的BUG。'],
+  },
+  {
     date: '2026-12-01',
     lines: [
       '更新“算力行情”界面，像看股市一样看算力价格波动。',
