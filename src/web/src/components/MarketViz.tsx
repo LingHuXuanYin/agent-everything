@@ -109,9 +109,11 @@ export function RangeChart({ bars, unit }: { bars: MarketBar[]; unit: string }) 
         <span>
           样本 <b>{active.sampleCount}</b>
         </span>
-        <span>
-          渠道 <b>{active.providerCount}</b>
-        </span>
+        {active.providerCount > 0 && (
+          <span>
+            渠道 <b>{active.providerCount}</b>
+          </span>
+        )}
         <span className="cr-legend">{unit} · 每日全渠道区间</span>
       </div>
 

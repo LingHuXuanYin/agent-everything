@@ -38,6 +38,20 @@ function git(args: string[]): string {
 }
 
 function readCommits(): Snapshot[] {
+  // 浅克隆下 git log 只能看到最近一两个提交，会生成残缺历史。
+  // 先补全历史；失败时保留原状并告警。
+  try {
+    if (git(['rev-parse', '--is-shallow-repository']).trim() === 'true') {
+      console.log('检测到浅克隆，正在补全 Git 历史…');
+      git(['fetch', '--unshallow', '--quiet']);
+    }
+  } catch (error) {
+    console.warn(
+      '补全 Git 历史失败，行情历史可能不完整：',
+      (error as Error).message,
+    );
+  }
+
   let hashes: string[] = [];
   try {
     hashes = git(['log', '--format=%H', '--', 'data/snapshot.json'])

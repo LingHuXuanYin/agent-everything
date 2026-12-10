@@ -1,10 +1,10 @@
 /**
  * 行情服务（src/backend）。
  *
- * 合并「当前快照」与「Git 回填的历史」：
- *   - 每个计费方式用当前快照聚合出当日价格区间；
- *   - 历史序列按日期合并，当日无报价的标的沿用前收并标记 stale；
- *   - 结果缓存 60 秒，避免每次请求重复聚合。
+ * 合并「数据库历史日线」与「当前快照」：
+ *   - 历史序列只读 Supabase 的 `market_daily_bars`；
+ *   - 当前快照用于补充当日区间与渠道报价；
+ *   - 结果缓存 60 秒，避免每次请求重复读取。
  */
 
 import type {
@@ -16,7 +16,7 @@ import type {
 } from '../shared/market-types.js';
 import type { MarketSeriesMeta } from '../features/market/normalize.js';
 import { buildInstrument, buildMarketDay } from '../features/market/normalize.js';
-import { mergeToday } from '../features/market/candle.js';
+import { readMarketBarsFromDb } from './market-bars.js';
 import { readMarketHistory } from './market-history.js';
 import { readGpuSpecs } from './gpu-specs.js';
 import { getSnapshotEntry } from './snapshot-service.js';
@@ -39,16 +39,17 @@ function metaOf(series: MarketSeries): MarketSeriesMeta {
 
 /**
  * 获取完整行情：卡型列表 + 每日区间序列。
- * 返回：MarketResponse；历史文件缺失时仅返回当前快照聚合结果。
+ * 返回：MarketResponse；数据库历史不可用时回退本地历史文件。
  */
 export async function getMarket(): Promise<MarketResponse> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.data;
 
   const { data: snapshot, source } = await getSnapshotEntry();
-  const history = readMarketHistory();
+  const dbSeries = await readMarketBarsFromDb();
+  const historySeries = dbSeries ?? readMarketHistory()?.series ?? [];
   const specs = readGpuSpecs()?.specs ?? {};
   const historyByKey = new Map<string, MarketSeries>(
-    (history?.series ?? []).map((series) => [series.key, series]),
+    historySeries.map((series) => [series.key, series]),
   );
 
   const instruments: MarketInstrument[] = [];
@@ -58,7 +59,7 @@ export async function getMarket(): Promise<MarketResponse> {
   for (const mode of MODES) {
     const day = buildMarketDay(snapshot, mode);
     const keys = new Set<string>(Object.keys(day.bars));
-    for (const item of history?.series ?? []) {
+    for (const item of historySeries) {
       if (item.mode === mode) keys.add(item.key);
     }
 
@@ -67,9 +68,18 @@ export async function getMarket(): Promise<MarketResponse> {
       const meta = day.metas[key] ?? (historic ? metaOf(historic) : null);
       if (!meta) continue;
 
-      const bars = mergeToday(historic?.bars ?? [], day.bars[key] ?? null, day.date);
+      // 历史以数据库为准；当日快照只覆盖同一天或追加更新的一天，
+      // 避免快照落后时把数据库里更新的交易日截掉。
+      const bars = [...(historic?.bars ?? [])];
+      const today = day.bars[key];
+      if (today) {
+        const last = bars[bars.length - 1];
+        if (!last || today.date > last.date) bars.push(today);
+        else if (today.date === last.date) bars[bars.length - 1] = today;
+      }
       if (bars.length === 0) continue;
 
+      bars.sort((a, b) => a.date.localeCompare(b.date));
       series[key] = bars;
       for (const bar of bars) dates.add(bar.date);
       instruments.push(buildInstrument(meta, day.quotes[key] ?? [], bars));
@@ -78,7 +88,7 @@ export async function getMarket(): Promise<MarketResponse> {
 
   const data: MarketResponse = {
     snapshotAt: snapshot.meta.snapshotAt,
-    updatedAt: history?.meta.updatedAt ?? snapshot.meta.snapshotAt,
+    updatedAt: snapshot.meta.snapshotAt,
     dates: [...dates].sort(),
     instruments,
     series,
