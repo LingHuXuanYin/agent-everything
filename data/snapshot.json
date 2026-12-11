@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.1.0",
-    "snapshotAt": "2026-12-11T00:45:37+08:00",
+    "snapshotAt": "2026-12-11T08:11:05+08:00",
     "rates": {
       "USD": 1,
       "CNY": 7.2
@@ -536,7 +536,7 @@
       "gpu": "B200",
       "gpuCount": 8,
       "vramGb": 180,
-      "price": 188000,
+      "price": 288000,
       "currency": "CNY",
       "region": "官网未标注",
       "minTerm": "按月租",
