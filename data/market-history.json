@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.1.0",
-    "updatedAt": "2026-12-11T08:11:05+08:00",
+    "updatedAt": "2026-12-12T08:08:23+08:00",
     "currency": "CNY",
     "unit": "元 / 卡时（hourly）· 元 / 卡·月（monthly）",
     "note": "由 scripts/backfill-market-history.ts 从 Git 提交中的 data/snapshot.json 回填；每个交易日记录全渠道最低价与最高价，mid 为当日报价中位数（参考）。"
@@ -166,6 +166,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 11.05,
+          "high": 11.05,
+          "mid": 11.05,
+          "avg": 11.05,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 11.05,
           "high": 11.05,
           "mid": 11.05,
@@ -342,6 +352,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4.1,
+          "high": 26.08,
+          "mid": 15.09,
+          "avg": 15.09,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -504,6 +524,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 11.4,
+          "high": 30.18,
+          "mid": 28,
+          "avg": 23.1933,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
           "low": 11.4,
           "high": 30.18,
           "mid": 28,
@@ -680,6 +710,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 3.4,
+          "high": 3.4,
+          "mid": 3.4,
+          "avg": 3.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -842,6 +882,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 7.15,
+          "high": 43.125,
+          "mid": 8.2,
+          "avg": 19.4917,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
           "low": 7.15,
           "high": 43.125,
           "mid": 8.2,
@@ -1018,6 +1068,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 3.58,
+          "high": 40.5,
+          "mid": 22.04,
+          "avg": 22.04,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -1187,6 +1247,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4.2,
+          "high": 4.2,
+          "mid": 4.2,
+          "avg": 4.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -1339,6 +1409,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 30,
+          "high": 30,
+          "mid": 30,
+          "avg": 30,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 30,
           "high": 30,
           "mid": 30,
@@ -1508,6 +1588,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 13.2,
+          "high": 13.2,
+          "mid": 13.2,
+          "avg": 13.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 13.2,
           "high": 13.2,
           "mid": 13.2,
@@ -1703,6 +1793,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 12.98,
+          "high": 22.5,
+          "mid": 17.74,
+          "avg": 17.74,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -1865,6 +1965,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 13,
           "high": 13,
           "mid": 13,
@@ -2041,6 +2151,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 6.2,
+          "high": 12,
+          "mid": 9.1,
+          "avg": 9.1,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -2203,6 +2323,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 13.94,
+          "high": 35,
+          "mid": 24.47,
+          "avg": 24.47,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 13.94,
           "high": 35,
           "mid": 24.47,
@@ -2379,6 +2509,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 13.88,
+          "high": 19.5,
+          "mid": 16.69,
+          "avg": 16.69,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -2541,6 +2681,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 4,
+          "high": 4,
+          "mid": 4,
+          "avg": 4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 4,
           "high": 4,
           "mid": 4,
@@ -2717,6 +2867,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4.5,
+          "high": 4.5,
+          "mid": 4.5,
+          "avg": 4.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -2879,6 +3039,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 4.98,
+          "high": 4.98,
+          "mid": 4.98,
+          "avg": 4.98,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 4.98,
           "high": 4.98,
           "mid": 4.98,
@@ -3055,6 +3225,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1.45,
+          "high": 1.45,
+          "mid": 1.45,
+          "avg": 1.45,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -3217,6 +3397,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 2.86,
+          "high": 3.02,
+          "mid": 2.94,
+          "avg": 2.94,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 2.86,
           "high": 3.02,
           "mid": 2.94,
@@ -3393,6 +3583,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1.57,
+          "high": 1.98,
+          "mid": 1.9,
+          "avg": 1.8167,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 2
         }
       ]
     },
@@ -3555,6 +3755,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 3.78,
+          "high": 3.78,
+          "mid": 3.78,
+          "avg": 3.78,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 3.78,
           "high": 3.78,
           "mid": 3.78,
@@ -3731,6 +3941,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 13,
+          "high": 13,
+          "mid": 13,
+          "avg": 13,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -3893,6 +4113,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 11,
+          "high": 11,
+          "mid": 11,
+          "avg": 11,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 11,
           "high": 11,
           "mid": 11,
@@ -4069,6 +4299,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 15.52,
+          "high": 19.84,
+          "mid": 19.6,
+          "avg": 18.32,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -4231,6 +4471,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 2.5,
+          "high": 2.5,
+          "mid": 2.5,
+          "avg": 2.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 2.5,
           "high": 2.5,
           "mid": 2.5,
@@ -4407,6 +4657,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8.5,
+          "high": 8.5,
+          "mid": 8.5,
+          "avg": 8.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -4569,6 +4829,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 7,
+          "high": 7,
+          "mid": 7,
+          "avg": 7,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 7,
           "high": 7,
           "mid": 7,
@@ -4745,6 +5015,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1.24,
+          "high": 1.24,
+          "mid": 1.24,
+          "avg": 1.24,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -4757,6 +5037,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 6357.6,
+          "high": 6357.6,
+          "mid": 6357.6,
+          "avg": 6357.6,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 6357.6,
           "high": 6357.6,
           "mid": 6357.6,
@@ -4783,6 +5073,16 @@
           "sampleCount": 2,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1274.4,
+          "high": 1274.4,
+          "mid": 1274.4,
+          "avg": 1274.4,
+          "sampleCount": 2,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -4802,6 +5102,16 @@
           "sampleCount": 15,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 6760.8,
+          "high": 15256.8,
+          "mid": 7945.2,
+          "avg": 9274.08,
+          "sampleCount": 15,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -4814,6 +5124,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 2433.6,
+          "high": 2469.6,
+          "mid": 2433.6,
+          "avg": 2445.6,
+          "sampleCount": 3,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 2433.6,
           "high": 2469.6,
           "mid": 2433.6,
@@ -4837,6 +5157,16 @@
           "high": 4428,
           "mid": 4399.2,
           "avg": 4408.8,
+          "sampleCount": 3,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4392,
+          "high": 4428,
+          "mid": 4399.2,
+          "avg": 4406.4,
           "sampleCount": 3,
           "regionCount": 1,
           "providerCount": 1
@@ -5002,6 +5332,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 2450,
+          "high": 2600,
+          "mid": 2525,
+          "avg": 2525,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 2450,
           "high": 2600,
           "mid": 2525,
@@ -5197,6 +5537,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 5200,
+          "high": 6796.1588,
+          "mid": 6000,
+          "avg": 5998.7196,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -5366,6 +5716,16 @@
           "sampleCount": 6,
           "regionCount": 2,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2350,
+          "high": 25682.4,
+          "mid": 25663.05,
+          "avg": 21643.6667,
+          "sampleCount": 6,
+          "regionCount": 2,
+          "providerCount": 3
         }
       ]
     },
@@ -5385,6 +5745,16 @@
           "sampleCount": 7,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 24584.4,
+          "high": 26617.5,
+          "mid": 24588.9,
+          "avg": 24927.75,
+          "sampleCount": 6,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -5401,6 +5771,16 @@
           "high": 12801.6,
           "mid": 12796.2,
           "avg": 12796.2,
+          "sampleCount": 2,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 12787.2,
+          "high": 12801.6,
+          "mid": 12794.4,
+          "avg": 12794.4,
           "sampleCount": 2,
           "regionCount": 1,
           "providerCount": 1
@@ -5566,6 +5946,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 4250,
+          "high": 4250,
+          "mid": 4250,
+          "avg": 4250,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 4250,
           "high": 4250,
           "mid": 4250,
@@ -5742,6 +6132,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4888.465,
+          "high": 5625,
+          "mid": 4900,
+          "avg": 5137.8217,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -5758,6 +6158,16 @@
           "high": 22351.5,
           "mid": 22351.5,
           "avg": 22351.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 22349.7,
+          "high": 22349.7,
+          "mid": 22349.7,
+          "avg": 22349.7,
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
@@ -5930,6 +6340,16 @@
           "sampleCount": 4,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 4900,
+          "high": 24584.4,
+          "mid": 20800,
+          "avg": 17771.1,
+          "sampleCount": 4,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -5946,6 +6366,16 @@
           "high": 7783.2,
           "mid": 866.7,
           "avg": 1348.5913,
+          "sampleCount": 23,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 633.6,
+          "high": 7783.2,
+          "mid": 866.7,
+          "avg": 1348.5652,
           "sampleCount": 23,
           "regionCount": 1,
           "providerCount": 1
@@ -6111,6 +6541,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 2650,
+          "high": 19500,
+          "mid": 19500,
+          "avg": 15296.25,
+          "sampleCount": 8,
+          "regionCount": 5,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 2650,
           "high": 19500,
           "mid": 19500,
@@ -6287,6 +6727,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2750,
+          "high": 2750,
+          "mid": 2750,
+          "avg": 2750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -6449,6 +6899,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 2500,
+          "high": 2500,
+          "mid": 2500,
+          "avg": 2500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 2500,
           "high": 2500,
           "mid": 2500,
@@ -6625,6 +7085,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2375,
+          "high": 2375,
+          "mid": 2375,
+          "avg": 2375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -6787,6 +7257,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 7869.2363,
+          "high": 7869.2363,
+          "mid": 7869.2363,
+          "avg": 7869.2363,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 7869.2363,
           "high": 7869.2363,
           "mid": 7869.2363,
@@ -6963,6 +7443,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 36000,
+          "high": 36000,
+          "mid": 36000,
+          "avg": 36000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -6979,6 +7469,16 @@
           "high": 9175.5,
           "mid": 8265.6,
           "avg": 8446.32,
+          "sampleCount": 5,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8257.5,
+          "high": 9174.6,
+          "mid": 8265.6,
+          "avg": 8446.14,
           "sampleCount": 5,
           "regionCount": 1,
           "providerCount": 1
@@ -7001,6 +7501,16 @@
           "sampleCount": 6,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 10853.1,
+          "high": 11412,
+          "mid": 11127.15,
+          "avg": 11129.55,
+          "sampleCount": 6,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -7017,6 +7527,16 @@
           "high": 14148,
           "mid": 14134.5,
           "avg": 14136.75,
+          "sampleCount": 4,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 14129.1,
+          "high": 14148,
+          "mid": 14134.5,
+          "avg": 14136.525,
           "sampleCount": 4,
           "regionCount": 1,
           "providerCount": 1
@@ -7039,6 +7559,16 @@
           "sampleCount": 5,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 13923.9,
+          "high": 14356.8,
+          "mid": 14344.2,
+          "avg": 14179.68,
+          "sampleCount": 5,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -7051,6 +7581,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 3844.8,
+          "high": 3844.8,
+          "mid": 3844.8,
+          "avg": 3844.8,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 3844.8,
           "high": 3844.8,
           "mid": 3844.8,
@@ -7077,6 +7617,16 @@
           "sampleCount": 4,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8601.3,
+          "high": 8618.4,
+          "mid": 8605.8,
+          "avg": 8607.825,
+          "sampleCount": 4,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -7096,6 +7646,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8601.3,
+          "high": 8601.3,
+          "mid": 8601.3,
+          "avg": 8601.3,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -7112,6 +7672,16 @@
           "high": 37864.8,
           "mid": 28753.2,
           "avg": 30651.2308,
+          "sampleCount": 13,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 26740.8,
+          "high": 37857.6,
+          "mid": 28751.4,
+          "avg": 30649.2231,
           "sampleCount": 13,
           "regionCount": 1,
           "providerCount": 1
@@ -7284,6 +7854,16 @@
           "sampleCount": 4,
           "regionCount": 4,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 11760,
+          "high": 14750,
+          "mid": 12856.735,
+          "avg": 13055.8675,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 3
         }
       ]
     },
@@ -7446,6 +8026,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 7000,
+          "high": 7750.005,
+          "mid": 7375.0025,
+          "avg": 7375.0025,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 7000,
           "high": 7750.005,
           "mid": 7375.0025,
@@ -7622,6 +8212,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 5700,
+          "high": 7153.8513,
+          "mid": 6875,
+          "avg": 6576.2838,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -7791,6 +8391,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 20865.3988,
+          "high": 24990,
+          "mid": 22927.6994,
+          "avg": 22927.6994,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -7953,6 +8563,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 21000,
+          "high": 21000,
+          "mid": 21000,
+          "avg": 21000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 21000,
           "high": 21000,
           "mid": 21000,
@@ -8129,6 +8749,16 @@
           "sampleCount": 3,
           "regionCount": 3,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 10149.875,
+          "high": 11875,
+          "mid": 11625.0075,
+          "avg": 11216.6275,
+          "sampleCount": 3,
+          "regionCount": 3,
+          "providerCount": 3
         }
       ]
     },
@@ -8298,6 +8928,16 @@
           "sampleCount": 17,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2562.5,
+          "high": 32702.4,
+          "mid": 12484.8,
+          "avg": 18331.1588,
+          "sampleCount": 17,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -8314,6 +8954,16 @@
           "high": 34810.2,
           "mid": 29107.8,
           "avg": 29563.7143,
+          "sampleCount": 7,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 28255.5,
+          "high": 34806.6,
+          "mid": 29106,
+          "avg": 29560.6286,
           "sampleCount": 7,
           "regionCount": 1,
           "providerCount": 1
@@ -8486,6 +9136,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2937.5,
+          "high": 2937.5,
+          "mid": 2937.5,
+          "avg": 2937.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -8645,6 +9305,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 5625,
+          "high": 5625,
+          "mid": 5625,
+          "avg": 5625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -8797,6 +9467,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 4750,
+          "high": 4750,
+          "mid": 4750,
+          "avg": 4750,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 4750,
           "high": 4750,
           "mid": 4750,
@@ -8973,6 +9653,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 48500,
+          "high": 59000,
+          "mid": 53750,
+          "avg": 53750,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -9125,6 +9815,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 12000,
+          "high": 12000,
+          "mid": 12000,
+          "avg": 12000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 12000,
           "high": 12000,
           "mid": 12000,
@@ -9291,6 +9991,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 19375,
+          "high": 19375,
+          "mid": 19375,
+          "avg": 19375,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -9443,6 +10153,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 10625,
+          "high": 10625,
+          "mid": 10625,
+          "avg": 10625,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 10625,
           "high": 10625,
           "mid": 10625,
@@ -9609,6 +10329,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 3500,
+          "high": 3500,
+          "mid": 3500,
+          "avg": 3500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -9625,6 +10355,16 @@
           "high": 16207.2,
           "mid": 10229.4,
           "avg": 10575.4909,
+          "sampleCount": 11,
+          "regionCount": 1,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8499.6,
+          "high": 16207.2,
+          "mid": 10228.5,
+          "avg": 10575.4091,
           "sampleCount": 11,
           "regionCount": 1,
           "providerCount": 2
@@ -9647,6 +10387,16 @@
           "sampleCount": 9,
           "regionCount": 1,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 5133.6,
+          "high": 12700.8,
+          "mid": 5731.2,
+          "avg": 7184.8,
+          "sampleCount": 9,
+          "regionCount": 1,
+          "providerCount": 2
         }
       ]
     },
@@ -9659,6 +10409,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 2.0938,
+          "high": 2.4379,
+          "mid": 2.2659,
+          "avg": 2.2659,
+          "sampleCount": 2,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 2.0938,
           "high": 2.4379,
           "mid": 2.2659,
@@ -9682,6 +10442,16 @@
           "high": 12.8082,
           "mid": 12.8082,
           "avg": 12.8082,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 12.8069,
+          "high": 12.8069,
+          "mid": 12.8069,
+          "avg": 12.8069,
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
@@ -9847,6 +10617,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 975,
+          "high": 975,
+          "mid": 975,
+          "avg": 975,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 975,
           "high": 975,
           "mid": 975,
@@ -10023,6 +10803,16 @@
           "sampleCount": 2,
           "regionCount": 2,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1590,
+          "high": 1800.3863,
+          "mid": 1695.1932,
+          "avg": 1695.1932,
+          "sampleCount": 2,
+          "regionCount": 2,
+          "providerCount": 2
         }
       ]
     },
@@ -10189,6 +10979,16 @@
           "high": 1225,
           "mid": 1165.1925,
           "avg": 1170.0963,
+          "sampleCount": 4,
+          "regionCount": 4,
+          "providerCount": 4
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1125,
+          "high": 1240,
+          "mid": 1202.6925,
+          "avg": 1192.5963,
           "sampleCount": 4,
           "regionCount": 4,
           "providerCount": 4
@@ -10380,6 +11180,16 @@
           "sampleCount": 5,
           "regionCount": 5,
           "providerCount": 4
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2062.5,
+          "high": 2437.5,
+          "mid": 2190,
+          "avg": 2213.058,
+          "sampleCount": 5,
+          "regionCount": 5,
+          "providerCount": 4
         }
       ]
     },
@@ -10542,6 +11352,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 6875,
+          "high": 6875,
+          "mid": 6875,
+          "avg": 6875,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 6875,
           "high": 6875,
           "mid": 6875,
@@ -10718,6 +11538,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 6000,
+          "high": 6000,
+          "mid": 6000,
+          "avg": 6000,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -10737,6 +11567,16 @@
           "sampleCount": 22,
           "regionCount": 1,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 3096,
+          "high": 22118.4,
+          "mid": 9316.8,
+          "avg": 9783.6545,
+          "sampleCount": 22,
+          "regionCount": 1,
+          "providerCount": 2
         }
       ]
     },
@@ -10749,6 +11589,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 1915.2,
+          "high": 1915.2,
+          "mid": 1915.2,
+          "avg": 1915.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 1915.2,
           "high": 1915.2,
           "mid": 1915.2,
@@ -10775,6 +11625,16 @@
           "sampleCount": 2,
           "regionCount": 1,
           "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2332.8,
+          "high": 2707.2,
+          "mid": 2520,
+          "avg": 2520,
+          "sampleCount": 2,
+          "regionCount": 1,
+          "providerCount": 2
         }
       ]
     },
@@ -10787,6 +11647,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 4197.6,
+          "high": 5392.8,
+          "mid": 4795.2,
+          "avg": 4795.2,
+          "sampleCount": 2,
+          "regionCount": 1,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
           "low": 4197.6,
           "high": 5392.8,
           "mid": 4795.2,
@@ -10963,6 +11833,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 6325,
+          "high": 6325,
+          "mid": 6325,
+          "avg": 6325,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -10979,6 +11859,16 @@
           "high": 17480.7,
           "mid": 12952.8,
           "avg": 13863.0273,
+          "sampleCount": 11,
+          "regionCount": 1,
+          "providerCount": 2
+        },
+        {
+          "date": "2026-12-12",
+          "low": 11237.4,
+          "high": 17478.9,
+          "mid": 12952.8,
+          "avg": 13861.3909,
           "sampleCount": 11,
           "regionCount": 1,
           "providerCount": 2
@@ -11151,6 +12041,16 @@
           "sampleCount": 13,
           "regionCount": 2,
           "providerCount": 3
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1625,
+          "high": 13982.4,
+          "mid": 13575.6,
+          "avg": 12185.4846,
+          "sampleCount": 13,
+          "regionCount": 2,
+          "providerCount": 3
         }
       ]
     },
@@ -11170,6 +12070,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8647.2,
+          "high": 8647.2,
+          "mid": 8647.2,
+          "avg": 8647.2,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11182,6 +12092,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 6652.8,
+          "high": 6652.8,
+          "mid": 6652.8,
+          "avg": 6652.8,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 6652.8,
           "high": 6652.8,
           "mid": 6652.8,
@@ -11208,6 +12128,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 878.4,
+          "high": 878.4,
+          "mid": 878.4,
+          "avg": 878.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11220,6 +12150,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 9792,
+          "high": 9792,
+          "mid": 9792,
+          "avg": 9792,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 9792,
           "high": 9792,
           "mid": 9792,
@@ -11246,6 +12186,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 1742.4,
+          "high": 1742.4,
+          "mid": 1742.4,
+          "avg": 1742.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11265,6 +12215,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 19202.4,
+          "high": 19202.4,
+          "mid": 19202.4,
+          "avg": 19202.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11277,6 +12237,16 @@
       "bars": [
         {
           "date": "2026-12-11",
+          "low": 3470.4,
+          "high": 3470.4,
+          "mid": 3470.4,
+          "avg": 3470.4,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 3470.4,
           "high": 3470.4,
           "mid": 3470.4,
@@ -11443,6 +12413,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 2062.5,
+          "high": 2062.5,
+          "mid": 2062.5,
+          "avg": 2062.5,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11602,6 +12582,16 @@
           "sampleCount": 1,
           "regionCount": 1,
           "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
+          "low": 8500,
+          "high": 8500,
+          "mid": 8500,
+          "avg": 8500,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
         }
       ]
     },
@@ -11754,6 +12744,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 3125,
+          "high": 3125,
+          "mid": 3125,
+          "avg": 3125,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 3125,
           "high": 3125,
           "mid": 3125,
@@ -11923,6 +12923,16 @@
         },
         {
           "date": "2026-12-11",
+          "low": 1080,
+          "high": 1080,
+          "mid": 1080,
+          "avg": 1080,
+          "sampleCount": 1,
+          "regionCount": 1,
+          "providerCount": 1
+        },
+        {
+          "date": "2026-12-12",
           "low": 1080,
           "high": 1080,
           "mid": 1080,
